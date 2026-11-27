@@ -1,0 +1,486 @@
+(() => {
+  'use strict';
+
+  const guide = JSON.parse(document.getElementById('guide-data').textContent);
+  const root = document.documentElement;
+  const byId = id => document.getElementById(id);
+  const one = (selector, parent = document) => parent.querySelector(selector);
+  const all = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+  const pictures = new Map();
+  const artStyle = getComputedStyle(root);
+  function imageSource(key) {
+    if (!pictures.has(key)) {
+      const asset = artStyle.getPropertyValue('--asset-' + key).trim();
+      if (/^url\("(?:data:image\/webp;base64,|\.\/assets\/)[^"]+"\)$/.test(asset)) pictures.set(key, asset.slice(5,-2));
+    }
+    return pictures.get(key);
+  }
+  for (const img of all('img[data-art]')) {
+    const asset = imageSource(img.dataset.art);
+    if (asset) img.src = asset;
+  }
+  const daily = all('.day');
+  const tabs = all('[data-day]');
+  const navLinks = all('.navigation a');
+
+  function updateNav(id) {
+    for (const link of navLinks) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  let readDay = 0;
+  function chooseDay(number) {
+    if (number === readDay) return;
+    readDay = number;
+    for (const day of daily) day.classList.toggle('is-current', day.id === 'day-' + number);
+    sceneAt('#itinerary',byId('day-'+number).dataset.dayScene);
+    for (const tab of tabs) {
+      if (Number(tab.dataset.day) === number) tab.setAttribute('aria-current', 'date');
+      else tab.removeAttribute('aria-current');
+    }
+  }
+
+  function goToHash(hash, scroll) {
+    const name = hash.slice(1);
+    byId('toast').classList.remove('show');
+    const day = /^day-([1-8])(?:-stop-\d+|-group-\d+|-schedule)?$/.exec(name);
+    if (day) {
+      chooseDay(Number(day[1]));
+      updateNav('itinerary');
+      const target = byId(name);
+      for (let drawer=target?.closest('details');drawer;drawer=drawer.parentElement.closest('details')) {
+        drawer.open=true;
+      }
+      if (scroll) target?.scrollIntoView({ block: 'start' });
+      return;
+    }
+    const anchorNav = {route:'itinerary',lake:'itinerary','trip-points':'directory',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep'};
+    updateNav(anchorNav[name] || name);
+    if (scroll) byId(name)?.scrollIntoView({ block: 'start' });
+  }
+
+  function linkFromClick(event, link) {
+    return link && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+  }
+
+  const dialogs = all('dialog');
+  let dismissedDialog;
+  for (const dialog of dialogs) {
+    one('.dialog-close', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (history.state?.guideDialog === dialog.id) {
+        dismissedDialog = dialog;
+        history.back();
+      } else {
+        restoreDialogFocus(dialog);
+      }
+    });
+  }
+
+  function restoreDialogFocus(dialog) {
+    requestAnimationFrame(() => {
+      if (Number.isInteger(dialog.mapTarget)) {
+        const index=dialog.mapTarget;
+        dialog.mapTarget=null;
+        locateAtlasPlace(index);
+        return;
+      }
+      if (dialog.openedBy?.isConnected) dialog.openedBy.focus({preventScroll:true});
+      if (dialog.openedHash === location.hash && Number.isFinite(dialog.openedAt)) {
+        window.scrollTo({top:dialog.openedAt,behavior:'instant'});
+      }
+    });
+  }
+
+  function htmlNode(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function artNode(key, alt) {
+    const img = htmlNode('img');
+    img.src = imageSource(key);
+    img.alt = alt;
+    img.decoding = 'async';
+    return img;
+  }
+
+  function shortCopy(text, ideal=54) {
+    const parts = text?.match(/[^。！？；]+[。！？；]*/g) || [];
+    const lines = [];
+    for (const part of parts) {
+      const last = lines.length-1;
+      if (last>=0 && lines[last].length+part.length<=ideal) lines[last] += part;
+      else lines.push(part);
+    }
+    return lines;
+  }
+
+  function readingDrawer(label, className, body) {
+    const drawer=htmlNode('details','','reading-drawer '+className);
+    const summary=htmlNode('summary');
+    summary.append(htmlNode('span',label,'drawer-label'));
+    drawer.append(summary,body);
+    return drawer;
+  }
+
+  function readingAside(label, text) {
+    const body=htmlNode('div','','drawer-body');
+    body.append(...shortCopy(text).map(part=>htmlNode('p',part,'reading-paragraph')));
+    return readingDrawer(label,'place-reading',body);
+  }
+
+  function externalLink(url, label) {
+    const a = htmlNode('a', label);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+
+  let toastTimeout;
+  function toast(message) {
+    const feedback = byId('toast');
+    feedback.textContent = message;
+    feedback.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => feedback.classList.remove('show'), 2200);
+  }
+
+  async function copyAddress(address, button) {
+    const dialog = byId('place-dialog');
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch {
+      const field = htmlNode('textarea');
+      field.value = address;
+      field.setAttribute('readonly', '');
+      Object.assign(field.style, {position:'fixed', opacity:'0'});
+      dialog.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      button.focus();
+      if (!copied) {
+        const range = document.createRange();
+        range.selectNodeContents(one('address', dialog));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        toast('已选中地址，可手动复制');
+        return;
+      }
+    }
+    button.textContent = '地址已复制';
+    toast('已复制地址');
+  }
+
+  function showPlace(index, opener) {
+    const place = guide.places[index];
+    const dialog = byId('place-dialog');
+    if (!place || typeof dialog.showModal !== 'function') return false;
+    byId('place-modal-title').textContent = place.title;
+    const copy = htmlNode('div', '', 'dialog-copy');
+    const query = new URLSearchParams({
+      keyword:place.nav || place.address, callnative:'0', src:'sayram-field-guide',
+    });
+    const actions = htmlNode('div', '', 'links place-drawer-actions');
+    const button = htmlNode('button', '复制地址', 'outline');
+    button.type = 'button';
+    button.addEventListener('click', () => void copyAddress(place.address, button));
+    actions.append(externalLink('https://uri.amap.com/search?' + query, '打开高德'));
+    const addressBody=htmlNode('div','','drawer-body');
+    addressBody.append(htmlNode('address',place.address));
+    if (place.mapTip) addressBody.append(htmlNode('p',place.mapTip,'fine'));
+    addressBody.append(button);
+    const addressDrawer=readingDrawer('地址','address-drawer',addressBody);
+    copy.append(htmlNode('p', `${place.area} · ${place.category} · ${place.days.map(d => 'D' + d).join(' / ')}`, 'fine place-drawer-meta'),
+      actions,addressDrawer);
+    const body = byId('place-modal-body');
+    const summary = htmlNode('div','','place-story');
+    const story=shortCopy(place.why || place.detail,45);
+    if (place.why) summary.append(htmlNode('h3','为什么选这里'));
+    summary.append(htmlNode('p',story[0]));
+    if (place.duration || place.when) summary.append(htmlNode('p',[place.duration,place.when].filter(Boolean).join(' · '),'fine'));
+    if (summary.childElementCount) copy.prepend(summary);
+    if (place.feature) copy.append(readingAside('看什么',place.feature));
+    if (place.notice) copy.append(readingAside('现场留意',place.notice));
+    if (place.why || story.length>1) {
+      const detail=story.slice(1).join('')+(place.why ? place.detail : '');
+      copy.append(readingAside('停靠与行程说明',detail));
+    }
+    if (place.coordinate && directoryPointType(place.category)) {
+      const mapButton=htmlNode('button','地图定位','small-action');
+      mapButton.type='button';
+      mapButton.addEventListener('click',()=> {dialog.mapTarget=index;dialog.close();});
+      actions.append(mapButton);
+    }
+    if (place.photoRefs?.length || place.artRefs?.length || place.source || place.imageSource) {
+      const real=htmlNode('div','','drawer-body reference-links');
+      for (const item of place.photoRefs || []) {
+        const source=externalLink(item.url,item.caption);
+        const credit=htmlNode('span',item.credit || '实景出处','fine');
+        const row=htmlNode('div');
+        row.append(source);
+        if (item.source !== item.url) row.append(externalLink(item.source,'出处'));
+        row.append(credit);
+        real.append(row);
+      }
+      for (const [label,url] of place.artRefs || []) {
+        const row=htmlNode('div');
+        row.append(externalLink(url,label));
+        real.append(row);
+      }
+      if (place.source) real.append(externalLink(place.source,'查看地点资料'));
+      if (place.imageSource) real.append(externalLink(place.imageSource,'查看现场来源'));
+      copy.append(readingDrawer(place.photoRefs?.length ? '查看实景与出处' : '地点和插画参照','photo-references',real));
+    }
+    const gallery = placeGallery(place);
+    body.replaceChildren();
+    if (gallery) body.append(gallery);
+    body.append(copy);
+    openDialog(dialog, opener);
+    sceneAt('#directory',place.image);
+    return true;
+  }
+
+  function showImage(key, caption, opener) {
+    if (!pictures.has(key)) return;
+    const dialog = byId('image-dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    byId('image-modal-title').textContent = caption;
+    byId('image-modal-body').replaceChildren(artNode(key, caption));
+    openDialog(dialog, opener);
+  }
+
+  function openDialog(dialog, opener) {
+    dialog.openedBy = opener;
+    dialog.openedHash = location.hash;
+    dialog.openedAt = window.scrollY;
+    dialog.scrollTop = 0;
+    dialog.showModal();
+    if (history.state?.guideDialog !== dialog.id) history.pushState({guideDialog:dialog.id}, '', location.href);
+  }
+
+  document.addEventListener('click', event => {
+    const target = event.target.closest('[data-place], [data-image], a[href^="#"]');
+    if (!linkFromClick(event, target)) return;
+    if (target.hasAttribute('data-place')) {
+      if (showPlace(Number(target.dataset.place), target)) event.preventDefault();
+      return;
+    }
+    if (target.hasAttribute('data-image')) {
+      showImage(target.dataset.image, target.dataset.caption, target);
+      return;
+    }
+    if (target.dataset.poiTarget !== undefined) {
+      event.preventDefault();
+      locateAtlasPlace(Number(target.dataset.poiTarget));
+      return;
+    }
+    if (target.dataset.filterDay) {
+      resetPlaces(target.dataset.filterDay);
+      byId('directory-return').href = '#'+(target.closest('.day')?.id || 'day-' + target.dataset.filterDay);
+    }
+    if (target.dataset.regionJump) {
+      resetPlaces();
+      changeRegion(target.dataset.regionJump);
+    }
+    if (!target.hash) return;
+    event.preventDefault();
+    if (location.hash !== target.hash) history.pushState(null, '', target.hash);
+    goToHash(target.hash, true);
+  });
+
+  window.addEventListener('hashchange', () => goToHash(location.hash, true));
+  window.addEventListener('popstate', () => {
+    if (dismissedDialog) {
+      restoreDialogFocus(dismissedDialog);
+      dismissedDialog = null;
+      return;
+    }
+    const open = dialogs.find(dialog => dialog.open);
+    if (open) {
+      open.close();
+      if (open.openedHash === location.hash) return;
+    }
+    if (history.state?.guideDialog) history.replaceState(null, '', location.href);
+    goToHash(location.hash || '#top', true);
+  });
+
+  const sectionTrail = [
+    ['route','itinerary'], ['itinerary','itinerary'], ['trip-points','directory'], ['directory','directory'], ['table','table'],
+    ['stay','prep'], ['return','return'], ['sources','prep'],
+  ].map(([section, nav]) => [byId(section), nav]);
+  let navFrame = 0;
+  window.addEventListener('scroll', () => {
+    if (navFrame) return;
+    navFrame = requestAnimationFrame(() => {
+      const limit = Math.min(innerHeight * .35, 235);
+      const reached = sectionTrail.filter(([section]) => section.getBoundingClientRect().top <= limit);
+      updateNav(reached.length ? reached[reached.length - 1][1] : '');
+      const current = daily.findLast(day => day.getBoundingClientRect().top <= limit);
+      if (current && byId('itinerary').getBoundingClientRect().bottom > limit) chooseDay(Number(current.id.slice(4)));
+      navFrame = 0;
+    });
+  }, {passive:true});
+
+  const mapButtons = all('[data-point]');
+  const atlasCards = all('[data-atlas]');
+
+  function selectPoint(index) {
+    const changed = !atlasCards[index].classList.contains('is-current');
+    mapButtons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.point) === index)));
+    atlasCards.forEach((card,i) => card.classList.toggle('is-current',i === index));
+    byId('lake-map-mode').textContent=one('h3',atlasCards[index]).textContent;
+    shoreMap.set(index,true);
+    sceneAt('#lake',one('img[data-art]',atlasCards[index]).dataset.art);
+    if (changed) gently(atlasCards[index],[{opacity:.48,transform:"translateY(3px)"},{opacity:1,transform:"none"}]);
+  }
+
+  mapButtons.forEach(button => button.addEventListener('click', () => selectPoint(Number(button.dataset.point))));
+
+  const fmt = new Intl.NumberFormat('zh-CN');
+  function range(low, high) {
+    return '¥' + fmt.format(low) + '–' + fmt.format(high);
+  }
+
+  function updateBudget(people) {
+    const subtotals = {person:[0,0],group:[0,0]};
+    for (const row of all('[data-budget-row]')) {
+      const budget = guide.budgets[Number(row.dataset.budgetRow)];
+      const multiplier = budget.unit === 'person' ? people : 1;
+      const min = budget.min * multiplier;
+      const max = budget.max * multiplier;
+      const subtotal = subtotals[budget.unit];
+      subtotal[0] += min;
+      subtotal[1] += max;
+      row.textContent = range(min,max);
+    }
+    for (const [unit,[min,max]] of Object.entries(subtotals)) {
+      one('[data-budget-subtotal="'+unit+'"]').textContent = range(min,max);
+      one('[data-budget-segment="'+unit+'"]').style.flexGrow = min + max;
+    }
+    const low = subtotals.person[0] + subtotals.group[0];
+    const high = subtotals.person[1] + subtotals.group[1];
+    byId('budget-total').textContent = range(low,high);
+    byId('budget-person').textContent = range(Math.round(low / people),Math.round(high / people)) + ' / 人';
+    byId('budget-rooms').textContent = guide.roomPlans[people];
+  }
+
+  all('input[name=people]').forEach(input => input.addEventListener('change', () => updateBudget(Number(input.value))));
+
+  const checklist = all('[data-check]');
+  const checkSteps = all('[data-check-step]').map(section => ({
+    section, label:one('[data-step-count]',section), boxes:all('[data-check]',section),
+  }));
+  const storageKey = 'sayram-guide:checklist:v1';
+  function savedChecks() {
+    try { return JSON.parse(localStorage.getItem(storageKey)) || []; }
+    catch { return []; }
+  }
+
+  function updateChecklist(save) {
+    const active = checklist.filter(input => input.checked).map(input => input.dataset.check);
+    byId('check-count').textContent = `${active.length} / ${checklist.length} 项已确认`;
+    byId('prep-progress').value=active.length;
+    for (const {section,label,boxes} of checkSteps) {
+      const done=boxes.filter(input=>input.checked).length;
+      label.textContent=done+' / ';
+      section.dataset.complete=String(done===boxes.length);
+    }
+    if (save) {
+      try { localStorage.setItem(storageKey, JSON.stringify(active)); }
+      catch { toast('此浏览器未保存勾选'); }
+    }
+  }
+
+  const saved = savedChecks();
+  for (const input of checklist) {
+    input.checked = Array.isArray(saved) && saved.includes(input.dataset.check);
+    input.addEventListener('change', () => updateChecklist(true));
+  }
+
+  const depart = byId('depart-time');
+  const arrive = byId('arrive-time');
+  const returnAdvice = byId('time-note');
+  function minute(value) {
+    const [h,m] = value.split(':').map(Number);
+    return h * 60 + m;
+  }
+  function timeLabel(total) {
+    const day = Math.floor(total / 1440);
+    const minutes = ((total % 1440) + 1440) % 1440;
+    const label = [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2,'0')).join(':');
+    return (day === -1 ? '前一天 ' : day === 1 ? '次日 ' : day > 1 ? '第三天 ' : '') + label;
+  }
+  function calculate() {
+    if (!depart.value || !arrive.value) {
+      byId('car-time').textContent = '—';
+      byId('rail-time').textContent = '—';
+      returnAdvice.dataset.connection = 'empty';
+      returnAdvice.textContent = '请填入两个机票时刻。';
+      return;
+    }
+    const takeoff = minute(depart.value);
+    const plan = minute(arrive.value);
+    const nextDay = plan < takeoff;
+    const landing = plan + (nextDay ? 1440 : 0);
+    byId('car-time').textContent = timeLabel(takeoff - 180);
+    byId('rail-time').textContent = timeLabel(landing + 100);
+    returnAdvice.dataset.connection = nextDay ? 'overnight' : plan > 1140 ? 'late' : 'normal';
+    returnAdvice.textContent = nextDay
+      ? '到港按次日计算。若要当天回自贡，请改选更早的航班。'
+      : plan > 1140 ? '到港晚于 19:00。先核当日末班，接不上时提前约好接送。'
+        : '用试算时间筛当天车次，再按实际到港和取行李时间决定。';
+  }
+  byId('return-form').addEventListener('submit', event => event.preventDefault());
+  depart.addEventListener('input', calculate);
+  arrive.addEventListener('input', calculate);
+
+  let printClosed = [];
+  window.addEventListener('beforeprint', () => {
+    if (printClosed.length) return;
+    printClosed = all('main details:not([open])');
+    printClosed.forEach(item => { item.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    printClosed.forEach(item => { item.open = false; });
+    printClosed = [];
+  });
+  byId('print-page').addEventListener('click', () => window.print());
+
+  byId('place-address-jump').addEventListener('click', () => {
+    const address = one('#place-modal-body address');
+    if (!address) return;
+    address.closest('details').open=true;
+    address.tabIndex = -1;
+    address.focus({preventScroll:true});
+    address.scrollIntoView({block:'center'});
+  });
+
+  /* EDITION */
+
+  root.classList.add('js');
+  for (const drawer of all('[data-fold-on-load]')) drawer.open=false;
+  byId('offline-download').hidden = !location.protocol.startsWith('http');
+  chooseDay(1);
+  initializeCollections();
+  sceneAt('#prep','lavender');
+  showReturnStop(0,false);
+  sceneAt('#sources','daylake');
+  selectPoint(0);
+  updateBudget(Number(one('.people input:checked').value));
+  updateChecklist(false);
+  calculate();
+  if (location.hash) requestAnimationFrame(() => goToHash(location.hash, true));
+})();

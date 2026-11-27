@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+/.openai/
+/dist/
+/_site/
+/赛里木湖畔-伊犁八日.html
+/验收/
+/调研/
+/制作与验收.md
+/图鉴深化与验收.md
+/重做方案与验收.md
+/source/art/terrain*.webp
