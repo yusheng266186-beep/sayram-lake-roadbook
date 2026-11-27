@@ -1,0 +1,110 @@
+/* Artwork sits below the reading surface and never receives pointer input. */
+.scene-host {
+  --scene-center: 50% 47%;
+  --scene-sheet: #f7f2e6d0;
+  --scene-edge: #f7f2e6fa;
+  --scene-margin: #f7f2e645;
+  isolation: isolate;
+}
+
+:where(.scene-host:not(dialog)) {position: relative}
+
+.scene-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.scene-field {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: min(100%, 100vh);
+  block-size: min(100%, 100svh);
+}
+
+.scene-field > img,
+.scene-field::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-field > img {
+  display: block;
+  object-fit: cover;
+  object-position: var(--scene-center);
+  filter: saturate(.8);
+  opacity: 0;
+}
+
+.scene-field > img[data-scene-visible] {opacity: 1}
+
+.scene-field::after {
+  content: '';
+  background:
+    linear-gradient(0deg, var(--scene-edge), transparent 18%, transparent 79%, var(--scene-edge)),
+    linear-gradient(90deg, var(--scene-margin), var(--scene-sheet) 16%, var(--scene-sheet) 84%, var(--scene-margin));
+}
+
+:is(.journey, .point-atlas, #lake).scene-host {
+  --scene-sheet: #e9efe7bd;
+  --scene-edge: #e8eee5f7;
+  --scene-margin: #e8eee52b;
+}
+
+#directory.scene-host {
+  --scene-sheet: #f7f2e6c3;
+  --scene-margin: #f7f2e695;
+}
+
+:is(#itinerary, .day).scene-host {
+  --scene-center: 50% 37%;
+  --scene-sheet: #f7f2e6d8;
+  --scene-margin: #f7f2e6c2;
+}
+
+#lake.scene-host {--scene-center: 50% 53%}
+
+@media (min-width: 1000px) {
+  :is(#directory, #itinerary) > .scene-backdrop {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 1.25rem, black calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, black 1.25rem, black calc(100% - 1.25rem), transparent);
+  }
+}
+
+:is(#place-dialog, #place-modal-body).scene-host {
+  --scene-center: 50% 46%;
+  --scene-sheet: #f7f2e6d4;
+  --scene-edge: #f7f2e6f5;
+}
+
+:is(#place-dialog, #place-modal-body).scene-host > .scene-backdrop > .scene-field {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: min(100%, 47rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.quiet-motion) .scene-field > img:not([data-scene-preparing]) {
+    transition: opacity 440ms var(--ease, ease-out);
+  }
+}
+
+.scene-field > img[data-scene-preparing] {opacity: 0; transition: none}
+:root.quiet-motion .scene-field > img {transition: none !important}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-field > img {transition: none !important}
+}
+
+@media (max-width: 720px) {
+  .scene-host {--scene-margin: var(--scene-sheet)}
+}
+
+@media print {
+  .scene-backdrop {display: none}
+}

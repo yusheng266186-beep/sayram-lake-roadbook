@@ -1,0 +1,278 @@
+{
+  "foods": [
+    {
+      "title": "惠远高氏老口味月饼",
+      "area": "霍城",
+      "day": 4,
+      "stop": 3,
+      "price": "¥10–30 / 人尝鲜预算",
+      "detail": "惠远古城的传统点心，制作技艺列入文旅部伊犁非遗食旅线路。5–6 人可挑 2–3 个小规格或两种现有口味切着尝；先问当天有无零售、馅料与保质期。6 月结合惠远古城备选路线，出发前确认有货。",
+      "venue": "高氏老口味月饼 · 霍城县惠远古城",
+      "place": "高氏老口味月饼",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html",
+      "image": "gaomooncake"
+    },
+    {
+      "title": "锡伯大饼配花花菜",
+      "area": "伊宁",
+      "day": 4,
+      "stop": 5,
+      "price": "¥25–60 / 桌搭配预算",
+      "detail": "发面烙饼松软带麦香，酸辣爽脆的花花菜适合夹进饼里。5–6 人先点 1–2 张饼和一碟花花菜，愿意吃辣再加烧辣子。花花菜偏咸，可让店家把腌菜和辣味配料分开。",
+      "venue": "伊宁市内锡伯风味餐馆，晚餐前问能否同点大饼和花花菜",
+      "place": "",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202604/280de5febd2649ed8118be24085a8c21.shtml",
+      "image": "xibeflowerpie"
+    },
+    {
+      "title": "喀赞其葫芦薄皮包子",
+      "area": "伊宁",
+      "day": 7,
+      "stop": 3,
+      "price": "¥5–12 / 个预算",
+      "detail": "这是蒸制的薄白皮包子，葫芦配肉馅，刚出锅汁水多，和同街的酥皮烤包子风味不同。5–6 人可先按每人 1 个买，喜欢再加；薄皮包子铺的馅料随档口而变，想吃葫芦馅要先问。",
+      "venue": "喀赞其新华东路汉人街美食大巴扎，问蒸薄皮包子铺",
+      "place": "伊宁市美食大巴扎",
+      "source": "https://www.yining.gov.cn/yining/tsms/201603/72ebd0cfe43944ad8e638606a90cf466.shtml",
+      "image": "thinbao"
+    },
+    {
+      "title": "新疆椒麻鸡",
+      "area": "特克斯",
+      "day": 6,
+      "stop": 6,
+      "price": "¥55–120 / 份预算",
+      "detail": "鸡肉搭花椒和洋葱，入口先鲜后麻。5–6 人可以点一份中盘配一锅羊排揪片子，先跟店家约微麻、调汁另放。按份或按重量计价先问清，晚上从草原回城再吃。",
+      "venue": "马白开来羊排揪片子 · 以当日菜单为准",
+      "place": "马白开来羊排揪片子",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml",
+      "image": "pepperchicken"
+    },
+    {
+      "title": "特克斯苏特夏依",
+      "area": "特克斯",
+      "day": 5,
+      "stop": 5,
+      "price": "¥8–20 / 碗预算",
+      "detail": "哈萨克族传统咸奶茶，茯砖茶和牛奶同饮，茶香和乳香都明显。5–6 人可点一壶分小碗，配一块柴火馕或两个小份包尔萨克；第一回可以先试一碗淡盐款。",
+      "venue": "特克斯离街传统奶茶馆，问咸奶茶或苏特夏依",
+      "place": "特克斯离街餐饮区",
+      "source": "https://wlt.xinjiang.gov.cn/wlt/tzgg/202509/ba4582dca4e9426eb36af85370d0049d.shtml",
+      "image": "tekmilktea"
+    },
+    {
+      "title": "伊犁蜂蜜格瓦斯",
+      "area": "伊宁",
+      "day": 1,
+      "stop": 5,
+      "price": "¥8–20 / 杯预算",
+      "detail": "琥珀色、微起泡，伊犁传统做法以蜂蜜为主要原料。第一回建议 5–6 人买 2–3 小杯尝当地酸甜口；格瓦斯属于发酵饮品，开车的人选普通茶水或有明确无酒精标示的饮料。",
+      "venue": "六星街传统格瓦斯饮品摊，堂饮前查看标签或询问",
+      "place": "六星街",
+      "source": "https://www.yining.gov.cn/yining/tsms/201603/dcc2d89be56444f4bfad55bad301797e.shtml",
+      "image": "yilikvass"
+    },
+    {
+      "title": "玫瑰花鸡汤配窝窝馕",
+      "area": "伊宁",
+      "day": 7,
+      "stop": 3,
+      "price": "¥20–45 / 碗预算",
+      "detail": "鲜鸡汤一点玫瑰香，窝窝馕可以蘸汤，不习惯花香先尝一口。5–6 人可买 2–3 碗加一份窝窝馕，清汤与辣味小吃轮换着吃。",
+      "venue": "伊宁市美食大巴扎内问玫瑰花鸡汤，当天以摊位出摊为准",
+      "place": "伊宁市美食大巴扎",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202112/58c57b85a84543bea48be281eeb4ba8e.shtml",
+      "image": "rose-chicken-soup"
+    },
+    {
+      "title": "伊犁熏马肠",
+      "area": "伊宁",
+      "day": 4,
+      "stop": 5,
+      "price": "¥45–100 / 小份预算",
+      "detail": "常见做法是把调味马肉装进肠衣，风干或烟熏后制熟，瘦肉紧实，切片带烟香。5–6 人先点一小盘或约 200 克分尝，询问是熟盘还是生料称重。当天用餐优先选煮熟切片。",
+      "venue": "伊宁市内哈萨克风味餐馆，晚餐前确认当日供应及称重规则",
+      "place": "",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202401/7bf36bc37da04e0ead29d4411a77c7da.shtml",
+      "image": "smoked-horse-sausage"
+    },
+    {
+      "title": "面肺子与米肠子",
+      "area": "伊宁",
+      "day": 7,
+      "stop": 3,
+      "price": "¥18–35 / 碗预算",
+      "detail": "面肺口感软嫩，米肠子更糯，常佐醋汁、蒜泥或油泼辣子。5–6 人先分 1–2 小碗，问能否做双拼并把蒜辣分开；不吃羊内脏的同伴可以在同街另点汤和馕。",
+      "venue": "蓝墙面肺子 · 赛依拉木街店址见当地旅行资料",
+      "place": "蓝墙面肺子",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml",
+      "image": "lung-rice-tripe"
+    },
+    {
+      "title": "霍城阿舍凉粉",
+      "area": "霍城",
+      "day": 4,
+      "stop": 3,
+      "price": "¥10–22 / 碗预算",
+      "detail": "豌豆凉粉旋成条，加面筋和卤汁，适合热天加一口酸香。5–6 人可以先点 2–3 小碗，问一碗少辣一碗原味；这是霍城县城分支，路线上若走惠远古城、时间宽裕再考虑。",
+      "venue": "阿舍凉粉 · 霍城县三环路 15 号 1-4 室",
+      "place": "阿舍凉粉",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml",
+      "image": "huocheng-jelly"
+    },
+    {
+      "title": "芦草沟爆炒羊杂配高压面",
+      "area": "霍城",
+      "day": 4,
+      "stop": 3,
+      "price": "¥35–65 / 人正餐预算",
+      "detail": "爆炒羊杂重锅气，高压面以羊肉汤底收味。5–6 人先点一盘羊杂和 3–4 碗高压面分尝，再补份清口菜。不吃内脏可各点汤面，辣度和主食分量上桌前问清。",
+      "venue": "88号老美味羊杂 · 芦草沟镇美食一条街",
+      "place": "88号老美味羊杂",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml",
+      "image": "huocheng-offal"
+    },
+    {
+      "title": "塔塔尔牛奶拿破仑",
+      "area": "伊宁",
+      "day": 1,
+      "stop": 5,
+      "price": "¥20–40 / 块预算",
+      "detail": "薄酥皮夹奶酱，甜香和奶味分明。5–6 人先买 2–3 块切分，配不加糖的茶。到店请问酥皮和夹馅的坚果、乳制品情况；如需整组坐下来吃下午茶，提前问店家预约。",
+      "venue": "塔塔尔院子糕点坊 · 伊宁市工人街 13 巷 9 号",
+      "place": "塔塔尔院子糕点坊",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml",
+      "image": "tatar-napoleon"
+    },
+    {
+      "title": "特克斯三乡马奶子",
+      "area": "特克斯",
+      "day": 5,
+      "stop": 5,
+      "price": "¥12–30 / 杯预算",
+      "detail": "离街可以尝一口有牧区风味的马乳饮品。5–6 人先试 1–2 小杯，问清是鲜马奶还是发酵马奶子，优先选择正规经营、冷藏条件清楚的产品；司机不喝含酒精或酒精含量不明确的发酵饮品。",
+      "venue": "特克斯离街民俗风情步行街的正规奶制品铺",
+      "place": "特克斯离街餐饮区",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html",
+      "image": "tekes-mare-milk"
+    }
+  ],
+  "places": [
+    {
+      "title": "伊宁市美食大巴扎",
+      "area": "伊宁",
+      "category": "餐饮",
+      "days": [
+        7
+      ],
+      "address": "伊宁市新华东路汉人街 · 美食大巴扎",
+      "detail": "喀赞其旁的集中餐饮点，可把蒸薄皮包子、玫瑰鸡汤、烤串选成一顿小吃餐。5–6 人约在同一入口再分头买；摊位营业以当天为准。",
+      "nav": "伊宁市美食大巴扎 新华东路 汉人街",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202112/58c57b85a84543bea48be281eeb4ba8e.shtml"
+    },
+    {
+      "title": "高氏老口味月饼",
+      "area": "霍城",
+      "category": "餐饮",
+      "days": [
+        4
+      ],
+      "address": "霍城县惠远古城 · 商家入口出发前确认",
+      "detail": "文旅部非遗食旅路线所列惠远月饼。6 月是否做现货先问古城或店家；只有当天改走古城才安排，不从清水河专程折返。",
+      "nav": "霍城县惠远古城 高氏老口味月饼",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+    },
+    {
+      "title": "阿舍凉粉",
+      "area": "霍城",
+      "category": "餐饮",
+      "days": [
+        4
+      ],
+      "address": "霍城县三环路 15 号 1-4 室",
+      "detail": "霍城县城的豌豆凉粉与擀面皮店，伊犁州政务旅行资料载有地址。走惠远古城分支时可顺路线选择，先问当天营业。",
+      "nav": "霍城县 阿舍凉粉 三环路",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"
+    },
+    {
+      "title": "88号老美味羊杂",
+      "area": "霍城",
+      "category": "餐饮",
+      "days": [
+        4
+      ],
+      "address": "霍城县芦草沟镇 G312 国道 271 号，伊犁州旅行资料记川味佳酒楼对面",
+      "detail": "四宫村花田出来可在芦草沟镇转一顿午饭。适合羊杂和面分开点，无需吃完再去清水河另吃一餐。提前问开餐、停车和当天菜单。",
+      "nav": "霍城县芦草沟镇 88号老美味羊杂",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"
+    },
+    {
+      "title": "蓝墙面肺子",
+      "area": "伊宁",
+      "category": "餐饮",
+      "days": [
+        7
+      ],
+      "address": "伊宁市赛依拉木街，伊宁林栖舍民宿东南约 70 米（伊犁州旅行资料所列店址）",
+      "detail": "面肺子小吃，也可问米肠子能否拼。按店名加街名核对门脸与营业，拒绝内脏的朋友可另约大巴扎入口会合。",
+      "nav": "伊宁市 蓝墙面肺子 赛依拉木街",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"
+    },
+    {
+      "title": "塔塔尔院子糕点坊",
+      "area": "伊宁",
+      "category": "餐饮",
+      "days": [
+        1,
+        7
+      ],
+      "address": "伊宁市工人街 13 巷 9 号",
+      "detail": "牛奶拿破仑和蜂蜜蛋糕可外带分尝。团体想坐下来吃下午茶，宜先预约；六星街区慢走过来，不建议把车开进小巷。",
+      "nav": "伊宁市 塔塔尔院子糕点坊 工人街13巷9号",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"
+    },
+    {
+      "title": "赛湖东门餐饮区",
+      "area": "赛里木湖",
+      "category": "餐饮",
+      "days": [
+        2,
+        3
+      ],
+      "address": "赛里木湖景区新游客中心二层美食广场及东门住宿片区",
+      "detail": "以现场营业为准。找冷水鱼先核重量、加工等计价。",
+      "nav": "赛里木湖景区新游客中心",
+      "source": "https://www.boznews.cn/sy/zhxw/202505/t20250508_28391133.html"
+    },
+    {
+      "title": "特克斯离街餐饮区",
+      "area": "特克斯",
+      "category": "餐饮",
+      "days": [
+        5,
+        6
+      ],
+      "address": "特克斯离街民俗风情步行街餐饮区",
+      "detail": "柴火馕、红柳烤肉和奶制品较适合分尝。具体档口与营业按当天核对。",
+      "nav": "特克斯离街民俗风情步行街",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+    }
+  ],
+  "pairing": [
+    {
+      "title": "伊宁 · 用一顿逛吃替代排队",
+      "area": "伊宁",
+      "note": "第 7 天在汉人街美食大巴扎先点 6 个蒸薄皮包子和 2–3 碗玫瑰鸡汤，口味同意再加 1 碗面肺米肠。想歇脚就改六星街的列巴、奶糕和无酒精饮品。"
+    },
+    {
+      "title": "霍城 · 午饭选一地",
+      "area": "霍城",
+      "note": "第 4 天花田后，芦草沟可点 1 份羊杂、3–4 碗高压面和一份蔬菜分尝。改走惠远古城时可尝月饼，顺经水定镇再考虑凉粉。选一处吃正餐，给回伊宁留时间。"
+    },
+    {
+      "title": "特克斯 · 给下山后的热饭留量",
+      "area": "特克斯",
+      "note": "第 6 天 5–6 人先点一份羊排揪片子、一盘微麻椒麻鸡和一份凉菜，问清锅份再加主食；前一晚逛离街时用柴火馕和咸奶茶做小吃即可。"
+    }
+  ]
+}

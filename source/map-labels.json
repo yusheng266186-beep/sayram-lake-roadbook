@@ -1,0 +1,53 @@
+{
+  "landmarks": {
+    "赛里木湖景区新游客中心": ["东门游客中心", "gate"],
+    "果子沟松树头观桥区": ["松树头观桥区", "bridge"],
+    "月亮湾": ["月亮湾", "water"],
+    "点将台": ["点将台", "tower"],
+    "克勒涌珠": ["克勒涌珠", "water"],
+    "西海草原": ["西海草原", "grass"],
+    "天鹅乐水": ["天鹅乐水", "water"],
+    "松树头": ["松树头", "mountain"],
+    "解忧公主薰衣草农场": ["四宫村花田", "flower"],
+    "惠远古城·伊犁将军府": ["惠远古城", "tower"],
+    "六星街": ["六星街", "streets"],
+    "伊犁老城·喀赞其": ["喀赞其", "gate"],
+    "伊犁州博物馆": ["伊犁州博物馆", "tower"],
+    "特克斯太极坛": ["太极坛", "streets"],
+    "喀拉峻布拉克门票站": ["布拉克门票站", "gate"],
+    "喀拉峻鲜花台": ["鲜花台", "flower"],
+    "喀拉峻猎鹰台": ["猎鹰台", "mountain"]
+  },
+  "featured": {
+    "ili": ["赛里木湖景区新游客中心", "解忧公主薰衣草农场", "六星街", "特克斯太极坛", "喀拉峻布拉克门票站"],
+    "lake": ["赛里木湖景区新游客中心", "月亮湾", "点将台", "克勒涌珠", "西海草原", "松树头", "天鹅乐水"],
+    "huocheng": ["解忧公主薰衣草农场", "惠远古城·伊犁将军府"],
+    "yining": ["六星街", "伊犁老城·喀赞其", "伊犁州博物馆"],
+    "tekes": ["特克斯太极坛", "喀拉峻布拉克门票站", "喀拉峻鲜花台", "喀拉峻猎鹰台"]
+  },
+  "frames": {
+    "ili": [
+      ["伊犁河", 81.5997612, 43.7083148, "river", "https://www.openstreetmap.org/way/954512659"],
+      ["特克斯河", 81.6066125, 43.0640192, "river", "https://www.openstreetmap.org/way/185849023"],
+      ["G30", 80.625, 44.112, "road", "https://www.openstreetmap.org/search?query=G30%20%E8%BF%9E%E9%9C%8D%E9%AB%98%E9%80%9F"]
+    ],
+    "lake": [
+      ["赛里木湖", 81.195, 44.620, "water", "https://www.openstreetmap.org/relation/35887"],
+      ["G219", 81.396, 44.721, "road", "https://www.openstreetmap.org/way/1131970957"],
+      ["G30", 81.309, 44.532, "road", "https://www.openstreetmap.org/way/184019903"]
+    ],
+    "huocheng": [
+      ["清水河镇", 80.75794, 44.18986, "district", "https://www.openstreetmap.org/search?query=%E6%B8%85%E6%B0%B4%E6%B2%B3%E9%95%87%20%E9%9C%8D%E5%9F%8E%E5%8E%BF"],
+      ["果子沟", 80.9291553, 44.2918017, "river", "https://www.openstreetmap.org/way/238430509"],
+      ["霍城县", 80.874, 44.054, "district", "https://www.openstreetmap.org/search?query=%E9%9C%8D%E5%9F%8E%E5%8E%BF"]
+    ],
+    "yining": [
+      ["伊犁河", 81.3221311, 43.8702014, "river", "https://www.openstreetmap.org/way/954512659"],
+      ["伊宁机场", 81.330581, 43.956026, "district", "https://www.xjyl.gov.cn/xjylz/c112426/202603/e795082ea366487b95d6e8a7967929ec.shtml"]
+    ],
+    "tekes": [
+      ["特克斯河", 81.9583137, 43.2296582, "river", "https://www.openstreetmap.org/way/40575947"],
+      ["喀拉峻草原", 82.144, 43.083, "district", "https://www.xjyl.gov.cn/xjylz/c112878/201811/6eef86ca313544c0b42a77777476006b.shtml"]
+    ]
+  }
+}
