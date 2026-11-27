@@ -1,0 +1,570 @@
+{
+  "赛里木湖景区新游客中心": {
+    "why": "净海路一侧的新游客中心把咨询、售票和换乘放在一处。住东门可以在进园前查清今天的环湖方向。",
+    "feature": "一层问导览和检票，二层是美食广场，可在入园前补水或吃饭。",
+    "notice": "导航搜「净海路检票口」核对入口名称。自驾车预约和个人票分别确认，坐区间车先问东门末班。",
+    "duration": "30–60 分钟，另留高峰排队时间",
+    "when": "第 2 天踩点，第 3 天入园",
+    "photos": [
+      {
+        "url": "https://www.boznews.cn/sy/zhxw/202505/W020250508463812194526.jpeg",
+        "source": "https://www.boznews.cn/sy/zhxw/202505/t20250508_28391057.html",
+        "credit": "博州融媒体",
+        "caption": "新游客中心现场图一"
+      },
+      {
+        "url": "https://www.boznews.cn/sy/zhxw/202505/W020250508463811989824.jpeg",
+        "source": "https://www.boznews.cn/sy/zhxw/202505/t20250508_28391057.html",
+        "credit": "博州融媒体",
+        "caption": "新游客中心现场图二"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "visitor-exterior",
+        "scene": "赛里木湖净海路游客中心所在片区的抵达场景。宽敞的步行前场、公路远景、天山山影，突出入口片区，避免虚构可辨招牌与建筑造型。",
+        "caption": "新游客中心一带 · 抵达示意"
+      },
+      {
+        "key": "visitor-lakeside",
+        "scene": "东门附近沿开阔路段望向赛里木湖的准备段，远处蓝湖与山地，近处可达游客动线，不把这个画面当作具体检票口。",
+        "caption": "东门附近的湖岸方向"
+      }
+    ]
+  },
+  "果子沟松树头观桥区": {
+    "why": "从山谷外侧看桥，能同时看到双塔钢桁梁斜拉桥与天山森林峡谷，和在车里过桥是两种体验。",
+    "feature": "桥横过狭深山谷，公路从林坡转入桥梁、隧道，晴日和雨后远眺的层次不同。",
+    "notice": "只在正式开放的观景区停车。支路关闭或遇大雾就随车通过，高速主线、桥面和隧道不可停靠。",
+    "duration": "30–45 分钟，视观景点开放",
+    "when": "第 2 天经过果子沟时",
+    "photos": [
+      {
+        "url": "https://jp.news.cn/20260518/9ac2829dceb447a4ab645f2be3ddf570/c.html",
+        "source": "https://jp.news.cn/20260518/9ac2829dceb447a4ab645f2be3ddf570/c.html",
+        "credit": "新华社",
+        "caption": "果子沟桥与山谷组图"
+      }
+    ],
+    "existing": [
+      "bridge"
+    ],
+    "prompt": [
+      {
+        "key": "bridge-second",
+        "scene": "果子沟大桥从不同合法远眺方向看双塔与钢桁梁斜拉结构。强调谷底纵深，避免景观栈道或高架上停车。",
+        "caption": "从峡谷低处看桥塔"
+      }
+    ]
+  },
+  "月亮湾": {
+    "why": "东门附近就能看见层次分明的湖水，短走便有收获，适合做环湖第一站或时间紧时保留。",
+    "feature": "弯曲的近岸与浅水色带形成前景，远处是北天山山脊。",
+    "notice": "走开放的沿湖步道，按标示避开湿软、深水及草地保护区。搭区间车先确认上下车处。",
+    "duration": "30–45 分钟",
+    "when": "第 3 天，随当期环线方向",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "赛湖夏日岸线组图"
+      }
+    ],
+    "existing": [
+      "bay",
+      "east"
+    ],
+    "prompt": []
+  },
+  "点将台": {
+    "why": "这站适合从北偏西岸看湖面尺度和向远处延伸的山线。",
+    "feature": "高处能把湖湾和开阔水面放进同一视角。低处视角则更接近草坡和岸线。",
+    "notice": "阵风强、雷雨或同行有人怕高时，留在开放低处。区间车客先核下一班上车点。",
+    "duration": "30–60 分钟",
+    "when": "第 3 天，能见度好时",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "赛湖夏日实景 · 湖区参照"
+      }
+    ],
+    "existing": [
+      "terrace"
+    ],
+    "prompt": [
+      {
+        "key": "dianjiang-coast",
+        "scene": "从赛里木湖北偏西侧点将台附近低处沿开放岸边草坡望湖，绿色岸线转折压低前景，水面与远山展开。无虚构纪念亭。",
+        "caption": "点将台附近的低岸视角"
+      }
+    ]
+  },
+  "克勒涌珠": {
+    "why": "比起山顶远眺，这里可以近看泉水如何汇入湖岸湿地。",
+    "feature": "清泉在低矮草本之间流动，湿地和蓝色湖水相接，雨后和逆光时水面变化明显。",
+    "notice": "沿指定步道绕着湿地走。草甸湿滑时缩短路程，遇水鸟留足距离。",
+    "duration": "45–60 分钟",
+    "when": "第 3 天，风小或天气稳定时",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "赛湖泉岸与夏日风貌 · 湖区参照"
+      }
+    ],
+    "existing": [
+      "spring"
+    ],
+    "prompt": [
+      {
+        "key": "spring-detail",
+        "scene": "克勒涌珠湖西岸近景，清澈泉流穿过低矮湿地草丛进入赛湖，侧面低角度强调水纹和草根，远山退到画面边缘。",
+        "caption": "泉眼水道与近处湿地"
+      }
+    ]
+  },
+  "西海草原": {
+    "why": "同一站看草甸、湖面和远山。想把湖岸排得轻松些，可与克勒涌珠选一处。",
+    "feature": "西岸草地顺着岸形展开，草甸的近景能衬出湖面开阔。",
+    "notice": "遵守湿地边界。下车先看回程方向与开放范围，短停也能完成这一站。",
+    "duration": "40–60 分钟",
+    "when": "第 3 天，环湖回程余量充足时",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "夏季草甸与湖景 · 湖区参照"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "westmeadow-wide",
+        "scene": "赛里木湖西海草原从缓坡看湖，草甸起伏衔接蓝湖与北天山远景，零星云杉。",
+        "caption": "湖畔草坡与远处云杉"
+      },
+      {
+        "key": "westmeadow-path",
+        "scene": "赛湖西海草原的湖边步行视角，沿开阔草坡的许可步行廊道平视湖面、岸边草本与雪岭，不编具体设施。",
+        "caption": "草甸步道视角"
+      }
+    ]
+  },
+  "天鹅乐水": {
+    "why": "用一站时间在岸边耐心看水鸟和浅水。它适合路过有余量时加入，是否见到天鹅看当天。",
+    "feature": "平缓湖岸和浅水形成水鸟可能活动的开阔地带。",
+    "notice": "远观即可，不喂食、不追鸟，也不要挤到水边。风浪变大就收短。",
+    "duration": "20–40 分钟",
+    "when": "第 3 天，顺路且有停车或交通条件时",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "赛湖水岸组图 · 湖区参照"
+      }
+    ],
+    "existing": [
+      "swans"
+    ],
+    "prompt": [
+      {
+        "key": "swan-shore",
+        "scene": "天鹅乐水所在湖西岸，浅滩与开阔水面，低位迎光，远处仅少量水鸟。强调岸线而不是以天鹅近景取巧。",
+        "caption": "天鹅乐水的湖岸意象"
+      }
+    ]
+  },
+  "松树头": {
+    "why": "这是赛湖西南侧较完整的抬高视角，可以看见云杉、坡面和大幅湖水。",
+    "feature": "上行视线逐渐打开。图组分别看林间上坡和越过树线后的湖面。",
+    "notice": "只在栈道开放、风力可控且体力允许时上行。先确定出园和回酒店的绕行时间。",
+    "duration": "短停约 30 分钟，上行另留时间",
+    "when": "第 3 天，优先放在天气稳定时",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "湖岸山脊风貌 · 湖区参照"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "pine-overlook",
+        "scene": "由赛里木湖松树头云杉林区域登高远望西南湖岸，坡上俯视大片湖水，西天山山脊作背景。",
+        "caption": "从云杉林看南岸"
+      },
+      {
+        "key": "pine-trail",
+        "scene": "赛里木湖松树头沿云杉林向上步行的林间视角，坡面、森林和间隙可见少量湖面，不虚构围栏或危险机位。",
+        "caption": "山坡上的林间步道"
+      }
+    ]
+  },
+  "解忧公主薰衣草农场": {
+    "why": "计划看一处大面积坡地花田时，选芦草沟镇四宫村这里，便于接当天的霍城和伊宁。",
+    "feature": "花垄随着坡度变化，从低处看花穗，从高处看连续花田与更远的天山。",
+    "notice": "与漫心忘忧谷选一处。出发前问近三天花况、收割、停车；别导航到清水河镇同名产业园。",
+    "duration": "75–120 分钟",
+    "when": "第 4 天，按当年花讯安排",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112426/202606/108365f2702e4267b72be97a394197dd.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112426/202606/108365f2702e4267b72be97a394197dd.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "四宫村农场花况报道"
+      }
+    ],
+    "existing": [
+      "lavender"
+    ],
+    "prompt": [
+      {
+        "key": "lavender-row",
+        "scene": "霍城县芦草沟镇四宫村解忧公主薰衣草农场，低机位看盛花花穗及花垄消失点，远处仅少量雪山，天然耕作线形。",
+        "caption": "四宫村花穗近景"
+      }
+    ]
+  },
+  "漫心忘忧谷": {
+    "why": "同在四宫村一带，山坡花田的层次感突出，适合把主农场换成一个慢慢走的花谷。",
+    "feature": "花垄顺谷延伸。园内还有餐饮服务和观光交通，适合按同行体力安排。",
+    "notice": "同日花田一进一出即可。问当天花况、车行时段、步行路径及园内收费项目。",
+    "duration": "90–120 分钟",
+    "when": "第 4 天备选，以当年花况为准",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112876/202406/16814bca1ca44e7aad651ac9393184d1.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112876/202406/16814bca1ca44e7aad651ac9393184d1.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "忘忧谷开园报道"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "worry-valley-wide",
+        "scene": "霍城漫心忘忧谷，较高视角看紫色花田沿开阔山谷伸展，与不规则的山脚线相接。",
+        "caption": "忘忧谷的坡地花垄"
+      },
+      {
+        "key": "worry-valley-slope",
+        "scene": "霍城漫心忘忧谷在花田外侧坡道步行的视角，前景可见野草和成行花垄，远处以谷地和村落轮廓收尾，不虚构地标。",
+        "caption": "沿花田小径看谷地"
+      }
+    ]
+  },
+  "解忧公主薰衣草园": {
+    "why": "清水河镇这一站兼有室外观花、博物馆和产业展陈，适合对薰衣草种植和取香过程有兴趣的人。",
+    "feature": "露天按观花区慢走，室内看薰衣草产业相关展陈。室内开放以当日公告为准。",
+    "notice": "导航明确「清水河镇解忧公主薰衣草园」。是否单独开放博物馆、是否收费，先问现场。",
+    "duration": "60–100 分钟",
+    "when": "第 4 天，花期或天气不确定时备选",
+    "photos": [
+      {
+        "url": "https://www.xjhc.gov.cn/xjhc/c113483/202505/3b95b2e9701a4971a0128a42551d83ff.shtml",
+        "source": "https://www.xjhc.gov.cn/xjhc/c113483/202505/3b95b2e9701a4971a0128a42551d83ff.shtml",
+        "credit": "霍城县政府网",
+        "caption": "清水河产业园介绍"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "garden-parterre",
+        "scene": "霍城清水河镇解忧公主薰衣草园的种植展示区，以规整花坛与游客通道为主，区别于四宫村的大坡地花田。",
+        "caption": "清水河花园的平地花垄"
+      },
+      {
+        "key": "garden-museum",
+        "scene": "清水河镇薰衣草博物馆展陈意象，薰衣草样本、香料蒸馏与工艺展览，以内容为主，不复刻具体展厅位置或招牌。",
+        "caption": "薰衣草手作与香囊意象"
+      }
+    ]
+  },
+  "惠远古城·伊犁将军府": {
+    "why": "花况欠佳时，用伊犁将军府和钟鼓楼换掉露天花田，能更具体地了解伊犁的城市历史。",
+    "feature": "沿古城街道看钟鼓楼，再到将军府感受历史院落与展陈。两处有不同的观看角度。",
+    "notice": "将军府开放、停检和购票请查当日，古城公共空间和室内场馆分开计算。",
+    "duration": "约 1.5–2.5 小时",
+    "when": "第 4 天，花田收割或有雷雨风险时",
+    "photos": [
+      {
+        "url": "https://www.xjhc.gov.cn/xjhc/c116859/201603/cff52643f952480292b3487b44daaa4d/images/8FFE2B13C0BE3B21BC209D377AD_36A517BD_1CDDC.jpg",
+        "source": "https://www.xjhc.gov.cn/xjhc/c116859/201603/cff52643f952480292b3487b44daaa4d.shtml",
+        "credit": "霍城县政府网",
+        "caption": "伊犁将军府大门实景"
+      },
+      {
+        "url": "https://www.xjhc.gov.cn/xjhc/c116859/201603/cff52643f952480292b3487b44daaa4d.shtml",
+        "source": "https://www.xjhc.gov.cn/xjhc/c116859/201603/cff52643f952480292b3487b44daaa4d.shtml",
+        "credit": "霍城县政府网",
+        "caption": "院景与二堂现场组图"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "huiyuan-gate",
+        "scene": "霍城县惠远古城中心钟鼓楼，从街面远眺多层歇山风格中式塔楼与古城街巷，依据当地真实地标。",
+        "caption": "惠远古城院门意象"
+      },
+      {
+        "key": "huiyuan-court",
+        "scene": "伊犁将军府历史院落，青砖台阶、木结构屋檐、整齐中轴与院树，以院落空间为重点，不虚构展品文字。",
+        "caption": "将军府院落意象"
+      }
+    ]
+  },
+  "六星街": {
+    "why": "散步和吃晚饭可以合在一起，特别适合作为伊宁落地晚到或返程前的轻松一站。",
+    "feature": "从六向放射形街巷看庭院、彩色外墙，再就近找列巴、冰淇淋等简食。",
+    "notice": "住民庭院先问再进。自驾宜在街区外找合规停车位，打车在同一处集合。",
+    "duration": "45–90 分钟",
+    "when": "第 1 天或第 7 天傍晚",
+    "photos": [
+      {
+        "url": "https://www3.xinhuanet.com/politics/20250926/9fa9aa10ef9341eab997ea0ed4432d15/c.html",
+        "source": "https://www3.xinhuanet.com/politics/20250926/9fa9aa10ef9341eab997ea0ed4432d15/c.html",
+        "credit": "新华社",
+        "caption": "六星街街景组图"
+      }
+    ],
+    "existing": [
+      "street"
+    ],
+    "prompt": [
+      {
+        "key": "street-second",
+        "scene": "伊宁六星街放射形的街口及有花木的公共小巷，视距较开阔，扫过彩色墙面、庭院外侧和步行街，不画无依据人流和店招。",
+        "caption": "六星街另一条彩色街巷"
+      }
+    ]
+  },
+  "伊犁老城·喀赞其": {
+    "why": "想看伊宁日常生活街巷，喀赞其的蓝门和院墙比赶点更有代表性。",
+    "feature": "一幅看蓝色木门近景，一幅从公共巷道看老城街面的连续建筑；附近可接新光街。",
+    "notice": "院门内为居民空间，先取得同意再进入或拍摄。家访与观光交通以当日项目为准。",
+    "duration": "约 1.5–2.5 小时",
+    "when": "第 7 天午后，返程准备优先",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112431/202505/e5954abc7a0946ac865b9990d2cb1e4e.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112431/202505/e5954abc7a0946ac865b9990d2cb1e4e.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "伊犁老城的实地街景"
+      }
+    ],
+    "existing": [
+      "door"
+    ],
+    "prompt": [
+      {
+        "key": "door-second",
+        "scene": "伊宁市喀赞其生活街巷，一个较宽的公共老城小巷，连续的浅蓝和青蓝院墙、木门、树荫，街面视角，不复用近距离单扇蓝门。",
+        "caption": "喀赞其蓝墙街巷"
+      }
+    ]
+  },
+  "伊犁州博物馆": {
+    "why": "伊宁雨天可以把部分露天游线换成馆内展陈，顺手了解伊犁的历史和地方文化。",
+    "feature": "从馆区抵达外观切到馆内历史展陈，重点看内容而非追着展厅打卡。",
+    "notice": "如意街 44 号。出发前核实预约、周一闭馆、停检和当日展项。",
+    "duration": "约 1.5–2 小时",
+    "when": "第 4 或第 7 天雨天备选",
+    "photos": [
+      {
+        "url": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202106/806b83758bfc4b089987b760ee99f494.shtml",
+        "source": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202106/806b83758bfc4b089987b760ee99f494.shtml",
+        "credit": "新疆文旅厅",
+        "caption": "伊犁州博物馆新馆资料"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "yili-museum-exterior",
+        "scene": "伊犁州博物馆馆区抵达与开放广场，参考实景建筑轮廓，保留真实地域材质，画面不写建筑招牌。",
+        "caption": "伊犁州博物馆片区意象"
+      },
+      {
+        "key": "yili-museum-gallery",
+        "scene": "伊犁历史陈列室内的参观视角，以受控照明、留白与历史展柜为视觉，不复刻或凭空命名单件文物。",
+        "caption": "伊犁考古展陈意象"
+      }
+    ]
+  },
+  "特克斯太极坛": {
+    "why": "从老城中心辨认八条放射街，之后走到离街吃饭，一下午完成县城的主要体验。",
+    "feature": "楼顶角度识别八卦格局，地面角度看中心岛、向外延展的街线与人行空间。",
+    "notice": "中心坛、离街和滨河大道的县博物馆新馆是三处。节目与入内开放以当地告示为准。",
+    "duration": "45–75 分钟",
+    "when": "第 5 天下半天抵达后",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112876/202610/dc61b0ff2e4f4fd7a7122f6aada48f9a/images/20261009164752245008.jpg",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112876/202610/dc61b0ff2e4f4fd7a7122f6aada48f9a.shtml",
+        "caption": "特克斯太极坛实景",
+        "credit": "伊犁州政府网"
+      },
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112427/202507/4c863995807b462a81018cfd9aeb712a.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112427/202507/4c863995807b462a81018cfd9aeb712a.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "太极坛与八卦城资料"
+      }
+    ],
+    "existing": [
+      "tekes"
+    ],
+    "prompt": [
+      {
+        "key": "tekes-plaza",
+        "scene": "特克斯老城太极坛中心广场地面视角，看城市放射街口与中心公共广场，不采用滨河新馆的建筑，依据真实中心轮廓。",
+        "caption": "太极坛八柱与坛顶纹样意象"
+      }
+    ]
+  },
+  "特克斯县博物馆新馆": {
+    "why": "草原临时停运时留在县城，博物馆新馆能给第 6 天安排一段有内容的室内活动。",
+    "feature": "馆内展陈包括特克斯历史与易经八卦文化，也涉及自然和非遗。",
+    "notice": "按「滨河大道太极广场」核对新馆，和太极坛中心景点分开。查停检、开放和预约。",
+    "duration": "约 1.5–2 小时",
+    "when": "第 6 天，草原不适合出行时",
+    "photos": [
+      {
+        "url": "https://paper.people.com.cn/rmrbhwb/pc/content/202606/09/content_30162105.html",
+        "source": "https://paper.people.com.cn/rmrbhwb/pc/content/202606/09/content_30162105.html",
+        "credit": "人民日报海外版",
+        "caption": "新馆展厅实景及开馆报道"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "tekes-museum-exterior",
+        "scene": "特克斯县博物馆新馆的外观从滨河大道一侧到达广场的视角，参考2026开馆报道的真实建筑，避免以老城坛楼替代。",
+        "caption": "滨河太极广场场馆片区意象"
+      },
+      {
+        "key": "tekes-museum-gallery",
+        "scene": "特克斯县博物馆新馆的主题展陈意象，一侧可见展柜和易经八卦主题展墙的光影，不复刻具体展品与文字。",
+        "caption": "特克斯地方文物意象"
+      }
+    ]
+  },
+  "喀拉峻布拉克门票站": {
+    "why": "D6 想走草原线，从这里核对实名票、停车和景交车，进山换乘步骤更清楚。",
+    "feature": "先在入口片区看导向，进山后从换乘内容转到草原。两种景别用于认识过程。",
+    "notice": "核对的是布拉克草原线，当天建设和交通导行可能调整。确认最后下山车和集合点。",
+    "duration": "县城过来预留约 45–70 分钟，另计检票",
+    "when": "第 6 天上午",
+    "photos": [
+      {
+        "url": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml",
+        "source": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml",
+        "credit": "新疆文旅厅",
+        "caption": "喀拉峻实地风光 · 草原片区"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "bulak-approach",
+        "scene": "喀拉峻布拉克草原线入口片区接近山地公路与换乘开阔地的示意，侧重到达环境，不虚构售票厅位置或招牌。",
+        "caption": "布拉克抵达和换乘示意"
+      },
+      {
+        "key": "bulak-grass",
+        "scene": "从喀拉峻布拉克方向乘景交车进入草原的过渡风光，沿山地车行路看到缓坡、草原与树线。示意片区环境。",
+        "caption": "布拉克草原方向"
+      }
+    ]
+  },
+  "喀拉峻鲜花台": {
+    "why": "草甸、野花和远山在同一段视线里展开，是草原线最适合停下来走一小段的一站。",
+    "feature": "低机位看当季花草纹理，稍开阔处看起伏坡面和远方雪岭。",
+    "notice": "不离开开放步道踩花。雾雨和路湿时缩短步行，到站先问下一班车。",
+    "duration": "45–75 分钟",
+    "when": "第 6 天进草原后，花况以当天为准",
+    "photos": [
+      {
+        "url": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml",
+        "source": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml",
+        "credit": "新疆文旅厅",
+        "caption": "喀拉峻夏季草甸组图"
+      }
+    ],
+    "existing": [
+      "flower"
+    ],
+    "prompt": [
+      {
+        "key": "flower-boardwalk",
+        "scene": "从喀拉峻鲜花台开放的草原观景步道平视广阔六月草甸，细碎花草由近至远缓慢消失在雪峰下，和山花近景形成独立角度。",
+        "caption": "沿鲜花台步道看草甸"
+      }
+    ]
+  },
+  "喀拉峻猎鹰台": {
+    "why": "由起伏草原转到库尔代森林峡谷，能看见喀拉峻地形在很短距离内的反差。",
+    "feature": "观景台侧的草甸与雪岭作为近景，也可朝深绿的峡谷远眺。",
+    "notice": "先核回程区间车，再决定步行长度。遇雷雨、风强或能见度差时优先减掉这站。",
+    "duration": "30–75 分钟",
+    "when": "第 6 天，鲜花台后且车程有余量时",
+    "photos": [
+      {
+        "url": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml",
+        "source": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml",
+        "credit": "新疆文旅厅",
+        "caption": "喀拉峻草原和森林景观"
+      }
+    ],
+    "existing": [
+      "falcon"
+    ],
+    "prompt": [
+      {
+        "key": "falcon-valley",
+        "scene": "喀拉峻猎鹰台远俯库尔代森林峡谷的宽幅视角，深绿云杉顺谷壁和溪流方向延展，少量草坡框住前景，不虚构楼台。",
+        "caption": "从猎鹰台方向看森林峡谷"
+      }
+    ]
+  },
+  "特克斯离街民俗风情步行街": {
+    "why": "八卦城慢走后在离街找到一桌晚饭，能顺道体验县城生活和非遗小店。",
+    "feature": "公共街巷两侧有庭院、手作空间与地方小吃。从街景切到门窗、砖木和摊铺细部。",
+    "notice": "从太极坛步行接入，车辆停在街外。住民院门和人物先征同意再拍。",
+    "duration": "45–90 分钟，连晚餐可更久",
+    "when": "第 5 天傍晚",
+    "photos": [
+      {
+        "url": "https://www.xjyl.gov.cn/xjylz/c112426/202608/fc2ab605e3484bd9a20bab783ae63105.shtml",
+        "source": "https://www.xjyl.gov.cn/xjylz/c112426/202608/fc2ab605e3484bd9a20bab783ae63105.shtml",
+        "credit": "伊犁州政府网",
+        "caption": "特色街巷和非遗工坊报道"
+      }
+    ],
+    "existing": [],
+    "prompt": [
+      {
+        "key": "tekes-lane",
+        "scene": "特克斯离街民俗风情步行街公共巷道实景题材，街面建筑尺度较低，庭院相邻，地面步行视角，不与伊宁六星街相混。",
+        "caption": "离街傍晚的步行街巷"
+      },
+      {
+        "key": "tekes-lane-detail",
+        "scene": "特克斯离街的非遗手工店邻近街面局部，彩绘门窗、木砖纹理、小摊和街道，突出与上图不同的近景，无可辨认店铺标牌。",
+        "caption": "离街的木门与巷口细节"
+      }
+    ]
+  }
+}

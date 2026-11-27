@@ -1,0 +1,129 @@
+{
+  "自贡站": {
+    "key": "zigong-station",
+    "caption": "银白盐晶幕墙与弧形站房",
+    "refs": [["四川在线 · 自贡站站房实景", "https://sichuan.scol.com.cn/ggxw/202106/58194137.html"]]
+  },
+  "成都天府国际机场": {
+    "key": "tfu-airport",
+    "caption": "双翼航站楼与综合交通中心",
+    "refs": [["成都机场集团 · 天府机场航站楼图", "https://www.cdairport.com/Uploadfiles/Files/2022-6-13/2022613170494920.pdf"]]
+  },
+  "伊犁伊宁国际机场": {
+    "key": "yining-airport",
+    "caption": "伊宁城郊的航站楼与远山",
+    "refs": [["伊犁州人民政府 · 伊宁机场航拍", "https://www.xjyl.gov.cn/xjylz/c112426/202603/e795082ea366487b95d6e8a7967929ec.shtml"]]
+  },
+  "天府机场站": {
+    "key": "tfu-rail",
+    "caption": "机场下方的高铁站台",
+    "refs": [["四川在线 · 机场高铁站实拍", "https://sichuan.scol.com.cn/ggxw/202312/82433776.html"]]
+  },
+  "全季酒店（伊宁国际机场六星街景区店）": {
+    "key": "hotel-ji-yining",
+    "caption": "全季酒店所在的飞机场路一带",
+    "refs": [["华住会 · 全季伊宁机场酒店", "https://m.huazhu.com/Hotel/Detail/9012034"]]
+  },
+  "赛湖星辰酒店（赛里木湖景区东门游客中心店）": {
+    "key": "hotel-stars",
+    "caption": "赛湖星辰所在的东门住宿片区",
+    "address": "博乐市净海路10号云海湖畔，楼栋请向酒店确认",
+    "refs": [["携程 · 赛湖星辰地址与店家相册", "https://m.ctrip.com/html5/hotel/hoteldetail/135397544.html"]]
+  },
+  "赛湖印象酒店": {
+    "key": "hotel-impression",
+    "caption": "赛湖印象周边的东门北侧街景",
+    "address": "博乐市赛里木湖游客中心北侧约900米",
+    "refs": [["携程 · 赛湖印象地址与店家相册", "https://m.ctrip.com/html5/hotel/hoteldetail/127375053.html"]]
+  },
+  "全季酒店（特克斯八卦城九宫商业广场店）": {
+    "key": "hotel-ji-tekes",
+    "caption": "全季酒店所在的九宫新城",
+    "refs": [["携程 · 特克斯九宫广场全季店家相册", "https://hotels.ctrip.com/hotels/120313365.html"]]
+  },
+  "汉庭酒店（伊宁环球港六星街景区店）": {
+    "key": "hotel-hanting",
+    "title": "汉庭酒店（伊宁国际机场六星街景区店）",
+    "caption": "汉庭酒店所在的解放西路",
+    "refs": [
+      ["携程 · 汉庭当前店名与地址", "https://hotels.ctrip.com/hotels/134526694.html"],
+      ["Trip.com · 同门店相册", "https://us.trip.com/hotels/yining-hotel-detail-134526694/hanting-hotel/photo.html"]
+    ]
+  },
+  "特克斯丽呈明宇酒店（八卦城太极坛店）": {
+    "key": "hotel-licheng",
+    "caption": "丽呈明宇酒店所在的太极广场一带",
+    "refs": [["携程 · 特克斯丽呈明宇店家相册", "https://hotels.ctrip.com/hotels/128057592.html"]]
+  },
+  "柳芭手工面包坊": {
+    "key": "bakery-liuba",
+    "caption": "柳芭面包坊的俄式手工列巴",
+    "refs": [
+      ["文旅部 · 伊犁河谷的非遗滋味之旅", "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"],
+      ["伊犁州人民政府 · 六星街俄罗斯面包房", "https://www.xjyl.gov.cn/xjylz/c112876/202603/57d55fb6219a4daba874221b4b9bbf3d.shtml"]
+    ]
+  },
+  "棘棘果王冰淇淋店": {
+    "key": "ice-shop",
+    "caption": "棘棘果王的传统手工冰淇淋",
+    "refs": [["文旅部 · 伊犁传统手工冰淇淋", "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"]]
+  },
+  "马白开来羊排揪片子": {
+    "key": "lamb-seated",
+    "caption": "马白开来的羊排与手揪面片",
+    "refs": [["文旅部 · 回族羊排揪片子制作技艺", "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"]]
+  },
+  "霍城县清水河镇": {
+    "key": "qingshuihe-food",
+    "caption": "清水河镇区的沿途用餐场景",
+    "refs": [["霍城县人民政府 · 清水河镇空间规划", "https://www.xjhc.gov.cn/xjhc/c113528/202507/21af97458a6d454cb2bb1ecb0c671720/files/52694d7d7e0547a994a56eac28d6354b.pdf"]]
+  },
+  "伊宁市新光街": {
+    "key": "xinguang-food",
+    "caption": "伊犁老城南门附近的新光街小吃",
+    "refs": [["新疆日报 · 新光街小吃走访", "https://xjrb.ts.cn/xjrb/20260723/260683.html"]]
+  },
+  "伊宁市美食大巴扎": {
+    "key": "bazaar-food",
+    "caption": "汉人街大巴扎的馕与市场摊位",
+    "refs": [
+      ["伊犁州人民政府 · 逛伊宁市美食大巴扎", "https://www.xjyl.gov.cn/xjylz/c112874/202112/58c57b85a84543bea48be281eeb4ba8e.shtml"],
+      ["人民网 · 汉人街大巴扎采访", "https://media.people.com.cn/n1/2019/0222/c14677-30896418.html"]
+    ]
+  },
+  "高氏老口味月饼": {
+    "key": "moon-shop",
+    "caption": "惠远高氏的传统手工月饼",
+    "refs": [["文旅部 · 高氏老口味月饼制作技艺", "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"]]
+  },
+  "阿舍凉粉": {
+    "key": "ashe-snack",
+    "caption": "霍城阿舍的一碟凉粉",
+    "refs": [["伊犁州人民政府 · 阿舍凉粉", "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"]]
+  },
+  "88号老美味羊杂": {
+    "key": "food-88",
+    "caption": "芦草沟镇88号的一碗羊杂",
+    "refs": [["伊犁州人民政府 · 88号老美味羊杂", "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"]]
+  },
+  "蓝墙面肺子": {
+    "key": "blue-offal",
+    "caption": "蓝墙面肺子的米肠与面肺子",
+    "refs": [["伊犁州人民政府 · 蓝墙面肺子", "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"]]
+  },
+  "塔塔尔院子糕点坊": {
+    "key": "tatar-bakery",
+    "caption": "塔塔尔院子的牛奶拿破仑酥皮",
+    "refs": [["伊犁州人民政府 · 塔塔尔院子糕点坊", "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"]]
+  },
+  "赛湖东门餐饮区": {
+    "key": "lake-food-zone",
+    "caption": "东门新游客中心二楼美食广场",
+    "refs": [["博州融媒体 · 新游客中心餐饮区", "https://www.boznews.cn/sy/zhxw/202505/t20250508_28391133.html"]]
+  },
+  "特克斯离街餐饮区": {
+    "key": "tekes-food-zone",
+    "caption": "离街的柴火馕与红柳烤肉",
+    "refs": [["文旅部 · 特克斯离街非遗餐饮", "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"]]
+  }
+}

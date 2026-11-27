@@ -1,0 +1,266 @@
+{
+  "伊犁伊宁国际机场": {
+    "lon": 81.330581,
+    "lat": 43.956026,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/way/167862517"
+  },
+  "赛里木湖景区新游客中心": {
+    "lon": 81.3830361,
+    "lat": 44.6141481,
+    "precision": "area",
+    "source": "https://www.openstreetmap.org/node/12945851201"
+  },
+  "果子沟松树头观桥区": {
+    "lon": 81.161971,
+    "lat": 44.472969,
+    "precision": "area",
+    "source": "https://www.amap.com/place/B0LUVMDK37"
+  },
+  "月亮湾": {
+    "lon": 81.373098,
+    "lat": 44.605295,
+    "precision": "area",
+    "source": "https://www.grgtest.com/vancheerfile/Files/2022/10/20221031115845015.pdf"
+  },
+  "点将台": {
+    "lon": 81.066234,
+    "lat": 44.688404,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/node/8993503147"
+  },
+  "克勒涌珠": {
+    "lon": 81.019383,
+    "lat": 44.560351,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/node/9169779114"
+  },
+  "西海草原": {
+    "lon": 80.989408,
+    "lat": 44.577587,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/node/13019199958"
+  },
+  "松树头": {
+    "lon": 81.140929,
+    "lat": 44.502571,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/node/12946625301"
+  },
+  "解忧公主薰衣草农场": {
+    "lon": 80.905527,
+    "lat": 44.284771,
+    "precision": "area",
+    "source": "https://lwtj.shzu.edu.cn/openfile?dbid=72&lwsing=86c72cf632180d5adf527b59bef5288d&objid=52_53_57_57_49"
+  },
+  "解忧公主薰衣草园": {
+    "lon": 80.752485,
+    "lat": 44.167387,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/way/1306707228"
+  },
+  "特克斯太极坛": {
+    "lon": 81.83696,
+    "lat": 43.2138,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/way/882689595"
+  },
+  "喀拉峻布拉克门票站": {
+    "lon": 82.04049,
+    "lat": 43.093208,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/way/1000337705"
+  },
+  "喀拉峻鲜花台": {
+    "lon": 82.19107,
+    "lat": 43.03596,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/node/9233707238"
+  },
+  "喀拉峻猎鹰台": {
+    "lon": 82.220296,
+    "lat": 43.006703,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/node/9233707209"
+  },
+  "全季酒店（伊宁国际机场六星街景区店）": {
+    "lon": 81.318655,
+    "lat": 43.928844,
+    "precision": "point",
+    "source": "https://hotels.ctrip.com/hotels/104458037.html"
+  },
+  "赛湖星辰酒店（赛里木湖景区东门游客中心店）": {
+    "lon": 81.387879,
+    "lat": 44.614324,
+    "precision": "point",
+    "source": "https://hotels.ctrip.com/hotels/135397544.html"
+  },
+  "赛湖印象酒店": {
+    "lon": 81.391675,
+    "lat": 44.609415,
+    "precision": "point",
+    "source": "https://hotels.ctrip.com/hotels/127375053.html"
+  },
+  "全季酒店（特克斯八卦城九宫商业广场店）": {
+    "lon": 81.862216,
+    "lat": 43.219859,
+    "precision": "point",
+    "source": "https://hotels.ctrip.com/hotels/120313365.html"
+  },
+  "汉庭酒店（伊宁环球港六星街景区店）": {
+    "lon": 81.3083,
+    "lat": 43.924822,
+    "precision": "point",
+    "source": "https://hotels.ctrip.com/hotels/134526694.html"
+  },
+  "特克斯丽呈明宇酒店（八卦城太极坛店）": {
+    "lon": 81.847026,
+    "lat": 43.202577,
+    "precision": "point",
+    "source": "https://hotels.ctrip.com/hotels/128057592.html"
+  },
+  "六星街": {
+    "lon": 81.30547,
+    "lat": 43.931558,
+    "precision": "point",
+    "source": "https://www.amap.com/place/B0KDYAY50F"
+  },
+  "伊犁州博物馆": {
+    "lon": 81.260329,
+    "lat": 43.91267,
+    "precision": "point",
+    "source": "https://www.amap.com/place/B0FFKM9NI6"
+  },
+  "天鹅乐水": {
+    "lon": 80.988446,
+    "lat": 44.61498,
+    "precision": "area",
+    "source": "https://www.amap.com/place/B0HAJP4WKY"
+  },
+  "漫心忘忧谷": {
+    "lon": 80.937489,
+    "lat": 44.251326,
+    "precision": "area",
+    "source": "https://www.amap.com/place/B0KUKB4OIZ"
+  },
+  "成都天府国际机场": {
+    "lon": 104.443891,
+    "lat": 30.310543,
+    "precision": "point",
+    "source": "https://www.amap.com/place/B0FFH0JJ8F"
+  },
+  "伊宁市美食大巴扎": {
+    "lon": 81.335854,
+    "lat": 43.911653,
+    "precision": "point",
+    "source": "https://www.amap.com/place/B0FFKSDAI4"
+  },
+  "霍城县清水河镇": {
+    "lon": 80.75794,
+    "lat": 44.18986,
+    "precision": "area",
+    "source": "https://zh.wikipedia.org/wiki/%E6%B8%85%E6%B0%B4%E6%B2%B3%E9%95%87_%28%E9%9C%8D%E5%9F%8E%E5%8E%BF%29"
+  },
+  "惠远古城·伊犁将军府": {
+    "lon": 80.909886,
+    "lat": 43.99325,
+    "precision": "point",
+    "source": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E7%8A%81%E5%B0%86%E5%86%9B%E5%BA%9C"
+  },
+  "柳芭手工面包坊": {
+    "lon": 81.30547,
+    "lat": 43.931558,
+    "precision": "area",
+    "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+  },
+  "棘棘果王冰淇淋店": {
+    "lon": 81.30547,
+    "lat": 43.931558,
+    "precision": "area",
+    "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+  },
+  "高氏老口味月饼": {
+    "lon": 80.909886,
+    "lat": 43.99325,
+    "precision": "area",
+    "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+  },
+  "伊犁老城·喀赞其": {
+    "lon": 81.32998,
+    "lat": 43.90951,
+    "precision": "area",
+    "source": "https://www.openstreetmap.org/node/9169745830"
+  },
+  "特克斯离街民俗风情步行街": {
+    "lon": 81.83877,
+    "lat": 43.20604,
+    "precision": "point",
+    "source": "https://www.openstreetmap.org/node/12925900501"
+  },
+  "特克斯县博物馆新馆": {
+    "lon": 81.846648,
+    "lat": 43.203818,
+    "precision": "point",
+    "source": "https://www.amap.com/place/B0LKPX0FAQ"
+  },
+  "自贡站": {
+    "lon": 104.877369,
+    "lat": 29.357211,
+    "precision": "point",
+    "source": "https://zh.wikipedia.org/wiki/%E8%87%AA%E8%B2%A2%E7%AB%99"
+  },
+  "天府机场站": {
+    "lon": 104.441967,
+    "lat": 30.314111,
+    "precision": "area",
+    "source": "https://www.amap.com/place/B0I1CZ7OXP"
+  },
+  "马白开来羊排揪片子": {
+    "lon": 81.837619,
+    "lat": 43.22097,
+    "precision": "point",
+    "source": "https://gs.ctrip.com/html5/you/foods/fooddetail/0/20301920.html"
+  },
+  "伊宁市新光街": {
+    "lon": 81.31852,
+    "lat": 43.8991,
+    "precision": "area",
+    "source": "https://www.openstreetmap.org/way/183642559"
+  },
+  "阿舍凉粉": {
+    "lon": 80.8727,
+    "lat": 44.0512,
+    "precision": "area",
+    "source": "https://www.xjyl.gov.cn/xjylz/c112874/202407/de55c45ba97a4afbbfc67c18c6272ecf.shtml"
+  },
+  "88号老美味羊杂": {
+    "lon": 80.852889,
+    "lat": 44.236153,
+    "precision": "area",
+    "source": "https://www.xjhc.gov.cn/xjhc/c116048/202602/c8a694de0dc547fbbfea73b74e549822.shtml"
+  },
+  "蓝墙面肺子": {
+    "lon": 81.305633,
+    "lat": 43.932431,
+    "precision": "point",
+    "source": "https://gs.ctrip.com/html5/you/foods/fooddetail/0/127802585.html"
+  },
+  "塔塔尔院子糕点坊": {
+    "lon": 81.307702,
+    "lat": 43.930536,
+    "precision": "point",
+    "source": "https://gs.ctrip.com/html5/you/foods/fooddetail/0/152921740.html"
+  },
+  "赛湖东门餐饮区": {
+    "lon": 81.3830361,
+    "lat": 44.6141481,
+    "precision": "area",
+    "source": "https://www.boznews.cn/sy/zhxw/202505/t20250508_28391133.html"
+  },
+  "特克斯离街餐饮区": {
+    "lon": 81.83877,
+    "lat": 43.20604,
+    "precision": "area",
+    "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+  }
+}

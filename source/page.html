@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f2e7">
+<meta name="description" content="从自贡出发，经成都往返伊宁，八天七晚走赛里木湖、霍城和喀拉峻。适合五至六位同行者。">
+<title>赛里木湖畔 · 伊犁八日</title>
+<!-- Bundled font licenses
+@@FONTLICENSES@@
+-->
+<style>@@FONTS@@</style>
+<style>@@STYLE@@</style>
+<style>@@ARTSTYLE@@</style>
+</head>
+<body id="top">
+<a class="skip" href="#itinerary">跳到八天行程</a>
+<header class="head"><div class="shell header-inner">
+ <a class="brand" href="#top">@@MARKLAKE@@<span>赛里木湖畔</span></a>
+ <nav class="navigation" aria-label="攻略导航">
+  <a href="#itinerary">@@MARKROAD@@行程</a><a href="#directory">@@MARKPIN@@地点</a><a href="#table">@@MARKFOOD@@美食</a><a href="#prep">@@MARKLAV@@行前</a><a href="#return">@@MARKTICKET@@返程</a>
+ </nav>
+ <div class="header-end"><span class="header-note">新疆 · 伊犁河谷</span><button type="button" id="motion-toggle" class="motion-control interactive" aria-pressed="false">减少动效</button></div>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+ @@HEROIMG@@
+ <div class="hero-wash"></div>
+ <div class="shell hero-inner"><div class="hero-copy">
+  <p class="hero-meta">自贡往返 <span>·</span> 八天七晚 <span>·</span> 五至六人</p>
+  <h1 id="hero-title"><span>伊犁八日</span>赛里木湖畔</h1>
+  <p class="hero-deck"><span>住两晚湖东，留一整天给湖。</span><span>再经霍城花田，去特克斯看喀拉峻草甸。</span></p>
+  <div class="hero-actions"><a class="primary" href="#itinerary">打开八天行程</a><a class="hero-link" href="#route">先看全程路线</a></div>
+ </div></div>
+ <button class="hero-credit image-open" type="button" data-image="cover" data-caption="赛里木湖 · 夏季湖岸插画">赛里木湖 · 旅行插画 <span aria-hidden="true">⤢</span></button>
+</section>
+<nav class="route-tape shell" aria-label="主要停留点">
+ <a href="#directory" data-region-jump="yining"><span class="station"></span><strong>伊宁</strong><span>第 1、4、7 晚 · 进出伊犁</span></a>
+ <a href="#lake"><span class="station"></span><strong>赛里木湖</strong><span>第 2–3 晚 · 东门外</span></a>
+ <a href="#directory" data-region-jump="tekes"><span class="station"></span><strong>特克斯</strong><span>第 5–6 晚 · 喀拉峻</span></a>
+</nav>
+<section class="journey" id="route" aria-labelledby="route-title"><div class="shell section">
+ <div class="section-head"><div class="title-cluster">@@MARKROAD@@<div><h2 id="route-title">从自贡到伊犁河谷</h2><p class="route-basics"><span>首选 2027 年 6 月 20–27 日</span><span>在伊宁取还车</span><span>三处住宿</span></p></div></div><div class="point-hotlinks"><a class="quiet-link" href="#trip-points">打开地点地图</a><a class="quiet-link" href="#stay">看七晚住处</a></div></div>
+ <div class="route-layout map-spread">
+  <div class="route-scale interactive"><label for="route-range">预览全程或指定日期</label>
+   <div class="scale-track"><span class="rail-grip" aria-hidden="true"></span><input id="route-range" type="range" min="0" max="8" step="1" value="0" aria-label="选择预览日期"><div class="scale-marks" aria-hidden="true"></div></div>
+   <div class="route-tabs" aria-label="线路预览日期">@@ROUTETABS@@</div>
+  </div>
+  <figure class="geo-figure interactive">
+   <div class="map-topline">
+    <div class="geo-map-title"><h3 id="trip-map-title">伊犁河谷</h3><p id="route-map-mode">新疆段全程</p></div>
+    <div class="geo-controls" aria-label="调整全程地图"><button type="button" data-map-zoom="out" aria-label="缩小全程地图">−</button><button type="button" data-map-zoom="in" aria-label="放大全程地图">＋</button><button type="button" data-map-zoom="reset">复位</button></div>
+   </div>
+   <div class="trip-chart geo-stage" role="group" aria-labelledby="trip-map-title" aria-describedby="map-keyboard" tabindex="0" data-map="ili" data-route-view="overview">
+    <canvas id="trip-map" width="1000" height="850" aria-hidden="true"></canvas>
+    <div class="geo-labels">
+     <button class="geo-marker" type="button" data-geo="sayram" data-route-day="3" data-symbol="water" data-mark-side="east">赛里木湖</button>
+     <button class="geo-marker" type="button" data-geo="lavender" data-route-day="4" data-symbol="flower" data-mark-side="east">四宫村花田</button>
+     <button class="geo-marker" type="button" data-geo="bridge" data-route-day="2" data-symbol="bridge" data-mark-side="east">果子沟大桥</button>
+     <button class="geo-marker" type="button" data-geo="airport" data-route-day="1" data-symbol="airport" data-mark-side="east">伊宁机场</button>
+     <button class="geo-marker" type="button" data-geo="yining" data-route-day="7" data-symbol="streets" data-mark-side="west">伊宁市</button>
+     <button class="geo-marker" type="button" data-geo="tekes" data-route-day="5" data-symbol="streets" data-mark-side="west">特克斯八卦城</button>
+     <button class="geo-marker" type="button" data-geo="bu" data-route-day="6" data-symbol="mountain" data-mark-side="east">喀拉峻</button>
+    </div>
+    <div class="geo-compass" aria-hidden="true">北</div>
+    <div class="geo-scale" aria-hidden="true"><i></i><span></span></div>
+   </div>
+   <figcaption class="geo-caption"><div class="map-legend"><span class="legend-route" id="route-legend-text">新疆段自驾线路</span><span class="legend-road">主要道路</span><span class="legend-water">水系</span></div>@@MAPCREDITS@@</figcaption>
+  </figure>
+  <div class="trip-preview" aria-live="polite">@@TRIPFRAMES@@</div>
+ </div>
+</div></section>
+<section class="itinerary-chapter" id="itinerary" aria-labelledby="itinerary-title"><div class="section shell">
+ <div class="section-head">
+  <div class="title-cluster">@@MARKROAD@@<div><h2 id="itinerary-title">八天怎么走</h2><p>首选 2027 年 6 月 20–27 日。按实售航班定档，全篇用北京时间。</p></div></div>
+  <a class="quiet-link" href="#transport">看去程与用车</a>
+ </div>
+ <details class="reading-drawer route-overview"><summary><span class="drawer-label">出发日期和八天落脚一览</span></summary>
+ <div class="drawer-body">
+  <p>首选 6 月 20 日（周日）出发。环湖和上草原都落在工作日。</p>
+  <p>航班或房源不合适时，在 6 月 16–30 日内择连续 8 天，再按新日期核实花情。</p>
+  <ol>@@OVERVIEW@@</ol>
+ </div>
+ </details>
+ <div class="day-strip" aria-label="切换当天">@@DAYNAV@@</div>
+ <div class="days">@@DAYS@@</div>
+</div></section>
+<section class="lake-section" id="lake" aria-labelledby="lake-title">
+ <div class="shell section">
+  <div class="section-head"><div class="title-cluster">@@MARKLAKE@@<div><h2 id="lake-title">一圈赛里木湖</h2><p>第 3 天 · 环湖道路约 92 公里。点选湖岸查看停留建议与入口。</p></div></div><a class="quiet-link" href="#day-3">回到第 3 天</a></div>
+  <div class="atlas map-spread">
+   <div class="shore-tabbar interactive" aria-label="按岸段选停靠点">
+    <span class="shore-tab-title">选一段湖岸</span>
+    <button type="button" data-point="0" aria-pressed="true">东岸</button><button type="button" data-point="1" aria-pressed="false">北岸</button><button type="button" data-point="2" aria-pressed="false">西岸</button><button type="button" data-point="3" aria-pressed="false">南岸</button>
+   </div>
+   <figure class="geo-figure interactive">
+    <div class="map-topline">
+     <div class="geo-map-title"><h3 id="lake-map-title">环湖停靠</h3><p id="lake-map-mode">东门与月亮湾</p></div>
+     <div class="geo-controls" aria-label="调整环湖地图"><button type="button" data-map-zoom="out" aria-label="缩小环湖地图">−</button><button type="button" data-map-zoom="in" aria-label="放大环湖地图">＋</button><button type="button" data-map-zoom="reset">复位</button></div>
+    </div>
+    <div class="map-board geo-stage" role="group" aria-labelledby="lake-map-title" aria-describedby="map-keyboard" tabindex="0" data-map="lake">
+     <canvas id="lake-map" width="960" height="855" aria-hidden="true"></canvas>
+     <div class="geo-labels">
+      <button type="button" class="geo-marker map-point" data-point="0" data-geo="east" data-symbol="gate" data-mark-side="east" aria-pressed="true">东门</button>
+      <button type="button" class="geo-marker map-point" data-point="1" data-geo="terrace" data-symbol="tower" data-mark-side="east" aria-pressed="false">点将台</button>
+      <button type="button" class="geo-marker map-point" data-point="2" data-geo="spring" data-symbol="water" data-mark-side="east" aria-pressed="false">克勒涌珠</button>
+      <button type="button" class="geo-marker map-point" data-point="3" data-geo="pine" data-symbol="mountain" data-mark-side="west" aria-pressed="false">松树头</button>
+      <span class="map-reference-pin" data-geo="moon" data-mark-side="west" data-symbol="water">月亮湾</span>
+      <span class="map-reference-pin" data-geo="grasswest" data-mark-side="east" data-symbol="grass">西海草原</span>
+      <span class="map-reference-pin" data-geo="south" data-mark-side="east" data-symbol="gate">南门</span>
+      <span class="map-reference-pin" data-geo="bridge" data-mark-side="east" data-symbol="bridge">果子沟大桥</span>
+     </div>
+     <div class="geo-compass" aria-hidden="true">北</div>
+     <div class="geo-scale" aria-hidden="true"><i></i><span></span></div>
+    </div>
+    <figcaption class="geo-caption"><div class="map-legend"><span class="legend-route">环湖参考路段</span><span class="legend-road">外围道路</span></div>@@MAPCREDITS@@</figcaption>
+   </figure>
+   <div class="atlas-content" id="atlas-content">@@ATLAS@@</div>
+  </div>
+  <div class="lake-notes">
+   <details class="reading-drawer"><summary><span class="drawer-label">怎么买门票、约车辆？</span></summary>
+    <div class="drawer-body">
+     <p>按 2026 年 8 月 20 日起的收费公告，6–7 座车自驾服务费为 180 元/车，8–19 座为 300 元/车。游客门票另买。</p>
+     <p>该公告允许在微信「赛里木湖旅游」小程序或同程提前 3 天约车，名额限预约当天。2027 年订票前再核车牌、车型、入口、末班和退款规则。</p>
+     <div class="links">@@LAKEBOOKING@@</div>
+    </div>
+   </details>
+   <details class="reading-drawer"><summary><span class="drawer-label">没约到车，或遇到大风？</span></summary>
+    <div class="drawer-body">
+     <p>把车留在东门合规停车区，转区间车。先问清返回东门的末班和必经站。</p>
+     <p>风雨强或路段临时关闭时，取消西岸远端和登高。官方停运停园，就先留东门镇，按票规退改。要调整住宿时，先确认 G30 是否通行。</p>
+     <div class="links"><a href="tel:09097659990">景区咨询 0909-7659990</a><a href="https://xjdrc.xinjiang.gov.cn/xjfgw/c108396/202403/f896815d1f5f4f699597aae98dd58552.shtml" target="_blank" rel="noopener">区间车历史核价</a></div>
+    </div>
+   </details>
+  </div>
+ </div>
+</section>
+<section class="point-atlas" id="trip-points" aria-labelledby="point-title">
+ <div class="section shell">
+  <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="point-title">沿途地点地图</h2><p>从地标认方位，再找附近的景点、住处和餐饮。</p></div></div><a class="quiet-link" href="#directory">查完整地点图鉴</a></div>
+  <div class="interactive">
+   <div class="point-tools">
+    <nav class="point-filters" aria-label="地图片区"><button type="button" data-point-region="ili" aria-pressed="true">伊犁全程</button><button type="button" data-point-region="lake" aria-pressed="false">赛里木湖</button><button type="button" data-point-region="huocheng" aria-pressed="false">霍城花田</button><button type="button" data-point-region="yining" aria-pressed="false">伊宁市</button><button type="button" data-point-region="tekes" aria-pressed="false">特克斯与草原</button></nav>
+    <fieldset class="point-kinds"><legend class="sr">地图类型</legend><label><input type="checkbox" value="景点" checked><span data-kind-symbol="景点">景点</span></label><label><input type="checkbox" value="住宿" checked><span data-kind-symbol="住宿">住宿</span></label><label><input type="checkbox" value="餐饮" checked><span data-kind-symbol="餐饮">餐饮</span></label></fieldset>
+   </div>
+   <div class="point-layout map-spread">
+    <figure class="geo-figure">
+     <div class="map-topline">
+      <div class="geo-map-title"><h3 id="point-region-title">伊犁全程</h3><p>地标与沿途停靠</p></div>
+      <div class="geo-controls" aria-label="调整地点地图"><button type="button" data-map-zoom="out" aria-label="缩小地点地图">−</button><button type="button" data-map-zoom="in" aria-label="放大地点地图">＋</button><button type="button" data-map-zoom="reset">复位</button></div>
+     </div>
+     <div class="geo-stage point-stage" role="group" aria-labelledby="point-region-title" aria-describedby="map-keyboard" tabindex="0" data-map="poi">
+      <canvas id="point-map" width="1000" height="850" aria-hidden="true"></canvas>
+      <div class="geo-labels" id="point-markers"></div>
+      <div class="geo-compass" aria-hidden="true">北</div>
+      <div class="geo-scale" aria-hidden="true"><i></i><span></span></div>
+     </div>
+     <figcaption class="geo-caption"><div class="map-legend"><span>空心为片区</span><span>点数字查看附近地点</span></div>@@MAPCREDITS@@</figcaption>
+    </figure>
+    <div class="atlas-landmark-strip" id="map-landmarks" hidden><span>片区地标</span><div id="point-landmarks" aria-label="定位片区地标"></div></div>
+    <div class="point-side"><div id="point-selected" class="point-selected" aria-live="polite"></div></div>
+   </div>
+   <details class="reading-drawer point-list-drawer" id="point-list-drawer">
+    <summary><span class="drawer-label">当前片区地点</span><span id="point-count" class="drawer-meta" role="status"></span></summary>
+    <div class="drawer-body"><ul id="point-list" class="point-list" aria-label="当前地图地点"></ul>
+     <nav class="stack-pager point-pager" id="point-pager" aria-label="地图地点翻页" hidden>
+      <button type="button" data-point-step="-1" aria-label="上一页地图地点"><span aria-hidden="true">‹</span></button>
+      <span id="point-page" role="status"></span>
+      <button type="button" data-point-step="1" aria-label="下一页地图地点"><span aria-hidden="true">›</span></button>
+     </nav>
+    </div>
+   </details>
+  </div>
+  <noscript><p>地点、住宿和餐饮地址见下一章的图鉴。</p></noscript>
+ </div>
+</section>
+<section class="directory-chapter" id="directory" aria-labelledby="directory-title"><div class="section shell">
+ <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="directory-title">沿途地点图鉴</h2><p>按片区打开图册，查看停靠时间、地址与地图位置。</p></div></div><a class="quiet-link" href="#trip-points">在地图里找</a></div>
+ <div class="directory-index">
+ <div class="region-tabs interactive" aria-label="地点片区">
+  <button type="button" data-region="all" aria-pressed="true">全部</button><button type="button" data-region="yining" aria-pressed="false">伊宁</button><button type="button" data-region="lake" aria-pressed="false">赛湖与霍城</button><button type="button" data-region="tekes" aria-pressed="false">特克斯</button><button type="button" data-region="transfer" aria-pressed="false">往返接驳</button>
+ </div>
+ <div class="directory-tools interactive">
+  <label class="search"><span>搜索地点</span><input id="place-search" type="search" placeholder="东门、六星街、酒店…" autocomplete="off"></label>
+  <div class="select-field"><label for="place-day">按天找</label><select id="place-day" data-theme-select><option value="">全程</option>@@DAYOPTIONS@@</select></div>
+  <div class="select-field"><label for="place-kind">类别</label><select id="place-kind" data-theme-select><option value="">全部</option><option>景点</option><option>住宿</option><option>餐饮</option><option>车站</option></select></div>
+  <button id="place-reset" class="plain-button" type="button" hidden>清除筛选</button>
+ </div>
+ <div class="directory-status"><p id="place-count" class="fine interactive" role="status"></p><a id="directory-return" class="small-action" href="#itinerary" hidden>回到当天</a></div>
+ <p id="no-places" hidden>没有符合的地点。试试换关键词或清除筛选。</p>
+ </div>
+ <div class="directory-stacks">@@PLACES@@</div>
+</div></section>
+<section class="food-section" id="table" aria-labelledby="table-title">
+ <div class="shell section">
+  <div class="section-head"><div class="title-cluster">@@MARKFOOD@@<div><h2 id="table-title">伊犁食单</h2><p>从伊宁的第一碗抓饭，到特克斯夜里的柴火馕。</p></div></div></div>
+  <div class="food-spread">
+  <div class="food-head">
+   <div class="food-filter interactive" aria-label="按片区读食单">
+    <button type="button" data-food="all" aria-pressed="true">全程食单</button><button type="button" data-food="伊宁" aria-pressed="false">伊宁</button><button type="button" data-food="湖区" aria-pressed="false">赛湖与霍城</button><button type="button" data-food="特克斯" aria-pressed="false">特克斯</button>
+   </div>
+   <div class="food-sequence interactive" aria-label="切换菜品">
+    <button type="button" data-dish-step="-1" aria-label="上一道菜"><span aria-hidden="true">‹</span></button>
+    <span id="food-position" role="status">1 / @@FOODCOUNT@@</span>
+    <button type="button" data-dish-step="1" aria-label="下一道菜"><span aria-hidden="true">›</span></button>
+   </div>
+  </div>
+  <div class="food-grid" id="food-stage">@@FOODS@@</div>
+  <div class="dish-picker interactive" id="dish-picker" role="group" aria-label="按图片选菜">@@FOODPICKER@@</div>
+  </div>
+  <details class="food-pairing"><summary>五六个人怎么点</summary><div>@@PAIRING@@</div></details>
+  <p class="fine food-note">价格用于估算。饭馆以当天营业和菜单为准。点菜前问清整份或按斤计价，羊肉、乳制品及坚果过敏提前告知。</p>
+ </div>
+</section>
+<section class="section shell" id="stay" aria-labelledby="stay-title">
+ <div class="section-head"><div class="title-cluster">@@MARKLAV@@<div><h2 id="stay-title">七晚落脚</h2><p>统一按 3 间房估算，赛里木湖和特克斯各连住两晚。</p></div></div></div>
+ <div class="stay-tabs interactive" aria-label="选择住宿片区">
+   <button type="button" data-stay="0" aria-pressed="true"><strong>伊宁</strong><span>3 晚 · 进出伊犁</span></button><button type="button" data-stay="1" aria-pressed="false"><strong>赛湖东门</strong><span>2 晚 · 住景区外</span></button><button type="button" data-stay="2" aria-pressed="false"><strong>特克斯</strong><span>2 晚 · 县城连住</span></button>
+ </div>
+ <div class="stay-grid">@@STAYS@@</div>
+</section>
+<section class="section shell transport" id="transport" aria-labelledby="transport-title">
+ <div class="section-head"><div class="title-cluster">@@MARKROAD@@<div><h2 id="transport-title">交通与车辆</h2><p>天府同场接驳 · 伊宁同城取还车 · 返程不排景点。</p></div></div></div>
+ <div class="transport-line" aria-label="去程顺序"><span>自贡</span><em>高铁</em><span>成都天府</span><em>直飞优先</em><span>伊宁</span><em>当地用车</em><span>伊犁环线</span></div>
+ <div class="travel-notes">@@TRANSFERS@@</div>
+ <div class="transport-tools links"><a href="#stay">查住宿地址</a><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/yyxt/yyxt_list.shtml" target="_blank" rel="noopener">查新疆公路出行</a><a href="https://www.weather.com.cn/xinjiang/xjly/" target="_blank" rel="noopener">查分区天气</a></div>
+</section>
+<section class="alternate-section" id="alternates" aria-labelledby="alternate-title"><div class="section shell">
+ <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="alternate-title">天气一变，怎么走</h2><p>赛湖、果子沟、花田、草原和机场的替换安排。</p></div></div></div>
+ <div class="alternate-grid">@@ALTERNATES@@</div>
+</div></section>
+<section class="prep-section" id="prep" aria-labelledby="prep-title">
+ <div class="section shell">
+  <div class="section-head"><div class="title-cluster">@@MARKLAV@@<div><h2 id="prep-title">行前准备</h2><p>先订往返和住宿，再按时间核对高铁、景区预约和接驳。</p></div></div><a class="quiet-link" href="#prep-budget">看同行预算</a></div>
+  <div class="prep-grid">
+   <div class="booking prep-board">
+    <div class="panel-head"><h3>按时间核对</h3><span class="check-count interactive" id="check-count" role="status">0 / @@CHECKCOUNT@@ 项已确认</span></div>
+    <progress class="prep-progress interactive" id="prep-progress" aria-label="行前清单完成进度" max="@@CHECKCOUNT@@" value="0"></progress>
+    <ol class="prep-steps">@@CHECKLIST@@</ol>
+    <details class="reading-drawer kit-drawer"><summary><span class="drawer-label">随身包怎么装</span></summary><div class="drawer-body"><ul class="pack-list">
+     <li>乘车乘机带身份证、票证截图、离线地图和充电宝。</li>
+     <li>湖岸与草原带防风防雨层、薄保暖衣、抓地鞋、墨镜和防晒。</li>
+     <li>车上备水、易保存的午餐、垃圾袋和个人常用药。换乘前清点人数，约好集合点。</li>
+    </ul></div></details>
+   </div>
+   <aside class="prep-ledger" id="prep-budget" aria-labelledby="budget-title">
+    <div class="budget">
+     <div class="budget-estimate">
+      <div class="panel-head"><h3 id="budget-title">全程预算</h3><fieldset class="people interactive"><legend class="sr">出行人数</legend><label><input type="radio" name="people" value="5" checked><span>5 人</span></label><label><input type="radio" name="people" value="6"><span>6 人</span></label></fieldset></div>
+      <p class="total" id="budget-total" aria-live="polite">@@DEFAULTTOTAL@@</p><p class="per-person" id="budget-person">@@DEFAULTPERSON@@</p>
+     </div>
+     <div class="budget-copy">
+      <div class="budget-chart" aria-hidden="true">@@BUDGETCHART@@</div>
+      <dl class="budget-split">
+       <div data-budget-kind="person"><dt>按人数计<span>机票、高铁、门票、餐饮和机动</span></dt><dd data-budget-subtotal="person">@@PERSONSUBTOTAL@@</dd></div>
+       <div data-budget-kind="group"><dt>全队分摊<span>七晚住宿和新疆段用车</span></dt><dd data-budget-subtotal="group">@@GROUPSUBTOTAL@@</dd></div>
+      </dl>
+      <div class="budget-room">
+       <h4>三间房，住七晚</h4><p id="budget-rooms">@@DEFAULTROOMS@@</p>
+       <p class="fine">7 座 MPV 按 6–7 个计费日估算。费用单位为人民币。</p>
+      </div>
+      <details class="reading-drawer budget-breakdown"><summary><span class="drawer-label">逐项预算</span><span class="drawer-meta">@@BUDGETCOUNT@@ 项</span></summary>
+       <div class="drawer-body"><dl class="budget-list">@@BUDGET@@</dl></div>
+      </details>
+     </div>
+    </div>
+   </aside>
+   <nav class="prep-shortcuts" aria-label="行前要查">
+     <a href="#stay">七晚住处</a><a href="#transport">高铁与用车</a><a href="#alternates">天气备选</a><a href="#sources">出发前复核</a>
+   </nav>
+  </div>
+ </div>
+</section>
+<section id="return" class="return-section" aria-labelledby="return-title">
+ <div class="section shell">
+  <div class="section-head"><div class="title-cluster">@@MARKTICKET@@<div><h2 id="return-title">最后一天，回自贡</h2><p>伊宁起飞，经成都天府同场换乘。优先选 19:00 或更早到港的航班。</p></div></div><a class="quiet-link" href="#day-8">看第 8 天行程</a></div>
+  <div class="return-toolbar interactive">
+   <nav class="return-tabs" aria-label="查看返程各站">@@RETURNTABS@@</nav>
+   <a class="quiet-link" href="#return-form">跳到返程试算</a>
+  </div>
+  <div class="return-grid">
+    <div class="return-journey"><ol class="return-stops" aria-label="返程路线">@@RETURNSTOPS@@</ol></div>
+    <form class="calculator interactive" id="return-form">
+     <div class="return-form-heading"><h3>用机票时刻倒推</h3><span>北京时间</span></div>
+     <p class="return-instructions">填入票面起飞与到港时刻，排出还车和接高铁的时间。</p>
+     <div class="time-fields"><label>伊宁起飞<input id="depart-time" type="time" value="13:20" required></label><label>天府到港<input id="arrive-time" type="time" value="17:10" required></label></div>
+     <dl class="time-results">
+      <div><dt>最迟到还车点</dt><dd id="car-time">10:20</dd><dd class="time-interval">起飞前 3 小时</dd></div>
+      <div><dt>高铁建议最早发车</dt><dd id="rail-time">18:50</dd><dd class="time-interval">落地后至少 100 分钟</dd></div>
+     </dl>
+     <p class="return-advice" id="time-note" role="status"></p>
+     <div class="return-form-actions"><a class="quiet-link" href="https://www.12306.cn/" target="_blank" rel="noopener">去 12306 查车</a><button class="small-action" id="return-reset" type="button">恢复示例时刻</button></div>
+    </form>
+    <div class="return-notes">
+      <details class="reading-drawer"><summary><span class="drawer-label">换乘和接送备选</span></summary><div class="drawer-body">
+       <ol><li>伊宁在起飞前 3 小时到还车点，留出验车和去航站楼的时间。</li>
+        <li>成都优先选 19:00 或更早到港的航班，落地至少留 100 分钟接高铁。</li>
+        <li>连不上合适的高铁，就提前约好能放下全车行李的正规接送，直接回自贡。</li></ol>
+       <div class="links"><a href="https://www.12306.cn/" target="_blank" rel="noopener">铁路 12306</a><a href="https://www.sichuanair.com/flight-schedule/1.html" target="_blank" rel="noopener">川航班表</a></div>
+      </div></details>
+      <details class="reading-drawer return-places"><summary><span class="drawer-label">出发与到达地址</span><span class="drawer-meta">4 处</span></summary><div class="drawer-body"><div class="links">@@RETURNPLACES@@</div></div></details>
+    </div>
+  </div>
+ </div>
+</section>
+<section class="sources-section sources" id="sources" aria-labelledby="sources-title">
+ <div class="section shell">
+  <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="sources-title">资料与出发前复核</h2><p>建议在 2027 年 6 月 16–30 日内择连续 8 天。班次和票价以出行日期为准。</p></div></div><p class="sources-date">整理于 <time datetime="2026-11-27">2026 年 11 月 27 日</time></p></div>
+  <div class="sources-grid">
+   <article class="verify-card" aria-labelledby="verify-title">
+    <h3 id="verify-title">按出行顺序确认</h3>
+    <ol class="verify-steps">
+     <li><p class="verify-when">买票前</p><h4>往返能否接上</h4><p>先查同班 5–6 张机票的总价、托运行李和实际到港时间，再核天府机场站回自贡的末班。</p>
+      <div class="links"><a href="https://www.sichuanair.com/flight-schedule/1.html" target="_blank" rel="noopener">川航班表</a><a href="https://www.12306.cn/" target="_blank" rel="noopener">铁路 12306</a><a class="interactive" href="#return-form">倒推换乘</a></div></li>
+     <li><p class="verify-when">进园前</p><h4>预约和末班怎么查</h4><p>确认赛湖的人票、自驾预约和入口。喀拉峻看草原线路、停车点与返程区间车末班。</p>
+      <div class="links">@@LAKEBOOKING@@<a href="#day-6-schedule">看喀拉峻接驳</a></div></li>
+     <li><p class="verify-when">上路前</p><h4>天气、道路和花况</h4><p>复核 G30 果子沟与 G577 路况，分开看湖边和草原的风雨预报。到霍城前再确认花田开放与花况。</p>
+      <div class="links"><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/yyxt/yyxt_list.shtml" target="_blank" rel="noopener">新疆公路</a><a href="https://www.weather.com.cn/xinjiang/xjly/" target="_blank" rel="noopener">新疆天气</a><a href="https://www.xjhc.gov.cn/xjhc/xyctbgz/202606/e87de01228da40f4abd023d360aea2b4.shtml" target="_blank" rel="noopener">霍城往年花讯</a></div></li>
+    </ol>
+   </article>
+   <article class="source-card" aria-labelledby="source-index-title">
+    <figure class="source-photo">@@SOURCEPHOTO@@</figure>
+    <div class="source-copy"><h3 id="source-index-title">查资料原文</h3><p>配图为原创旅行插画，实景参照和地图署名见下方。</p>
+     <div class="source-groups">@@SOURCES@@</div>
+    </div>
+   </article>
+  </div>
+  <div class="source-actions">
+   <p>行程、地点和地图都可随攻略离线查看。</p>
+   <nav class="foot-actions" aria-label="保存与打印"><button id="print-page" class="outline interactive" type="button">打印全程</button><a id="offline-download" href="@@OFFLINEFILE@@" download="@@OFFLINENAME@@" hidden>@@OFFLINELABEL@@</a><a href="#top">回到封面</a></nav>
+  </div>
+ </div>
+</section>
+</main>
+<p id="map-keyboard" class="sr">键盘可用加减键缩放，放大后用方向键移动，Home 键复位。</p>
+<footer class="foot"><div class="shell"><span>赛里木湖畔 · 伊犁八日</span><span>离线可阅读攻略，导航、查价和预订需联网。</span></div></footer>
+<dialog id="place-dialog" aria-labelledby="place-modal-title"><div class="dialog-head"><h2 id="place-modal-title"></h2><div class="dialog-head-actions"><button type="button" id="place-address-jump" class="small-action">地址</button><button class="dialog-close" type="button" aria-label="关闭地点详情">×</button></div></div><div id="place-modal-body"></div></dialog>
+<dialog id="image-dialog" aria-labelledby="image-modal-title"><div class="dialog-head"><h2 id="image-modal-title"></h2><button class="dialog-close" type="button" aria-label="关闭大图">×</button></div><div id="image-modal-body"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script id="guide-data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

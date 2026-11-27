@@ -1,0 +1,636 @@
+{
+  "places": [
+    {
+      "title": "自贡站",
+      "area": "自贡",
+      "category": "车站",
+      "days": [
+        1,
+        8
+      ],
+      "address": "四川省自贡市高铁自贡站",
+      "detail": "12306 的站名选「自贡」。去程目的站是「天府机场」，回程同站下车。市区开车前往时导航高铁自贡站。",
+      "source": "https://www.12306.cn/",
+      "why": "四川段第一站。高铁可直进天府机场综合交通中心，行李多和早航班要预先比较接送。",
+      "duration": "建议发车前留进站时间",
+      "when": "D1 去程与 D8 回程",
+      "mapTip": "12306 输入“自贡”，市区打车搜高铁自贡站。"
+    },
+    {
+      "title": "成都天府国际机场",
+      "area": "成都",
+      "category": "车站",
+      "days": [
+        1,
+        8
+      ],
+      "address": "四川省成都市简阳市成都天府国际机场综合交通中心 GTC",
+      "detail": "机场码 TFU，高铁站名「天府机场」。从 GTC 进航站楼。返程预留落地、等行李和到铁路站安检时间。",
+      "source": "https://www.sichuanair.com/flight-schedule/1.html"
+    },
+    {
+      "title": "伊犁伊宁国际机场",
+      "area": "伊宁",
+      "category": "车站",
+      "days": [
+        1,
+        8
+      ],
+      "address": "新疆伊宁市伊犁伊宁国际机场",
+      "detail": "机场码 YIN。去程先办入住，返程按当天实际航站楼集合；6 人含行李提前约商务车或分两车。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112425/202406/3eeef399dea5452ca9239da56e25375d.shtml"
+    },
+    {
+      "title": "赛里木湖景区新游客中心",
+      "area": "赛里木湖",
+      "category": "景点",
+      "days": [
+        2,
+        3
+      ],
+      "address": "博乐市赛里木湖景区东门新游客中心，净海路检票口",
+      "detail": "园外住宿、日间换乘和环湖咨询的基点。日间走当天公布的入口，确认回东门路线、区间车末班和预约检票要求。",
+      "source": "https://www.boznews.cn/sy/zhxw/202505/t20250508_28391057.html",
+      "why": "两晚住在东门外，步行或短接驳到中心确认入口和区间车。未买到自驾服务可在这里切换。",
+      "duration": "排队和现场核验单独留出时间",
+      "when": "D2 踩点 · D3 入园",
+      "mapTip": "导航时把新游客中心和日间检票口逐项核对。"
+    },
+    {
+      "title": "果子沟松树头观桥区",
+      "area": "霍城",
+      "category": "景点",
+      "days": [
+        2,
+        4
+      ],
+      "address": "霍城县果-赛景区（果子沟松树头）",
+      "image": "bridge",
+      "detail": "果子沟大桥景观。确认开放和合法停车场再下车，正规观景点不可达时在车内过桥。桥面、高速和隧道保持通行。",
+      "source": "https://www.xjhc.gov.cn/xjhc/c113483/202601/23768f4f71944064ad15b209aed87a67.shtml",
+      "why": "能从合法观景点看到桥塔和山谷。若支路有限，车上经过即可留出东门报到时间。",
+      "duration": "若开放可留 30–45 分钟",
+      "when": "D2",
+      "mapTip": "查停车区与观景支路，高速主线、桥面和隧道保持通行。",
+      "imageSource": "https://jp.news.cn/20260518/9ac2829dceb447a4ab645f2be3ddf570/c.html"
+    },
+    {
+      "title": "月亮湾",
+      "area": "赛里木湖",
+      "category": "景点",
+      "days": [
+        3
+      ],
+      "address": "博乐市赛里木湖景区月亮湾停靠点",
+      "image": "bay",
+      "detail": "东门一侧的入门停靠，开放步道散步 30–45 分钟。安排在 D3，深水和草地保护区按标志绕行。",
+      "source": "https://www.xjboz.gov.cn/xjboz/c126221/202202/6c11b0230bb14c3aa22e87110b9ce152.shtml",
+      "why": "近岸短走就能看到水色，体力要求较低。区间车缩短时可把它作为保留站。",
+      "duration": "30–45 分钟",
+      "when": "D3 · 依照环线方向排序",
+      "mapTip": "进园后看月亮湾停靠点导向，候车位置与停车区可能分开。",
+      "imageSource": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml"
+    },
+    {
+      "title": "点将台",
+      "area": "赛里木湖",
+      "category": "景点",
+      "days": [
+        3
+      ],
+      "address": "博乐市赛里木湖景区点将台观景点",
+      "detail": "计划停 30–60 分钟。想省体力可在低处看岸线，风大或雷雨预警时取消登高。",
+      "source": "https://www.xjboz.gov.cn/xjboz/c126221/202202/6c11b0230bb14c3aa22e87110b9ce152.shtml",
+      "why": "适合用高处视角看湖宽和山脊。阵风强或队友怕高，改留在开阔的低处。",
+      "duration": "30–60 分钟",
+      "when": "D3 · 好能见度优先",
+      "mapTip": "按当天开放栈道和区间车站牌步行。",
+      "image": "terrace",
+      "imageSource": "https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml"
+    },
+    {
+      "title": "克勒涌珠",
+      "area": "赛里木湖",
+      "category": "景点",
+      "days": [
+        3
+      ],
+      "address": "博乐市赛里木湖景区克勒涌珠停靠点",
+      "image": "spring",
+      "detail": "看泉眼入湖和湿地水色，走开放步道。观鸟保持距离，给 45–60 分钟。",
+      "source": "https://www.xjboz.gov.cn/xjboz/c126221/202202/6c11b0230bb14c3aa22e87110b9ce152.shtml",
+      "why": "泉眼和湿地让水面变成近景，和点将台的远眺互补。",
+      "duration": "45–60 分钟",
+      "when": "D3 · 风较弱时停靠",
+      "mapTip": "用正式步道，不从岸边穿湿地。"
+    },
+    {
+      "title": "西海草原",
+      "area": "赛里木湖",
+      "category": "景点",
+      "days": [
+        3
+      ],
+      "address": "博乐市赛里木湖景区西海草原服务点",
+      "detail": "草甸、湖面与云杉一起看，停靠约 40–60 分钟。遵守湿地边界和临时关闭提示。",
+      "source": "https://www.xjboz.gov.cn/xjboz/c126221/202202/6c11b0230bb14c3aa22e87110b9ce152.shtml",
+      "why": "远处云杉、草甸和湖面能在同一处看到。停留足够时与克勒涌珠择一或连停。",
+      "duration": "40–60 分钟",
+      "when": "D3 · 时间充足再加",
+      "mapTip": "停车或下车后先看回程方向和允许行走范围。"
+    },
+    {
+      "title": "天鹅乐水",
+      "area": "赛里木湖",
+      "category": "景点",
+      "days": [
+        3
+      ],
+      "address": "博乐市赛里木湖景区天鹅乐水游览点",
+      "image": "swans",
+      "detail": "当日停车顺路时加一站，沿步道远观岸线。天鹅出现随季节和当天情况变化。",
+      "source": "https://www.xjboz.gov.cn/xjboz/c126221/202202/6c11b0230bb14c3aa22e87110b9ce152.shtml"
+    },
+    {
+      "title": "松树头",
+      "area": "赛里木湖",
+      "category": "景点",
+      "days": [
+        3
+      ],
+      "address": "博乐市赛里木湖景区松树头木栈道",
+      "detail": "云杉和湖面俯瞰。栈道开放、风力及体力合适时再爬坡。当天计划回东门，先问出口与绕行规则。",
+      "source": "https://www.xjboz.gov.cn/xjboz/c126221/202202/6c11b0230bb14c3aa22e87110b9ce152.shtml",
+      "why": "云杉和山坡视野适合收尾。它也是最容易因为风、雷雨和返程时间而跳过的一站。",
+      "duration": "短停约 30 分钟，上行留更长时间",
+      "when": "D3 · 视风和路况",
+      "mapTip": "景区内步道与果子沟附近同名入口需分别确认。"
+    },
+    {
+      "title": "解忧公主薰衣草农场",
+      "area": "霍城",
+      "category": "景点",
+      "days": [
+        4
+      ],
+      "address": "霍城县芦草沟镇四宫村 解忧公主薰衣草农场",
+      "image": "lavender",
+      "detail": "想看成片的坡地花田就选四宫村这处农场。出发前问近三天花况、收割和停车。与漫心忘忧谷选一处。",
+      "source": "https://www.xjhc.gov.cn/xjhc/c113483/202505/3b95b2e9701a4971a0128a42551d83ff.shtml",
+      "why": "四宫村坡地花田开扬，适合保留为霍城唯一的主花田。",
+      "duration": "75–120 分钟",
+      "when": "D4 · 花期视农场当周情况",
+      "mapTip": "导航到芦草沟镇四宫村的农场，同名产业园在清水河镇。"
+    },
+    {
+      "title": "漫心忘忧谷",
+      "area": "霍城",
+      "category": "景点",
+      "days": [
+        4
+      ],
+      "address": "霍城县芦草沟镇四宫村 漫心忘忧谷景区",
+      "detail": "四宫村另一处可选花田，有山谷层次。花讯和停车更合适时选它，预留 1.5–2 小时。",
+      "source": "https://www.xjhc.gov.cn/xjhc/xyctbgz/202606/e87de01228da40f4abd023d360aea2b4.shtml"
+    },
+    {
+      "title": "解忧公主薰衣草园",
+      "area": "霍城",
+      "category": "景点",
+      "days": [
+        4
+      ],
+      "address": "霍城县清水河镇 解忧公主薰衣草园（产业园）",
+      "detail": "有薰衣草博物馆和产业展陈，适合想减少露天活动时选。导航时核对清水河镇入口。",
+      "source": "https://www.xjhc.gov.cn/xjhc/xyctbgz/202408/da471a6926154c8c979ab585c9de7343.shtml"
+    },
+    {
+      "title": "惠远古城·伊犁将军府",
+      "area": "霍城",
+      "category": "景点",
+      "days": [
+        4
+      ],
+      "address": "霍城县惠远镇河巷村 惠远古城伊犁将军府",
+      "detail": "花况欠佳时在这里看古城院落、将军府和钟鼓楼。留 1.5–2.5 小时，场馆开放和票务先查。",
+      "source": "https://www.xjhc.gov.cn/xjhc/c116859/201603/cff52643f952480292b3487b44daaa4d.shtml",
+      "why": "如果花况不符合预期，可把这一站换成历史街区和展陈。",
+      "duration": "1.5–2.5 小时",
+      "when": "D4 的替换地点",
+      "mapTip": "先问将军府开放与停检，古城街区和馆内开放分别核对。"
+    },
+    {
+      "title": "六星街",
+      "area": "伊宁",
+      "category": "景点",
+      "days": [
+        1,
+        4,
+        7
+      ],
+      "address": "伊宁市六星街景区",
+      "image": "street",
+      "detail": "街外停车，走中心和两三条放射街巷。在这里吃手工冰淇淋和列巴，晚到可顺延。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112427/202603/ead18d7df6064cc58865a356b9ede38d.shtml",
+      "why": "适合落地后短走和晚饭。六向小巷、面包坊和冰品都能组织成低体力的一段。",
+      "duration": "45–90 分钟",
+      "when": "D1 或 D7 · 晚饭前后",
+      "mapTip": "多人打车在同一出口会合，开车优先街区外合规停车。",
+      "imageSource": "https://www3.xinhuanet.com/politics/20250926/9fa9aa10ef9341eab997ea0ed4432d15/c.html"
+    },
+    {
+      "title": "伊犁老城·喀赞其",
+      "area": "伊宁",
+      "category": "景点",
+      "days": [
+        4,
+        5,
+        7
+      ],
+      "address": "伊宁市伊犁老城文化旅游区（喀赞其）石榴花展览馆",
+      "image": "door",
+      "detail": "蓝门、街巷与居家庭院。可步行看老城，再到南门新光街吃烤包子。家访、观光车和马车以现场项目为准。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112427/202610/dd08891d344342deaf1c7e58deedde0e.shtml",
+      "why": "把院门、蓝墙与街巷串成半日。下雨或晚到时可从计划中移除，确保返程准备时间。",
+      "duration": "1.5–2.5 小时",
+      "when": "D7 · 下午",
+      "mapTip": "搜伊犁老城文化旅游区（喀赞其），进居民院落前问许可。"
+    },
+    {
+      "title": "伊犁州博物馆",
+      "area": "伊宁",
+      "category": "景点",
+      "days": [
+        4,
+        7
+      ],
+      "address": "伊宁市如意街44号 伊犁哈萨克自治州博物馆",
+      "detail": "雨天适合看伊犁历史。夏季旧公示为周二至周日 10:30–18:30，出发前拨 0999-8227785 确认入馆和闭馆安排。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112886/202608/caec9ee61ddd4333a39d1c0855864e66.shtml",
+      "why": "是伊宁的室内备选。先确定返程所需的休息和接驳，再决定是否看展。",
+      "duration": "1.5–2 小时",
+      "when": "D4/D7 · 先查告示",
+      "mapTip": "搜索如意街 44 号。周一、节日和停检时间以馆方公告为准。"
+    },
+    {
+      "title": "特克斯太极坛",
+      "area": "特克斯",
+      "category": "景点",
+      "days": [
+        5,
+        6
+      ],
+      "address": "特克斯县八卦城中心太极坛广场",
+      "image": "tekes",
+      "detail": "太极坛在八卦城中心，步行接离街。可吃柴火馕和烤肉，演艺活动按当天公布的场次。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112427/202507/4c863995807b462a81018cfd9aeb712a.shtml",
+      "why": "在老城中心辨识放射格局，和离街一起步行比驾车绕城更合适。",
+      "duration": "45–75 分钟",
+      "when": "D5 · 下午",
+      "mapTip": "搜老城太极坛。博物馆新馆在滨河大道太极广场，是另一处。"
+    },
+    {
+      "title": "特克斯县博物馆新馆",
+      "area": "特克斯",
+      "category": "景点",
+      "days": [
+        5,
+        6,
+        7
+      ],
+      "address": "特克斯县滨河大道太极广场 特克斯县博物馆新馆",
+      "detail": "草原雷雨时的室内备选，设历史、易经八卦和自然非遗展陈。按滨河大道地址导航，先核开放。",
+      "source": "https://paper.people.com.cn/rmrbhwb/pad/content/202606/09/content_30162105.html"
+    },
+    {
+      "title": "喀拉峻布拉克门票站",
+      "area": "特克斯",
+      "category": "景点",
+      "days": [
+        6
+      ],
+      "address": "特克斯县喀拉峻国际生态旅游区布拉克门票站",
+      "detail": "草原线区间车换乘入口，县城出发多留 45–70 分钟。先核当期建设导行、停车、实名入园与末班车。",
+      "source": "https://ggzy.xjyl.gov.cn/jyxx/001002/001002001/20260630/52188665-6fae-4144-b981-4a5e9a6a7e48.html",
+      "why": "县城到草原的关键转车点。当天是否能走鲜花台和猎鹰台，主要由区间车安排决定。",
+      "duration": "车程预留约 45–70 分钟另加排队",
+      "when": "D6 · 上午",
+      "mapTip": "核实草原线检票与返程站，不把阔克苏大峡谷游客中心当作肯定的草原线入口。"
+    },
+    {
+      "title": "喀拉峻鲜花台",
+      "area": "特克斯",
+      "category": "景点",
+      "days": [
+        6
+      ],
+      "address": "特克斯县喀拉峻景区鲜花台区间车站",
+      "image": "flower",
+      "detail": "草原线看草甸、山花和雪山的重点站。按实际站序换乘，留 45–75 分钟，雨天缩短步道。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112878/201811/6eef86ca313544c0b42a77777476006b.shtml",
+      "why": "贴近草甸查看当季野花，适合作为草原线的主要站。",
+      "duration": "45–75 分钟",
+      "when": "D6 · 草原线开放时",
+      "mapTip": "到站先向司机确认上下车同侧与下一班时间。",
+      "imageSource": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml"
+    },
+    {
+      "title": "喀拉峻猎鹰台",
+      "area": "特克斯",
+      "category": "景点",
+      "days": [
+        6
+      ],
+      "address": "特克斯县喀拉峻景区猎鹰台区间车站",
+      "detail": "看雪岭云杉和库尔代森林峡谷。查回程区间车后再走短线，风雨或能见度差时减站。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112878/201811/6eef86ca313544c0b42a77777476006b.shtml",
+      "why": "坡地转向森林峡谷的视角，与鲜花台形成变化。赶回程时优先删长距离步行。",
+      "duration": "30–75 分钟",
+      "when": "D6 · 以末班时间为边界",
+      "mapTip": "公开步道和观景安全线以内活动，恶劣天气听从景区撤回。",
+      "image": "falcon",
+      "imageSource": "https://wlt.xinjiang.gov.cn/wlt/dzdt/202307/dcb77de3708c49c49498b29ff8a3da5e.shtml"
+    },
+    {
+      "title": "全季酒店（伊宁国际机场六星街景区店）",
+      "area": "伊宁",
+      "category": "住宿",
+      "days": [
+        1,
+        4,
+        7
+      ],
+      "address": "伊宁市飞机场路148号",
+      "detail": "伊宁三晚可订同一家，按三个不同入住日期下单。先问停车、航班晚到保留和三间房的双床库存。",
+      "source": "https://hotels.ctrip.com/hotels/104458037.html"
+    },
+    {
+      "title": "赛湖星辰酒店（赛里木湖景区东门游客中心店）",
+      "area": "赛里木湖",
+      "category": "住宿",
+      "days": [
+        2,
+        3
+      ],
+      "address": "博乐市净海路10号云海湖畔7号楼",
+      "detail": "东门景区外，适合连住两晚。订前核热水、冷天供暖、停车和从酒店到检票口的实际走法。",
+      "source": "https://m.ctrip.com/html5/hotel/hoteldetail/135397544.html"
+    },
+    {
+      "title": "赛湖印象酒店",
+      "area": "赛里木湖",
+      "category": "住宿",
+      "days": [
+        2,
+        3
+      ],
+      "address": "博乐市赛里木湖东门游客中心北侧 赛湖印象酒店",
+      "detail": "东门两晚的替换住宿。地图上有多个近似名称，订房时核对平台门牌、停车和房型。",
+      "source": "https://m.ctrip.com/html5/hotel/hoteldetail/127375053.html"
+    },
+    {
+      "title": "全季酒店（特克斯八卦城九宫商业广场店）",
+      "area": "特克斯",
+      "category": "住宿",
+      "days": [
+        5,
+        6
+      ],
+      "address": "特克斯县九宫新城经六路综合商业广场A1栋",
+      "detail": "县城连住两晚。开车去八卦城中心后下车步行，D6 早餐和补给可从此安排。",
+      "source": "https://hotels.ctrip.com/hotels/120313365.html"
+    },
+    {
+      "title": "柳芭手工面包坊",
+      "area": "伊宁",
+      "category": "餐饮",
+      "days": [
+        1,
+        7
+      ],
+      "address": "伊宁市六星街 柳芭手工面包坊",
+      "detail": "选俄罗斯族传统列巴。建议先挑一小份分食，余量可做次早主食。",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+    },
+    {
+      "title": "棘棘果王冰淇淋店",
+      "area": "伊宁",
+      "category": "餐饮",
+      "days": [
+        1,
+        7
+      ],
+      "address": "伊宁市六星街 棘棘果王冰淇淋店",
+      "image": "ice",
+      "detail": "文化和旅游部非遗线路的六星街点位。5–6 人可以买几种口味的小份，先看菜单和当天营业。",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+    },
+    {
+      "title": "马白开来羊排揪片子",
+      "area": "特克斯",
+      "category": "餐饮",
+      "days": [
+        5,
+        6
+      ],
+      "address": "特克斯县八卦城 马白开来羊排揪片子",
+      "detail": "以羊排和揪片子作回县城后的热饭。6 人先确认大桌、锅大小和辣度，再点蔬菜及主食。",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+    },
+    {
+      "title": "天府机场站",
+      "area": "成都",
+      "category": "车站",
+      "days": [
+        1,
+        8
+      ],
+      "address": "成都天府国际机场综合交通中心（GTC）内，铁路天府机场站",
+      "detail": "铁路站名为「天府机场」。去程到站后步行至机票航站楼；返程从到达层取行李后，跟「高铁」标志去安检候车。",
+      "source": "https://www.12306.cn/",
+      "why": "从机场到自贡的首选换乘点。飞机和铁路分开出票，要为托运行李及步行留余量。",
+      "duration": "到港后至少 100 分钟再接高铁",
+      "when": "D1/D8",
+      "mapTip": "跟综合交通中心 GTC 的高铁标志进站，12306 输入“天府机场”。"
+    },
+    {
+      "title": "霍城县清水河镇",
+      "area": "霍城",
+      "category": "餐饮",
+      "days": [
+        4
+      ],
+      "address": "伊犁州霍城县清水河镇镇区",
+      "detail": "薰衣草农场游览后的午餐补给地。沿镇区找有停车场、明码标价的饭馆，5–6 人可拼一份烤肉和包子，主食再分别点。",
+      "source": "https://www.xjhc.gov.cn/xjhc/c113483/202505/3b95b2e9701a4971a0128a42551d83ff.shtml"
+    },
+    {
+      "title": "特克斯离街民俗风情步行街",
+      "area": "特克斯",
+      "category": "景点",
+      "days": [
+        5,
+        6
+      ],
+      "address": "特克斯县离街民俗风情步行街",
+      "detail": "游太极坛之后到离街慢走，试柴火馕或羊排揪片子。街外合规停车，住民院门先问再拍。",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112427/202507/4c863995807b462a81018cfd9aeb712a.shtml"
+    },
+    {
+      "title": "伊宁市新光街",
+      "area": "伊宁",
+      "category": "餐饮",
+      "days": [
+        7
+      ],
+      "address": "伊宁市伊犁老城文化旅游区南大门附近新光街",
+      "nav": "伊宁市伊犁老城新光街",
+      "detail": "尝烤包子、烤鸡与日常小吃。先看出炉情况，可买一轮分着尝。",
+      "source": "https://xjrb.ts.cn/xjrb/20260723/260683.html"
+    },
+    {
+      "title": "汉庭酒店（伊宁环球港六星街景区店）",
+      "area": "伊宁",
+      "category": "住宿",
+      "days": [
+        1,
+        4,
+        7
+      ],
+      "address": "伊宁市解放西路192号工会大厦",
+      "detail": "可取消房型优先。订三间前问清停车、早餐时间、门店夜间到店流程和行李安放。",
+      "source": "https://hotels.ctrip.com/hotels/134526694.html"
+    },
+    {
+      "title": "特克斯丽呈明宇酒店（八卦城太极坛店）",
+      "area": "特克斯",
+      "category": "住宿",
+      "days": [
+        5,
+        6
+      ],
+      "address": "特克斯县博斯坦街四环路一巷外太极广场商业楼1层",
+      "detail": "可取消房型优先。订三间前问清停车、早餐时间、门店夜间到店流程和行李安放。",
+      "source": "https://hotels.ctrip.com/hotels/128057592.html"
+    }
+  ],
+  "foods": [
+    {
+      "title": "羊肉抓饭",
+      "area": "伊宁",
+      "day": 1,
+      "image": "polo",
+      "price": "¥25–50 / 份预算",
+      "detail": "羊肉、胡萝卜与米饭一起焖。单份作正餐，拼桌可以再点烤包子或凉菜。",
+      "venue": "六星街或伊宁住处周边的抓饭馆",
+      "source": "https://www.yining.gov.cn/yining/tsms/list_2.shtml"
+    },
+    {
+      "title": "新疆拌面",
+      "area": "霍城",
+      "day": 4,
+      "image": "noodles",
+      "price": "¥25–50 / 份预算",
+      "detail": "现拉面条配炒菜浇头，清水河过路午餐好安排。点餐时先说辣度，问明是否加面。",
+      "venue": "清水河镇餐饮街区",
+      "source": "https://www.xjyl.gov.cn/xjylz/c112874/202204/6195a6a53c0d4c5f86ca311e9ad75c37.shtml"
+    },
+    {
+      "title": "红柳烤肉",
+      "area": "特克斯",
+      "day": 5,
+      "image": "kebab",
+      "price": "¥12–30 / 串预算",
+      "detail": "先点每人一串试咸辣，再搭柴火馕和暖汤。各店串量有差异，点前看单串大小。",
+      "venue": "特克斯离街民俗风情步行街",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html",
+      "stop": 5
+    },
+    {
+      "title": "伊犁手工冰淇淋",
+      "area": "伊宁",
+      "day": 7,
+      "image": "ice",
+      "price": "¥15–40 / 份预算",
+      "detail": "挑两到三种小份尝口味，配列巴作散步小食。乳制品过敏者先问用料。",
+      "venue": "六星街棘棘果王冰淇淋店或古兰丹姆冰淇淋",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html"
+    },
+    {
+      "title": "冷水高白鲑",
+      "area": "赛里木湖",
+      "day": 3,
+      "price": "按重量和做法问总价",
+      "detail": "5–6 人可先问一条鱼的净重、计价单位和加工费，选清蒸等熟食做法一起吃。回到东门外再从容点餐。",
+      "venue": "赛里木湖东门商圈的冷水鱼餐馆",
+      "source": "https://www.boznews.cn/sy/zhxw/202405/t20240527_21531371.html",
+      "image": "fish",
+      "stop": 6
+    },
+    {
+      "title": "羊排揪片子",
+      "area": "特克斯",
+      "day": 6,
+      "price": "¥50–100 / 人聚餐预算",
+      "detail": "羊排汤里煮手揪面片，适合草原回程。同行先确认羊排份量，再配蔬菜和馕。",
+      "venue": "马白开来羊排揪片子",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html",
+      "image": "soup",
+      "stop": 6
+    },
+    {
+      "title": "俄罗斯族传统列巴",
+      "area": "伊宁",
+      "day": 7,
+      "price": "¥15–45 / 个预算",
+      "detail": "路上易带。买一小个试风味，也可按火车接驳时段备一份简餐。",
+      "venue": "六星街柳芭手工面包坊",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html",
+      "image": "bread"
+    },
+    {
+      "title": "伊犁烤包子",
+      "area": "伊宁",
+      "day": 7,
+      "price": "¥5–12 / 个预算",
+      "detail": "出炉时外皮香脆，馅多为羊肉。先买一轮趁热尝，再按同行口味加点。",
+      "venue": "伊犁老城南大门的新光街",
+      "source": "https://xjrb.ts.cn/xjrb/20260723/260683.html",
+      "image": "buns",
+      "stop": 3
+    },
+    {
+      "title": "柴火馕",
+      "area": "特克斯",
+      "day": 5,
+      "image": "naan",
+      "price": "¥5–18 / 个预算",
+      "detail": "5–6 人先分一到两个，配烤肉或揪片子。外带当天吃，枝火风味以店家当天出炉为准。",
+      "venue": "特克斯离街，查看当日出炉的馕铺。",
+      "source": "https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html",
+      "stop": 5
+    },
+    {
+      "title": "大盘鸡配皮带面",
+      "area": "伊宁",
+      "day": 7,
+      "image": "chicken",
+      "price": "¥80–180 / 份预算",
+      "detail": "5–6 人先点一中份，宽面后下，另加一份素菜。结账按份，点单前问含不含皮带面与辣度。",
+      "venue": "六星街或酒店附近的新疆菜馆。",
+      "source": "https://www.yining.gov.cn/yining/tsms/list_2.shtml",
+      "stop": 4
+    },
+    {
+      "title": "新疆酸奶",
+      "area": "伊宁",
+      "day": 1,
+      "image": "yogurt",
+      "price": "¥8–20 / 碗预算",
+      "detail": "作为散步后的加餐，试一小碗原味。嫌酸可另要少量糖，乳制品不耐受者点餐时先确认。",
+      "venue": "六星街餐馆或附近乳品店。",
+      "source": "https://www.yining.gov.cn/yining/tsms/list_2.shtml",
+      "stop": 5
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+/* The large type is for reading order. Compact sans and aligned figures are for decisions. */
+:root {
+  --sans:"Ili Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Ili Serif","Songti SC","Noto Serif CJK SC",SimSun,var(--sans);
+  --hand:"Ili Kai","Kaiti SC",KaiTi,var(--serif);
+  --figures:"Ili Figures","SF Mono",Consolas,monospace;
+  --reading-size:clamp(.94rem,.92rem + .15vw,1.025rem);
+  --small-reading:clamp(.85rem,.835rem + .11vw,.94rem);
+  --meta-size:clamp(.76rem,.743rem + .10vw,.84rem);
+  --body-ink:#284442;
+  --caption-ink:#4c6560;
+}
+body {
+  font-family:var(--sans);
+  font-size:var(--reading-size);
+  font-weight:385;
+  line-height:1.72;
+  letter-spacing:.013em;
+  font-synthesis:none;
+  line-break:strict;
+}
+p,li,dd,figcaption {text-wrap:pretty}
+:where(main,footer,dialog) :is(a,button) {text-decoration:none}
+:where(h1,h2,h3,h4,summary) {text-wrap:balance}
+p.fine,.fine,.section-head>div p,.source-detail {font-size:var(--meta-size);line-height:1.55}
+strong,b {font-weight:550}
+
+.brand {font:470 1.25rem/1.24 var(--serif);letter-spacing:.035em}
+.navigation a,.header-note {
+  font-family:var(--sans);
+  font-size:.86rem;
+  font-weight:480;
+  letter-spacing:.043em;
+}
+.navigation a[aria-current] {font-weight:550}
+.header-note,.motion-control {font-size:.74rem;font-weight:460;letter-spacing:.014em}
+.hero h1 {
+  font:390 clamp(4rem,7.2vw,6.85rem)/1.105 var(--serif);
+  letter-spacing:.016em;
+  text-wrap:initial;
+}
+.hero h1 span {font-family:var(--serif);font-weight:420;font-size:.41em;letter-spacing:.105em}
+.hero-meta {font-size:var(--meta-size);font-weight:480;letter-spacing:.095em}
+.hero-deck {font-size:clamp(1rem,1.55vw,1.18rem);line-height:1.72;font-weight:390;max-inline-size:27em}
+.hero-deck span {display:block;text-wrap:balance}
+.hero-credit {font-size:.76rem;font-weight:430}
+.hero-actions :is(a,button) {font-size:.91rem;font-weight:520}
+.route-tape strong {font:450 clamp(1.1rem,2.25vw,1.61rem)/1.24 var(--serif);letter-spacing:.04em}
+.route-tape span:last-child {font-size:var(--meta-size);line-height:1.46}
+
+.section-head h2,.sources>h2 {
+  font:445 clamp(1.92rem,3.55vw,3.3rem)/1.24 var(--serif);
+  letter-spacing:.031em;
+}
+.section-head>div p {
+  color:var(--caption-ink);
+  font-size:clamp(.87rem,1.01vw,.975rem);
+  letter-spacing:.016em;
+  max-inline-size:38em;
+  margin-block-start:.45rem;
+}
+#table .section-head h2 {font:400 clamp(2.08rem,4vw,3.42rem)/1.2 var(--hand);letter-spacing:.023em}
+:is(#transport,#prep,#return,#alternates) .section-head h2,.sources>h2 {
+  font:475 clamp(1.8rem,3.2vw,2.75rem)/1.32 var(--sans);
+  letter-spacing:.016em;
+}
+.section-head .title-cluster>div {min-inline-size:0}
+.section-head :is(.quiet-link,.small-action),.region-card .links a {font-size:.83rem;font-weight:510}
+.point-hotlinks :is(a,button) {font-weight:510}
+.geo-map-title h3 {font-weight:450}
+.map-topline p,.geo-caption,.map-credits {font-size:.75rem;line-height:1.48}
+.trip-frame-copy .fine,.point-selected .point-meta,.atlas-copy .fine {font-size:var(--meta-size);font-weight:470}
+.trip-frame-copy>p:last-of-type,.atlas-copy>p:last-of-type,.point-selected>.point-note {font-size:var(--small-reading);line-height:1.7}
+.point-list-heading h3 {font:515 .87rem/1.44 var(--sans)}
+.point-list-button {font-size:.86rem;font-weight:460}
+.point-kind-label,.point-list-button .point-kind-label {font-size:.74rem;font-weight:395}
+.point-visual figcaption {font-size:.74rem}
+.route-scale>label,.day-scrubber>label {font-size:.85rem;font-weight:490;letter-spacing:.022em}
+
+.route-overview summary,.timeline-tools a,.alternate summary {font-size:.91rem;font-weight:505}
+:is(.route-overview,.lake-notes,.travel-notes) .drawer-body > p {max-inline-size:39em}
+:is(.route-overview,.lake-notes) .drawer-body > p + p {margin-block-start:.36rem}
+.day-strip a {font-size:.83rem;font-weight:425;line-height:1.3}
+.day-strip a[aria-current] {font-weight:550}
+.day-num,.timeline summary .time,.day-metric,.scale-ends,.scale-result output span,
+.ticket-line strong,.time-results dd,.total,.per-person,.budget-list dd:not(.budget-detail) {
+  font-family:var(--figures);
+  font-variant-numeric:tabular-nums;
+  font-weight:400;
+  letter-spacing:-.01em;
+}
+.day-num {font-size:1rem}
+.day h3 {
+  font:435 clamp(1.8rem,3.18vw,2.98rem)/1.23 var(--serif);
+  letter-spacing:.023em;
+  margin:.32em 0 .44em;
+}
+.day-kicker {font-size:var(--meta-size);font-weight:495;letter-spacing:.047em}
+.day-summary {font-size:clamp(.95rem,1.28vw,1.075rem);line-height:1.72;max-inline-size:32em;font-weight:395}
+.place-name-unit {white-space:nowrap}
+.phone-decision {font-size:.87rem;font-weight:495;line-height:1.6}
+.day-photo figcaption,.place-gallery figcaption {font-size:var(--meta-size);line-height:1.5;letter-spacing:.015em}
+.day-glance dd {font:500 clamp(.91rem,1.45vw,1.18rem)/1.33 var(--sans);margin-block-start:.17rem}
+.day-glance dt,.day-facts dt,.time-results dt {font-size:var(--meta-size);font-weight:475;line-height:1.4}
+.day-facts dd {font-size:.93rem;line-height:1.59}
+.day-facts a {font-weight:485}
+.day-metric {font-size:1.025em;white-space:nowrap}
+.day-alert h4,.timeline-group h4 {font:500 1.02rem/1.38 var(--sans);letter-spacing:.024em}
+.day-alert summary,.day-alert details summary,.timeline .stop-title {
+  font-family:var(--sans);
+  font-size:.94rem;
+  font-weight:510;
+  line-height:1.47;
+  letter-spacing:.015em;
+}
+.timeline summary .time {font-size:.88rem;line-height:1.36}
+.timeline .stop-tag {font-size:.72rem;font-weight:400;white-space:nowrap}
+.stop-body,.day-alert .reading-paragraph {font-size:var(--small-reading);line-height:1.7}
+.day-alert .reading-paragraph,.stop-body .reading-paragraph {max-inline-size:34em}
+.timeline-tools>a,.day-actions>a,.day-neighbors>a {font-size:.82rem;font-weight:500}
+.alternate p,.alternate li {font-size:var(--small-reading);line-height:1.65}
+
+.region-card h3 {font:440 clamp(1.39rem,2.5vw,2rem)/1.27 var(--serif)}
+.region-card p {font-size:var(--small-reading);line-height:1.68}
+.directory-grid .place :is(h3,h3 button) {
+  font:500 clamp(.94rem,1.17vw,1.09rem)/1.43 var(--sans);
+  letter-spacing:.012em;
+  text-wrap:initial;
+}
+.directory-grid .place h3 button {min-height:33px}
+.directory-grid .place-meta,.directory-grid .sight-meta,.food-kicker,.stay-copy .stay-days {
+  font-size:var(--meta-size);
+  font-weight:445;
+  line-height:1.4;
+  letter-spacing:.024em;
+}
+.directory-grid .place-address,.stay-pick .fine {font-size:.82rem;line-height:1.45;font-weight:380}
+.directory-grid .place details summary {font-size:.83rem;font-weight:485}
+.directory-grid .place details p {font-size:var(--small-reading)}
+.directory-tools label,.select-field label,.time-fields label {
+  font-size:.84rem;
+  line-height:1.4;
+  letter-spacing:.022em;
+  font-weight:500;
+}
+.directory-tools :is(select,input[type=search]),.select-trigger,.time-fields input {font-size:1rem}
+.select-popup :is(button,[role=option]) {font-size:.91rem;font-weight:445;line-height:1.45}
+.select-popup [aria-selected=true] {font-weight:550}
+
+.food-copy h3 {font:400 clamp(1.32rem,2.35vw,1.99rem)/1.27 var(--hand);letter-spacing:.025em}
+.food-pairing summary {font-size:.95rem;font-weight:505}
+.food-pairing article h3,.food-where h4 {font-family:var(--hand);font-weight:400;line-height:1.33}
+.food-copy .food-detail,.food-pairing article p:last-child {font-size:var(--small-reading);line-height:1.71}
+.food-note {max-inline-size:57em}
+.stay-tabs button strong {font:450 1.27rem/1.23 var(--serif)}
+.stay-tabs button span {font-size:var(--meta-size);line-height:1.44}
+.stay-copy h3 {font:445 clamp(1.45rem,2.4vw,2.02rem)/1.25 var(--serif)}
+.stay-pick h4 {font:495 1rem/1.46 var(--sans);letter-spacing:.012em}
+.stay-price {font-size:var(--small-reading);font-weight:510}
+.stay-detail .reading-paragraph {font-size:var(--small-reading);line-height:1.71}
+.stay-detail summary,.travel-notes summary,.lake-notes summary {font:510 .94rem/1.48 var(--sans)}
+.travel-notes details p,.lake-notes details p {font-size:var(--small-reading);line-height:1.7}
+.transport-line :is(span,em) {font-family:var(--sans);font-weight:490}
+
+.panel-head h3,.return-places h3,.calculator h3 {font:480 clamp(1.21rem,1.6vw,1.48rem)/1.42 var(--sans);letter-spacing:.018em}
+.budget .total {font-size:clamp(1.74rem,3.3vw,2.88rem);line-height:1.16;overflow-wrap:normal}
+.per-person,.budget-list dd:not(.budget-detail) {font-size:.9rem}
+.budget-list dt,.booking label,.booking summary {
+  font-size:.92rem;
+  font-weight:495;
+  line-height:1.48;
+}
+.budget .budget-detail,.booking .check-note,.pack-list {font-size:var(--small-reading);line-height:1.64}
+.ticket ol {font-size:var(--small-reading);line-height:1.67;padding-inline-start:1.3rem}
+.ticket ol li + li {margin-block-start:.33rem}
+.ticket-line strong {font-size:clamp(1.6rem,3.25vw,2.52rem)}
+.ticket-line :is(div>span) {font-size:.83rem;font-weight:470;line-height:1.4}
+.calculator>p {font-size:var(--small-reading)}
+.time-results dd {font-size:clamp(1.26rem,2.3vw,1.8rem);line-height:1.25}
+.sources > p {font-size:var(--small-reading);line-height:1.68}
+.sources summary,.sources li a {font-size:.89rem;font-weight:500;line-height:1.48}
+.sources li .source-detail {display:block;color:var(--caption-ink);letter-spacing:.01em}
+.foot,.foot-actions a {font-size:.82rem;line-height:1.48}
+
+#place-modal-title,#image-modal-title {font:480 clamp(1.13rem,2.4vw,1.65rem)/1.36 var(--sans);letter-spacing:.019em}
+.dialog-copy :is(h3,h4) {font:520 1.04rem/1.42 var(--sans)}
+.dialog-copy address {font-size:.94rem;font-weight:480;line-height:1.55}
+.dialog-copy p,.photo-references a {font-size:var(--small-reading);line-height:1.69}
+.dialog-copy .fine {font-size:var(--meta-size);line-height:1.56}
+.place-reading summary,.photo-references summary {font-size:.9rem;font-weight:490}
+
+@media(max-width:700px) {
+  .hero h1 {font-size:clamp(3.08rem,11.5vw,5.2rem);letter-spacing:.009em}
+  .hero h1 span {font-size:.42em;letter-spacing:.075em}
+  .brand {font-size:1.17rem}
+  .navigation a {font-size:.77rem;letter-spacing:.02em}
+  .day h3 {font-size:clamp(1.77rem,6.35vw,2.38rem)}
+  .section-head>div p {font-size:.88rem;line-height:1.59}
+}
+@media(max-width:390px) {
+  .map-topline p,.geo-caption,.map-credits {font-size:.71rem}
+  .day-strip a {font-size:.77rem}
+  .geo-map-title h3 {font-size:1.11rem}
+  .atlas-landmark-button,.point-list-button .point-kind-label {font-size:.72rem}
+  .point-list-button {font-size:.81rem}
+}
+@media print {
+  body {font-size:10.5pt;line-height:1.5;letter-spacing:normal}
+  .map-topline .geo-controls,.shore-tabbar,.atlas-landmark-strip {display:none}
+  .map-topline {border:0;padding:.3rem 0}
+}
