@@ -556,7 +556,7 @@ def art_styles(hosted=False):
 
 
 doc = {
-    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css'),
+    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css'),
     'FONTS': ''.join(
         f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{b64encode(path.read_bytes()).decode()}) format('woff2');font-weight:{weight};font-display:swap;}}"
         for file, family, weight in [('serif','Ili Serif','350 560'),('sans','Ili Sans','350 620'),

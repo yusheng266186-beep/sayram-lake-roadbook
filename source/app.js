@@ -321,10 +321,18 @@
     ['route','itinerary'], ['itinerary','itinerary'], ['trip-points','directory'], ['directory','directory'], ['table','table'],
     ['stay','prep'], ['return','return'], ['sources','prep'],
   ].map(([section, nav]) => [byId(section), nav]);
+  const phoneLayout = matchMedia('(max-width: 700px)');
+  const cover = one('.hero');
+  const masthead = one('.head');
+  function syncPhoneCover() {
+    root.classList.toggle('phone-cover', phoneLayout.matches && cover.getBoundingClientRect().bottom > masthead.offsetHeight + 16);
+  }
+  window.addEventListener('resize', syncPhoneCover, {passive:true});
   let navFrame = 0;
   window.addEventListener('scroll', () => {
     if (navFrame) return;
     navFrame = requestAnimationFrame(() => {
+      syncPhoneCover();
       const limit = Math.min(innerHeight * .35, 235);
       const reached = sectionTrail.filter(([section]) => section.getBoundingClientRect().top <= limit);
       updateNav(reached.length ? reached[reached.length - 1][1] : '');
@@ -471,6 +479,7 @@
   /* EDITION */
 
   root.classList.add('js');
+  syncPhoneCover();
   for (const drawer of all('[data-fold-on-load]')) drawer.open=false;
   byId('offline-download').hidden = !location.protocol.startsWith('http');
   chooseDay(1);

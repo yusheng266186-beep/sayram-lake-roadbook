@@ -32,9 +32,11 @@
   <p class="hero-deck"><span>住两晚湖东，留一整天给湖。</span><span>再经霍城花田，去特克斯看喀拉峻草甸。</span></p>
   <div class="hero-actions"><a class="primary" href="#itinerary">打开八天行程</a><a class="hero-link" href="#route">先看全程路线</a></div>
  </div></div>
+ <a class="hero-scroll phone-only" href="#stops">沿途落脚</a>
  <button class="hero-credit image-open" type="button" data-image="cover" data-caption="赛里木湖 · 夏季湖岸插画">赛里木湖 · 旅行插画 <span aria-hidden="true">⤢</span></button>
 </section>
-<nav class="route-tape shell" aria-label="主要停留点">
+<nav class="route-tape shell" id="stops" aria-label="主要停留点">
+ <p class="route-tape-label phone-only">三处落脚地</p>
  <a href="#directory" data-region-jump="yining"><span class="station"></span><strong>伊宁</strong><span>第 1、4、7 晚 · 进出伊犁</span></a>
  <a href="#lake"><span class="station"></span><strong>赛里木湖</strong><span>第 2–3 晚 · 东门外</span></a>
  <a href="#directory" data-region-jump="tekes"><span class="station"></span><strong>特克斯</strong><span>第 5–6 晚 · 喀拉峻</span></a>
@@ -82,7 +84,7 @@
   <ol>@@OVERVIEW@@</ol>
  </div>
  </details>
- <div class="day-strip" aria-label="切换当天">@@DAYNAV@@</div>
+ <nav class="day-strip" aria-label="切换当天">@@DAYNAV@@</nav>
  <div class="days">@@DAYS@@</div>
 </div></section>
 <section class="lake-section" id="lake" aria-labelledby="lake-title">
@@ -140,7 +142,7 @@
   <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="point-title">沿途地点地图</h2><p>从地标认方位，再找附近的景点、住处和餐饮。</p></div></div><a class="quiet-link" href="#directory">查完整地点图鉴</a></div>
   <div class="interactive">
    <div class="point-tools">
-    <nav class="point-filters" aria-label="地图片区"><button type="button" data-point-region="ili" aria-pressed="true">伊犁全程</button><button type="button" data-point-region="lake" aria-pressed="false">赛里木湖</button><button type="button" data-point-region="huocheng" aria-pressed="false">霍城花田</button><button type="button" data-point-region="yining" aria-pressed="false">伊宁市</button><button type="button" data-point-region="tekes" aria-pressed="false">特克斯与草原</button></nav>
+    <nav class="point-filters" aria-label="地图片区"><button type="button" data-point-region="ili" aria-pressed="true">伊犁全程</button><button type="button" data-point-region="lake" aria-pressed="false">赛里木湖</button><button type="button" data-point-region="huocheng" aria-pressed="false">霍城花田</button><button type="button" data-point-region="yining" aria-pressed="false">伊宁市</button><button type="button" data-point-region="tekes" aria-pressed="false">特克斯<wbr>与草原</button></nav>
     <fieldset class="point-kinds"><legend class="sr">地图类型</legend><label><input type="checkbox" value="景点" checked><span data-kind-symbol="景点">景点</span></label><label><input type="checkbox" value="住宿" checked><span data-kind-symbol="住宿">住宿</span></label><label><input type="checkbox" value="餐饮" checked><span data-kind-symbol="餐饮">餐饮</span></label></fieldset>
    </div>
    <div class="point-layout map-spread">
@@ -286,7 +288,7 @@
      <div class="time-fields"><label>伊宁起飞<input id="depart-time" type="time" value="13:20" required></label><label>天府到港<input id="arrive-time" type="time" value="17:10" required></label></div>
      <dl class="time-results">
       <div><dt>最迟到还车点</dt><dd id="car-time">10:20</dd><dd class="time-interval">起飞前 3 小时</dd></div>
-      <div><dt>高铁建议最早发车</dt><dd id="rail-time">18:50</dd><dd class="time-interval">落地后至少 100 分钟</dd></div>
+      <div><dt>高铁建议最早发车</dt><dd id="rail-time">18:50</dd><dd class="time-interval">落地后<span class="time-buffer">至少 100 分钟</span></dd></div>
      </dl>
      <p class="return-advice" id="time-note" role="status"></p>
      <div class="return-form-actions"><a class="quiet-link" href="https://www.12306.cn/" target="_blank" rel="noopener">去 12306 查车</a><button class="small-action" id="return-reset" type="button">恢复示例时刻</button></div>
