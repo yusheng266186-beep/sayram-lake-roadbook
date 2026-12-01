@@ -364,9 +364,6 @@ dialog[open] {animation:dialog-in .22s ease-out}
  .day h3 {text-wrap:balance}
  .ticket {padding:.8rem}
 }
-@media (prefers-reduced-motion:reduce) {
- *,*::before,*::after {scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}
-}
 @media print {
  :root {--shell:100%;--paper:white;--cream:white}
  body {font-size:10pt;background:white;padding:0}

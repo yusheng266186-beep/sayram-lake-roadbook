@@ -545,6 +545,4 @@
   .map-topline .geo-controls button {min-width:34px}
   .route-scale.interactive {padding-inline:.45rem}
 }
-@media(prefers-reduced-motion:no-preference) {
-  :root:not(.quiet-motion) .map-pin-badge {transition:box-shadow 200ms ease,background-color 200ms ease}
-}
+.map-pin-badge {transition:box-shadow 200ms ease,background-color 200ms ease}

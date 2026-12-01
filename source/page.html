@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f2e7">
 <meta name="description" content="从自贡出发，经成都往返伊宁，八天七晚走赛里木湖、霍城和喀拉峻。适合五至六位同行者。">
 <title>赛里木湖畔 · 伊犁八日</title>
@@ -18,9 +18,9 @@
 <header class="head"><div class="shell header-inner">
  <a class="brand" href="#top">@@MARKLAKE@@<span>赛里木湖畔</span></a>
  <nav class="navigation" aria-label="攻略导航">
-  <a href="#itinerary">@@MARKROAD@@行程</a><a href="#directory">@@MARKPIN@@地点</a><a href="#table">@@MARKFOOD@@美食</a><a href="#prep">@@MARKLAV@@行前</a><a href="#return">@@MARKTICKET@@返程</a>
+  <a href="#itinerary">@@MARKROAD@@行程</a><a href="#trip-points">@@MARKPIN@@地图</a><a href="#table">@@MARKFOOD@@美食</a><a href="#prep">@@MARKLAV@@行前</a><a href="#return">@@MARKTICKET@@返程</a>
  </nav>
- <div class="header-end"><span class="header-note">新疆 · 伊犁河谷</span><button type="button" id="motion-toggle" class="motion-control interactive" aria-pressed="false">减少动效</button></div>
+ <div class="header-end"><a class="header-lookup" href="#directory">地点速查</a></div>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="hero-title">
@@ -290,7 +290,7 @@
       <div><dt>最迟到还车点</dt><dd id="car-time">10:20</dd><dd class="time-interval">起飞前 3 小时</dd></div>
       <div><dt>高铁建议最早发车</dt><dd id="rail-time">18:50</dd><dd class="time-interval">落地后<span class="time-buffer">至少 100 分钟</span></dd></div>
      </dl>
-     <p class="return-advice" id="time-note" role="status"></p>
+     <p class="return-advice" id="time-note" role="status">填入航班时刻后，按列出的最早时间查高铁。</p>
      <div class="return-form-actions"><a class="quiet-link" href="https://www.12306.cn/" target="_blank" rel="noopener">去 12306 查车</a><button class="small-action" id="return-reset" type="button">恢复示例时刻</button></div>
     </form>
     <div class="return-notes">
@@ -334,9 +334,9 @@
  </div>
 </section>
 </main>
-<p id="map-keyboard" class="sr">键盘可用加减键缩放，放大后用方向键移动，Home 键复位。</p>
+<p id="map-keyboard" class="sr">用加减按钮缩放。手机放大后，可选拖动地图。键盘用加减键缩放，放大后用方向键移动，Home 键复位。</p>
 <footer class="foot"><div class="shell"><span>赛里木湖畔 · 伊犁八日</span><span>离线可阅读攻略，导航、查价和预订需联网。</span></div></footer>
-<dialog id="place-dialog" aria-labelledby="place-modal-title"><div class="dialog-head"><h2 id="place-modal-title"></h2><div class="dialog-head-actions"><button type="button" id="place-address-jump" class="small-action">地址</button><button class="dialog-close" type="button" aria-label="关闭地点详情">×</button></div></div><div id="place-modal-body"></div></dialog>
+<dialog id="place-dialog" aria-labelledby="place-modal-title"><div class="dialog-head"><h2 id="place-modal-title"></h2><button class="dialog-close" type="button" aria-label="关闭地点详情">×</button></div><div id="place-modal-body"></div></dialog>
 <dialog id="image-dialog" aria-labelledby="image-modal-title"><div class="dialog-head"><h2 id="image-modal-title"></h2><button class="dialog-close" type="button" aria-label="关闭大图">×</button></div><div id="image-modal-body"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script id="guide-data" type="application/json">@@DATA@@</script>

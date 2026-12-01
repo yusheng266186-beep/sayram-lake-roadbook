@@ -1,0 +1,170 @@
+.header-lookup {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-block-size:42px;
+  padding:.45rem .9rem;
+  border:1px solid #64857965;
+  border-radius:999px;
+  background:#edf0e4;
+  color:#28544f;
+  font-size:.875rem;
+  font-weight:440;
+  white-space:nowrap;
+}
+.header-lookup:hover,.header-lookup:focus-visible {background:#dce8dc}
+.hero-picture {position:absolute;inset:0;z-index:-2}
+.hero-picture .hero-img {inset:0}
+
+@media screen {
+  .js .hero-picture {animation:lake-arrival 1050ms cubic-bezier(.22,.56,.34,1) both}
+  .js .hero-copy :is(.hero-meta,h1,.hero-deck,.hero-actions) {
+    animation:shore-arrival 560ms cubic-bezier(.22,.63,.32,1) both;
+  }
+  .js .hero-copy h1 {animation-delay:65ms}
+  .js .hero-copy .hero-deck {animation-delay:120ms}
+  .js .hero-copy .hero-actions {animation-delay:170ms}
+  .js .day:not(.is-current) {display:none}
+  .js dialog[open] {animation:sheet-appear 270ms cubic-bezier(.22,.7,.3,1) both}
+  .js dialog[open]::backdrop {animation:veil-appear 220ms ease-out both}
+}
+@keyframes lake-arrival {from {opacity:.68;transform:scale(1.045)} to {opacity:1;transform:none}}
+@keyframes shore-arrival {from {opacity:0;transform:translateY(14px)} to {opacity:1;transform:none}}
+@keyframes sheet-appear {from {opacity:.5;transform:translateY(15px) scale(.99)} to {opacity:1;transform:none}}
+@keyframes veil-appear {from {opacity:0} to {opacity:1}}
+
+.drawer-in-flight {overflow:hidden;overflow:clip}
+.is-closing.reading-drawer > summary::after {transform:translateY(-2px) rotate(45deg)}
+.day-lead .day-actions {margin-block-start:.88rem}
+.day-lead .day-actions .day-jump {background:#315f59;color:#fffaf1;border-color:#315f59}
+.day-lead .day-actions .day-jump:hover {background:#214b49}
+.day-lead .day-kicker {font-size:.86rem}
+.day-lead .day-date {padding-inline-start:.56rem;border-inline-start:1px solid #a0907663;color:#485f56}
+.day-spread {align-items:start}
+.day-spread .day-photo img {height:auto}
+.day-at-a-glance .day-plan-head {padding-block-end:.1rem}
+.day-at-a-glance .day-glance dd {color:#2c5755}
+.day-at-a-glance .day-watch {
+  padding-inline-start:.72rem;
+  border-inline-start:2px solid #ab694d8c;
+  color:#4a5349;
+}
+.day-schedule > summary .drawer-label {color:#285852}
+.alternate-body {padding-block:.15rem .33rem}
+
+.map-touch-tools {display:none}
+.geo-stage .map-pin-name {color:#254748}
+.geo-stage :is(.geo-marker[aria-pressed=true],.point-marker.is-selected) .map-pin-name {background:#fff3d9}
+.map-spread .map-topline {background:#f4f4e9}
+.map-spread .geo-controls button {transition:background-color .15s ease,color .15s ease}
+.map-spread .geo-controls button:active {background:#d9e6dd}
+.gallery-viewport,.food-spread .food-photo {overflow:hidden;touch-action:pan-y pinch-zoom}
+.gallery-viewport img,.food-spread .food-photo img {
+  transform:translateX(var(--swipe-offset,0px));
+  -webkit-user-drag:none;
+  user-select:none;
+}
+
+#place-dialog .place-arrival {
+  display:grid;
+  gap:.42rem;
+  margin:0 var(--place-gutter) .75rem;
+  padding:.75rem clamp(.75rem,2vw,1rem);
+  border:1px solid #93a59b83;
+  border-radius:8px;
+  background:#eff1e6ef;
+}
+#place-dialog .place-arrival address {
+  color:#254a48;
+  font:440 .98rem/1.52 var(--sans);
+  overflow-wrap:anywhere;
+}
+#place-dialog .place-arrival .place-drawer-actions {
+  display:flex;
+  flex-wrap:wrap;
+  margin:.17rem 0 0;
+  gap:.38rem;
+}
+#place-dialog .place-drawer-actions :is(button,a) {
+  min-height:44px;
+  margin:0;
+  padding:.37rem .73rem;
+  font-size:.86rem;
+  font-weight:420;
+  border:1px solid #9cab9b99;
+  border-radius:6px;
+  background:#f8f4e9;
+  color:#2f504f;
+}
+#place-dialog .place-drawer-actions .place-navigate {color:#fff9ec;background:#325e57;border-color:#325e57}
+#place-dialog .place-drawer-actions .place-navigate:hover {background:#244b49}
+#place-dialog .place-drawer-actions :is(a,button):active {filter:brightness(.92)}
+.js .dialog-close {min-inline-size:44px;min-block-size:44px}
+#place-dialog[open] {scrollbar-color:#779589 #edf0e4}
+#place-dialog .gallery-viewport {border-radius:7px}
+.source-photo img {object-position:center 52%}
+.prep-grid,.return-grid {align-items:start}
+.js .return-grid #return-form {align-self:start}
+
+@media (pointer:coarse) {
+  :is(.journey,.lake-section,.point-atlas) .geo-stage.is-zoomed {touch-action:pan-y}
+  :is(.journey,.lake-section,.point-atlas) .geo-stage.touch-panning {touch-action:none}
+  .map-touch-tools {display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex:1 0 100%}
+  .map-touch-hint {color:#486963;font-size:.8125rem;line-height:1.35}
+  .map-touch-pan {
+    min-block-size:42px;
+    padding:.35rem .67rem;
+    border:1px solid #9cab98;
+    border-radius:6px;
+    background:#edf0e2;
+    color:#315a53;
+    font-size:.8125rem;
+    flex:none;
+  }
+  .map-touch-pan[aria-pressed=true] {background:#355d54;color:#fff9e9;border-color:#355d54}
+}
+
+@media screen and (max-width:700px) {
+  .phone-cover .header-lookup {background:#152e429c;border-color:#f0e5d992;color:#fff7e7}
+  .header-lookup {padding-inline:.7rem;min-block-size:40px;font-size:.8125rem}
+  .head .navigation a {font-size:.78rem}
+  .hero-picture .hero-img {object-position:56% 49%}
+  .hero-wash {
+    background:linear-gradient(180deg,#153b5977,transparent 19%),
+      linear-gradient(0deg,#102936 0%,#0e2d40e9 19%,#102e40bb 33%,#173e5545 57%,transparent 74%);
+  }
+  .hero .hero-deck {font-size:clamp(.94rem,3.92vw,1.03rem)}
+  .day-spread .day-at-a-glance {grid-row:1}
+  .day-spread .day-photo img {aspect-ratio:2}
+  .day .day-lead .day-summary {font-size:1rem;line-height:1.61}
+  .day .day-plan .reading-drawer .drawer-label {font-size:.94rem}
+  .day-plan .timeline .stop-title {font-size:.95rem}
+  .day-plan .timeline summary {min-block-size:48px}
+  .day-plan .timeline .stop-body,.day-decisions .reading-paragraph {font-size:.95rem}
+  .day-lead .day-actions .small-action {min-height:44px;padding-inline:.65rem;font-size:.83rem}
+  .day-at-a-glance .day-glance dt {font-size:.78rem}
+  .day-at-a-glance .day-glance dd {font-weight:435}
+  .day-at-a-glance .day-watch {font-size:.9rem}
+  .directory-index .directory-tools :is(input,select,.select-trigger) {min-height:46px}
+  .food-spread .dish-spread .food-copy .dish-lead {font-size:.98rem;line-height:1.58}
+  .return-grid #return-form .return-instructions,.return-stop-copy .return-stop-note {font-size:.96rem}
+  .map-spread .geo-controls button {min-inline-size:42px}
+  .point-kinds label span,.food-head .food-filter button {min-height:44px}
+  #place-dialog[open] {max-height:90dvh;padding-block-end:env(safe-area-inset-bottom)}
+  #place-dialog .dialog-head {padding:.38rem var(--place-gutter)}
+  #place-dialog .place-arrival {margin-block:.25rem .65rem}
+  #place-dialog .place-arrival .place-drawer-actions {gap:.32rem}
+  #place-dialog .place-drawer-actions :is(button,a) {padding-inline:.6rem}
+  #place-dialog .dialog-copy .place-story > p,.sources-section .verify-steps p:not(.verify-when) {
+    font-size:.95rem;
+    line-height:1.65;
+  }
+}
+@media screen and (max-width:430px) {
+  .map-spread .geo-controls button[data-map-zoom=reset] {padding-inline:.35rem}
+  .day-lead .day-actions {gap:.31rem}
+}
+@media print {
+  .js .day {display:block}
+  .map-touch-tools {display:none}
+}

@@ -1,26 +1,3 @@
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const motionButton = byId('motion-toggle');
-  let motionPreference = false;
-  try { motionPreference = localStorage.getItem('sayram-guide:quiet-motion') === 'true'; }
-  catch {}
-  function applyMotion() {
-    root.classList.toggle('quiet-motion', motionPreference || reducedMotion.matches);
-    motionButton.setAttribute('aria-pressed', String(motionPreference));
-  }
-  function gently(element, frames) {
-    if (element && !root.classList.contains('quiet-motion')) {
-      element.animate(frames, {duration:240,easing:'cubic-bezier(.22,.61,.32,1)'});
-    }
-  }
-  motionButton.addEventListener('click', () => {
-    motionPreference = !motionPreference;
-    try { localStorage.setItem('sayram-guide:quiet-motion', String(motionPreference)); }
-    catch {}
-    applyMotion();
-  });
-  reducedMotion.addEventListener('change', applyMotion);
-  applyMotion();
-
   function toggleChoices(items, key, selected) {
     for (const item of items) item.setAttribute('aria-pressed', String(item.dataset[key] === selected));
   }
@@ -64,22 +41,33 @@
       choices.forEach((item,i) => item.setAttribute('aria-selected',String(i === select.selectedIndex)));
     }
     function close(restore) {
-      if (popup.hidden) return;
-      popup.hidden = true;
+      if (trigger.getAttribute('aria-expanded')!=='true') return;
       trigger.setAttribute('aria-expanded','false');
+      popup.inert = true;
+      const animation = popup.animate([{opacity:1},{opacity:0}],{duration:130});
+      animation.finished.then(() => {
+        if (trigger.getAttribute('aria-expanded')==='false') popup.hidden=true;
+      }).catch(()=>{});
       if (restore) trigger.focus();
     }
     function open(index = select.selectedIndex) {
       for (const menu of menus.values()) menu.close(false);
       const box = trigger.getBoundingClientRect();
-      const phoneBar = innerWidth <= 700 ? 63 : 0;
-      const below = innerHeight - box.bottom - phoneBar - 10;
-      const above = box.top - (innerWidth <= 700 ? 60 : 76) - 8;
+      const visual = window.visualViewport;
+      const viewTop = visual?.offsetTop || 0;
+      const viewBottom = viewTop + (visual?.height || innerHeight);
+      const dock = one('.navigation').getBoundingClientRect();
+      const phoneBar = phoneLayout.matches && dock.height && dock.top<viewBottom ? dock.height : 0;
+      const below = viewBottom - box.bottom - phoneBar - 10;
+      const above = box.top - viewTop - masthead.offsetHeight - 8;
       const up = below < Math.min(210,choices.length * 42) && above > below;
       popup.classList.toggle('opens-up',up);
       popup.style.setProperty('--available',Math.max(100,(up ? above : below))+'px');
+      popup.getAnimations().forEach(animation=>animation.cancel());
       popup.hidden = false;
+      popup.inert = false;
       trigger.setAttribute('aria-expanded','true');
+      gently(popup,[{opacity:.25,transform:`translateY(${up ? 5 : -5}px)`},{opacity:1,transform:'none'}],170);
       choices[index].focus({preventScroll:true});
       keepVisible(choices[index]);
     }
@@ -89,7 +77,7 @@
       if (item.top < panel.top) popup.scrollTop -= panel.top - item.top + 4;
       if (item.bottom > panel.bottom) popup.scrollTop += item.bottom - panel.bottom + 4;
     }
-    trigger.addEventListener('click', () => popup.hidden ? open() : close(true));
+    trigger.addEventListener('click', () => trigger.getAttribute('aria-expanded')==='true' ? close(true) : open());
     trigger.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
@@ -275,7 +263,7 @@
   }
   byId('return-reset').addEventListener('click', () => {
     byId('return-form').reset();
-    calculate();
+    calculate(true);
   });
 
   function placeGallery(place) {
@@ -288,7 +276,8 @@
     const nav = htmlNode('div','','gallery-nav');
     const pagination = htmlNode('div','','gallery-ticks');
     let current = 0;
-    function step(delta) { show(Math.min(slides.length-1,Math.max(0,current+delta))); }
+    const canStep = delta => current+delta>=0 && current+delta<slides.length;
+    function step(delta) { if (canStep(delta)) show(current+delta); }
     const previous = htmlNode('button','‹','gallery-step');
     const next = htmlNode('button','›','gallery-step');
     previous.type = next.type = 'button';
@@ -306,6 +295,7 @@
       return btn;
     });
     function show(index, animate = true) {
+      const direction = Math.sign(index-current);
       current = index;
       const [image,title] = slides[index];
       const img = artNode(image,title + ' · 示意插画');
@@ -315,7 +305,9 @@
       previous.disabled = index === 0;
       next.disabled = index === slides.length-1;
       dots.forEach((d,i) => d.setAttribute('aria-pressed',String(i === index)));
-      if (animate) gently(img,[{opacity:.35},{opacity:1}]);
+      if (animate && direction) gently(img,[
+        {opacity:.58,transform:`translateX(${direction*19}px)`},{opacity:1,transform:'none'},
+      ]);
     }
     show(0,false);
     nav.append(previous,pagination,next);
@@ -327,15 +319,7 @@
         event.preventDefault();
         step(event.key === 'ArrowLeft' ? -1 : 1);
       });
-      let down;
-      viewport.addEventListener('pointerdown',e => {if (e.pointerType === 'touch') down = [e.clientX,e.clientY];});
-      viewport.addEventListener('pointercancel',() => {down = null;});
-      viewport.addEventListener('pointerup', e => {
-        if (!down) return;
-        const dx = e.clientX - down[0], dy = e.clientY - down[1];
-        if (Math.abs(dx) > 30 && Math.abs(dx) > 1.4*Math.abs(dy)) step(dx < 0 ? 1 : -1);
-        down = null;
-      });
+      bindPhotoSwipe(viewport,()=>one('img',viewport),canStep,step);
     }
     gallery.append(caption);
     return gallery;

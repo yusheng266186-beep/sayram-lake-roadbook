@@ -23,7 +23,7 @@ h1,h2,h3,h4 {font-weight:400}
 .timeline summary .time {font-size:.85rem}
 .food-section :is(h2,h3) {font-family:var(--hand);font-weight:400}
 .food-copy h3 {font-size:clamp(1.26rem,2.18vw,1.87rem);letter-spacing:.025em}
-.place h3,.point-list-button,.timeline .stop-title,.booking label,.motion-control,.food-kicker,.place-meta,.stay-days,.stay-price,.gallery-nav button {font-family:var(--sans);font-weight:400}
+.place h3,.point-list-button,.timeline .stop-title,.booking label,.food-kicker,.place-meta,.stay-days,.stay-price,.gallery-nav button {font-family:var(--sans);font-weight:400}
 .timeline .stop-title {line-height:1.52}
 .place h3 {line-height:1.4}
 .place h3 button,.budget-list dt,.booking summary,.day-alert summary,.alternate summary,.sources li a,.select-option[aria-selected=true] {font-weight:460}

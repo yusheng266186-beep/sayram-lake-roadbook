@@ -88,18 +88,8 @@
   block-size: min(100%, 47rem);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root:not(.quiet-motion) .scene-field > img:not([data-scene-preparing]) {
-    transition: opacity 440ms var(--ease, ease-out);
-  }
-}
-
-.scene-field > img[data-scene-preparing] {opacity: 0; transition: none}
-:root.quiet-motion .scene-field > img {transition: none !important}
-
-@media (prefers-reduced-motion: reduce) {
-  .scene-field > img {transition: none !important}
-}
+.scene-field > img:not([data-scene-preparing]) {transition:opacity 560ms var(--ease, ease-out)}
+.scene-field > img[data-scene-preparing] {opacity:0;transition:none}
 
 @media (max-width: 720px) {
   .scene-host {--scene-margin: var(--scene-sheet)}

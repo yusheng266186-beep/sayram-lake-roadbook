@@ -1,5 +1,4 @@
   const sceneryHosts = new WeakMap();
-  const reducedSceneryMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   async function sceneAt(container, artKey) {
     const host = typeof container === 'string' ? document.querySelector(container) : container;
@@ -67,10 +66,8 @@
       }
       if (revision !== state.revision) return false;
 
-      if (!root.classList.contains('quiet-motion') && !reducedSceneryMotion.matches) {
-        // Resolve the hidden starting frame before enabling its opacity transition.
-        void getComputedStyle(image).opacity;
-      }
+      // Commit the hidden frame before its transition starts.
+      void getComputedStyle(image).opacity;
       image.removeAttribute('data-scene-preparing');
       state.layers[state.front].removeAttribute('data-scene-visible');
       image.setAttribute('data-scene-visible', '');

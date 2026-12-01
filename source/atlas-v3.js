@@ -169,7 +169,7 @@
   }
   function revealPointPreview() {
     if (matchMedia('(max-width: 700px)').matches) pointSelected.scrollIntoView({
-      block:'nearest',behavior:root.classList.contains('quiet-motion')?'instant':'smooth',
+      block:'nearest',behavior:'smooth',
     });
   }
   function showPointPage(page) {

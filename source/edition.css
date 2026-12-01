@@ -21,8 +21,6 @@ button:active:not(:disabled) {filter:brightness(.96)}
 .navigation a[aria-current] .mark {background:#e9ddc1;border-radius:50%;box-shadow:0 0 0 3px #e9ddc1}
 .header-end {display:flex;align-items:center;gap:12px;justify-self:end}
 .header-note {font-size:.73rem}
-.motion-control {min-height:36px;padding:0 9px;border:1px solid #cbbfa5;border-radius:20px;background:transparent;font-size:.71rem;white-space:nowrap}
-.motion-control[aria-pressed=true] {background:var(--mint);border-color:#879c91}
 .hero-wash {background:linear-gradient(90deg,#102f35e8 0%,#143741c9 25%,#193c4163 48%,transparent 76%),linear-gradient(0deg,#1933394d,transparent 37%)}
 .hero-copy {padding-left:clamp(0px,1.7vw,28px)}
 .hero h1 {font-size:clamp(4rem,7.6vw,7.45rem);font-weight:760;letter-spacing:-.055em}
@@ -206,7 +204,7 @@ html.js .trip-frame:not(.is-current),html.js .region-card:not(.is-current),html.
 .alternate summary::after {content:"+";margin-left:auto;color:var(--copper);font-size:1.3rem}
 .alternate[open] summary::after {content:"−"}
 .alternate-day {color:var(--copper);font-family:var(--display);background:#f4efdd;padding:.23em .55em;border-radius:4px}
-.alternate>p,.alternate li {font-size:.92rem}
+.alternate-body>p,.alternate li {font-size:.92rem}
 .alternate .links a {min-height:35px}
 .map-point,.lightbox-button,.dialog-close,.gallery-step,.gallery-tick {transition:background-color .2s ease,box-shadow .2s ease,color .2s ease}
 .lightbox-button {min-height:38px;min-width:38px;background:#f7efdc;border:1px solid #d4c4a4}
@@ -241,7 +239,6 @@ dialog#place-dialog {width:min(670px,calc(100% - 26px));border-radius:13px;borde
 .booking input[type=checkbox]:checked {background:#457861;border-color:#457861}
 .booking input[type=checkbox]::before {content:"";width:9px;height:5px;border:solid #fff5da;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0)}
 .booking input[type=checkbox]:checked::before {transform:rotate(-45deg) scale(1)}
-html.quiet-motion, html.quiet-motion * {scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}
 
 @media (max-width:1130px) {
  .header-note {display:none}

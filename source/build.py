@@ -1,4 +1,5 @@
 from base64 import b64encode
+from datetime import date, timedelta
 from html import escape
 import json
 import os
@@ -51,6 +52,24 @@ def picture(key, label='', css='', eager=False):
             f'data-art="{key}" style="--photo:var(--asset-{key})" alt="{esc(label)}">')
 
 
+def asset_url(path, hosted):
+    return './assets/' + path.name if hosted else 'data:image/webp;base64,' + b64encode(path.read_bytes()).decode()
+
+
+def hero_picture(hosted):
+    if not hosted:
+        return '<picture class="hero-picture">' + picture(
+            'cover', '赛里木湖青蓝水面、湖岸草甸与远处天山', 'hero-img', eager=True
+        ) + '</picture>'
+    portrait = asset_url(ART['cover-phone'], hosted)
+    landscape = asset_url(ART['cover'], hosted)
+    return ('<picture class="hero-picture">'
+            f'<source media="(max-width: 700px) and (orientation: portrait)" srcset="{portrait}">'
+            f'<img class="hero-img" src="{landscape}" fetchpriority="high" decoding="async" '
+            'width="1536" height="1024" alt="赛里木湖青蓝水面、湖岸草甸与远处天山">'
+            '</picture>')
+
+
 def enlarge(key, label):
     return (
         f'<button type="button" class="image-open lightbox-button" data-image="{esc(key)}" '
@@ -59,6 +78,7 @@ def enlarge(key, label):
 
 
 days = json_file('days')
+PREFERRED_START = date(2027, 6, 20)
 NIGHT_STOPS = ['伊宁','赛湖东门外','赛湖东门外','伊宁','特克斯','特克斯','伊宁','自贡']
 DAY_INTROS = [
     '从自贡坐高铁到天府机场，再飞伊宁。当天先安顿。',
@@ -225,6 +245,8 @@ def render_stop(day, index, stop):
 
 def render_day(d):
     number = d['id']
+    day_date = PREFERRED_START + timedelta(days=number - 1)
+    day_label = f'{day_date.month} 月 {day_date.day} 日 · 周{"一二三四五六日"[day_date.weekday()]}'
     plan = editorial['days'][number - 1]
     phase_links, stops = sections_for_day(d, plan)
     features = {2: '果子沟过境', 3: '湖区主游日', 4: '薰衣草花期', 6: '草原接驳日', 8: '当日回自贡'}
@@ -237,9 +259,14 @@ def render_day(d):
     nxt = f'<a href="#day-{number + 1}">下一天 · {esc(days[number]["short"])}</a>' if number < 8 else '<a href="#return">返程倒推</a>'
     return f'''<article class="day {theme}{' is-current' if number == 1 else ''}" id="day-{number}" data-day-scene="{d['image']}" aria-labelledby="day-title-{number}">
      <header class="day-lead">
-       <p class="day-kicker">第 {number} 天 <span>·</span> {esc(d['phase'])} {special}</p>
+       <p class="day-kicker">第 {number} 天 <span>·</span> {esc(d['phase'])} {special}
+        <time class="day-date" datetime="{day_date.isoformat()}">{day_label}</time></p>
        <h3 id="day-title-{number}" tabindex="-1">{esc(d['title'])}</h3>
        <p class="day-summary">{keep_place_names(DAY_INTROS[number - 1])}</p>
+       <div class="day-actions">
+        <a class="small-action day-jump" href="#day-{number}-schedule">看当天时刻</a>
+        <a class="small-action" href="#directory" data-filter-day="{number}">查当天的地点</a>{lake_link}
+       </div>
      </header>
      <div class="day-spread">
        <figure class="day-photo">
@@ -251,7 +278,6 @@ def render_day(d):
         <div class="day-plan-head"><h4>当天要点</h4><span>夜宿 · {esc(NIGHT_STOPS[number-1])}</span></div>
         {facts_panel(plan["facts"])}
         <p class="day-watch">{keep_place_names(plan['note'])}</p>
-        <div class="day-actions"><a class="small-action" href="#directory" data-filter-day="{number}">查当天的地点</a>{lake_link}</div>
        </div>
      </div>
      <div class="day-plan">
@@ -266,7 +292,7 @@ def render_day(d):
         </div>
        </details>
        <details class="reading-drawer">
-        <summary><span class="drawer-label">交通与夜宿</span></summary>
+        <summary><span class="drawer-label">当天节奏、交通与夜宿</span></summary>
         <div class="drawer-body">{short_paragraphs(d['summary'])}<dl class="day-facts">
          <div><dt>交通</dt><dd>{esc(d['transit'])}</dd></div><div><dt>夜宿</dt><dd>{stay}</dd></div>
         </dl></div>
@@ -356,8 +382,8 @@ def render_route_days():
 
 def render_alternates():
     return ''.join(f'''<details class="alternate"><summary><span class="alternate-day">D{a['day']:02}</span><span>{esc(a['title'])}</span></summary>
-    <p>{esc(a['trigger'])}</p><ol>{''.join(f'<li>{esc(step)}</li>' for step in a['steps'])}</ol>
-    <div class="links"><a href="#day-{a['day']}">回第 {a['day']} 天</a>{place_action(a['place'], '查替换地点')}</div></details>''' for a in editorial['alternates'])
+    <div class="alternate-body"><p>{esc(a['trigger'])}</p><ol>{''.join(f'<li>{esc(step)}</li>' for step in a['steps'])}</ol>
+    <div class="links"><a href="#day-{a['day']}">回第 {a['day']} 天</a>{place_action(a['place'], '查替换地点')}</div></div></details>''' for a in editorial['alternates'])
 
 
 def render_atlas():
@@ -512,7 +538,7 @@ EXTRA_SOURCES = [
     ('visit', '伊犁州政府 · 喀拉峻草原', 'https://www.xjyl.gov.cn/xjylz/c112878/201811/6eef86ca313544c0b42a77777476006b.shtml', '草原景观与游览参照。票务以当季产品为准。'),
     ('visit', '伊犁州文物局 · 伊犁州博物馆参观指南', 'https://www.xjyl.gov.cn/xjylz/c112886/202608/caec9ee61ddd4333a39d1c0855864e66.shtml', '如意街 44 号，历史开馆时间和服务电话。'),
     ('art', '文化和旅游部 · 伊犁非遗美食线路', 'https://zhuanti.mct.gov.cn/fymstslvxlzs/xl_detail/9706.html', '伊宁、惠远、特克斯地方餐点与实名店铺。'),
-    ('art', '伊犁州政府 · 夏日赛湖实景', 'https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml', '实景资料可比对湖色、草甸和雪山。站内使用原创插画。'),
+    ('art', '伊犁州政府 · 夏日赛湖实景', 'https://www.xjyl.gov.cn/xjylz/c112431/202606/69c4ece5b52843659e17247ba4625168.shtml', '封面竖幅据组图里的赛湖湖岸、天山轮廓及湖水重绘。'),
     ('art', '新华社 · 果子沟桥实景', 'https://jp.news.cn/20260518/9ac2829dceb447a4ab645f2be3ddf570/c.html', '桥隧和峡谷景观参照。'),
     ('art', '新华社 · 伊宁六星街实景', 'https://www3.xinhuanet.com/politics/20250926/9fa9aa10ef9341eab997ea0ed4432d15/c.html', '街区场景与地方文化。'),
 ]
@@ -527,7 +553,11 @@ def render_sources():
     }
     catalogs = {topic: [] for topic in topics}
     sources = [(s['topic'], s['title'], s['url'], s['detail']) for s in logistics['sources']] + EXTRA_SOURCES
+    seen = set()
     for topic, title, url, detail in sources:
+        if url in seen:
+            continue
+        seen.add(url)
         catalogs[topic].append(f'<li>{external(url,title)}<span class="source-detail">{esc(detail)}</span></li>')
     return ''.join(f'''<details class="reading-drawer source-group">
       <summary><span class="drawer-label">{label}</span><span class="drawer-meta">{len(catalogs[topic])} 条</span></summary>
@@ -550,13 +580,13 @@ def source_text(*files):
 
 def art_styles(hosted=False):
     return ':root{' + ''.join(
-        f'--asset-{key}:url("{("./assets/" + path.name) if hosted else ("data:image/webp;base64," + b64encode(path.read_bytes()).decode())}");'
+        f'--asset-{key}:url("{asset_url(path, hosted)}");'
         for key, path in ART.items()
     ) + '}'
 
 
 doc = {
-    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css'),
+    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css'),
     'FONTS': ''.join(
         f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{b64encode(path.read_bytes()).decode()}) format('woff2');font-weight:{weight};font-display:swap;}}"
         for file, family, weight in [('serif','Ili Serif','350 560'),('sans','Ili Sans','350 620'),
@@ -565,14 +595,13 @@ doc = {
     ),
     'FONTLICENSES': '\n\n'.join('\n'.join(line.rstrip() for line in path.read_text().splitlines())
                               for path in sorted((SOURCE / 'fonts').glob('*-OFL.txt'))),
-    'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js')),
+    'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('interaction.js', 'atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js')),
     'TRIPFRAMES': render_route_days(),
     'ROUTETABS': '<button type="button" data-route-day="0" aria-pressed="true">全程</button>' + ''.join(f'<button type="button" data-route-day="{d["id"]}" aria-label="预览第 {d["id"]} 天 · {esc(d["short"])}" aria-pressed="false">{d["id"]:02}</button>' for d in days),
     'ALTERNATES': render_alternates(),
     'RETURNPLACES': ''.join(place_action(name, name) for name in ['全季酒店（伊宁国际机场六星街景区店）','伊犁伊宁国际机场','天府机场站','自贡站']),
     'RETURNTABS': return_tabs,
     'RETURNSTOPS': return_stops,
-    'HEROIMG': picture('cover', '赛里木湖青蓝水面、湖岸草甸与远处天山', 'hero-img', eager=True),
     'OVERVIEW': ''.join(f'<li><a href="#day-{d["id"]}">{esc(d["short"])}</a><span>{esc(place)}</span></li>' for d,place in zip(days,NIGHT_STOPS)),
     'DAYNAV': ''.join(f'<a href="#day-{d["id"]}" data-day="{d["id"]}"><span class="day-num">{d["id"]:02}</span><span>{esc(d["short"])}</span></a>' for d in days),
     'DAYS': ''.join(map(render_day, days)),
@@ -598,7 +627,7 @@ doc = {
     'CHECKLIST': render_checklist(),
     'CHECKCOUNT': str(sum(len(step['items']) for step in logistics['booking'])),
     'SOURCES': render_sources(),
-    'SOURCEPHOTO': picture('cover', '赛里木湖畔的浅湾与远山，旅行插画'),
+    'SOURCEPHOTO': picture('sunset', '赛里木湖南岸暮色，旅行插画'),
     'LAKEBOOKING': external(lake_booking, '赛湖预约公告'),
     'DATA': json.dumps({'places': places, 'budgets': budgets, 'roomPlans': room_plans, 'maps': maps, 'contours': contours, 'mapLabels': map_labels,
                         'regions': {r['id']:r['areas'] for r in editorial['regions']}}, ensure_ascii=False, separators=(',', ':')).replace('<','\\u003c'),
@@ -611,6 +640,7 @@ offline_name = '赛里木湖畔-伊犁八日.html'
 def render_page(hosted=False):
     fields = doc | {
         'ARTSTYLE': art_styles(hosted),
+        'HEROIMG': hero_picture(hosted),
         'OFFLINEFILE': './sayram-offline.zip' if hosted else './index.html',
         'OFFLINENAME': 'sayram-offline.zip' if hosted else offline_name,
         'OFFLINELABEL': '下载离线 HTML（ZIP）' if hosted else '下载离线 HTML',

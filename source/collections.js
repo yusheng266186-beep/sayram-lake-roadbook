@@ -101,7 +101,7 @@
       showStack(stack);
       const y=summary.getBoundingClientRect().top;
       if (before>=0 && before<innerHeight && y<0) {
-        summary.scrollIntoView({block:'start',behavior:root.classList.contains('quiet-motion')?'instant':'smooth'});
+        summary.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
     for (const button of all('[data-stack-step]',stack.pager)) {
@@ -111,7 +111,7 @@
         showStackPage(stack);
         gently(stack.grid,[{opacity:.56,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
         if (event.detail && stack.grid.getBoundingClientRect().top<90) {
-          stack.grid.scrollIntoView({block:'start',behavior:root.classList.contains('quiet-motion')?'instant':'smooth'});
+          stack.grid.scrollIntoView({block:'start',behavior:'smooth'});
         }
       });
     }
@@ -153,6 +153,7 @@
   }
 
   function showDish(position) {
+    const direction = Math.sign(position-dishPosition);
     dishPosition=Math.max(0,Math.min(menuDishes.length-1,position));
     const dish=menuDishes[dishPosition];
     const changed=dish.card.hidden;
@@ -170,7 +171,12 @@
     }
     sceneAt('#table',dish.image.dataset.art);
     showDishChoices();
-    if (changed) gently(dish.card,[{opacity:.60,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
+    if (changed) {
+      gently(dish.image,[
+        {opacity:.58,transform:`translateX(${direction*17}px)`},{opacity:1,transform:'none'},
+      ]);
+      gently(one('.food-copy',dish.card),[{opacity:.62,transform:'translateY(5px)'},{opacity:1,transform:'none'}]);
+    }
   }
 
   function filterFood(group) {
@@ -197,18 +203,9 @@
     menuDishes[dishPosition].choice.focus({preventScroll:true});
   });
 
-  let dishSwipe;
-  foodStage.addEventListener('pointerdown',event=>{
-    if (event.pointerType!=='touch' || !event.target.closest('.food-photo') || event.target.closest('button')) return;
-    dishSwipe={id:event.pointerId,x:event.clientX,y:event.clientY};
-  });
-  foodStage.addEventListener('pointercancel',()=>{dishSwipe=null;});
-  foodStage.addEventListener('pointerup',event=>{
-    if (dishSwipe?.id!==event.pointerId) return;
-    const dx=event.clientX-dishSwipe.x,dy=event.clientY-dishSwipe.y;
-    dishSwipe=null;
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) showDish(dishPosition+(dx<0?1:-1));
-  });
+  bindPhotoSwipe(foodStage,event=>event.target.closest('.food-photo')?.querySelector('img'),
+    direction=>dishPosition+direction>=0 && dishPosition+direction<menuDishes.length,
+    direction=>showDish(dishPosition+direction));
 
   function initializeCollections() {
     resetPlaces();

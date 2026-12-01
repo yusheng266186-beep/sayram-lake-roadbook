@@ -24,17 +24,13 @@
   .head {position:fixed;inset:0 0 auto;padding-block-start:env(safe-area-inset-top)}
   .head .brand {font-size:1.06rem;font-weight:420;letter-spacing:.03em}
   .head .brand .mark {width:34px;height:32px}
-  .head .motion-control {min-height:39px;font-size:.73rem;font-weight:400;padding-inline:.7rem}
   .js .head {transition:background-color .24s ease,border-color .24s ease,color .24s ease}
   .phone-cover .head {
     color:#fff7e7;
     border-color:#fff3db34;
     background:linear-gradient(180deg,#112c3eae,#112c3e4f);
   }
-  .phone-cover .head :is(.brand,.brand:hover,.motion-control) {color:#fff7e7}
-  .phone-cover .brand {text-shadow:0 1px 7px #0c2434}
-  .phone-cover .motion-control {border-color:#f4e8cd6b;background:#142d3b68}
-  .phone-cover .motion-control[aria-pressed=true] {background:#36514e;border-color:#e3e8cb99}
+  .phone-cover .brand {color:#fff7e7;text-shadow:0 1px 7px #0c2434}
   .head .navigation {
     background:#f8f4e9;
     box-shadow:0 -5px 18px #24444313;

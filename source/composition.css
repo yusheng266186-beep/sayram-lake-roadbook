@@ -346,7 +346,7 @@
     border-radius:8px;
     background:var(--sheet-paper);
   }
-  .alternate > ol {margin:.45rem 0 .65rem;padding-inline-start:1.2rem}
+  .alternate-body > ol {margin:.45rem 0 .65rem;padding-inline-start:1.2rem}
 
   /* The planning chapters use separate cards with secondary links below. */
   .prep-grid,.return-grid {

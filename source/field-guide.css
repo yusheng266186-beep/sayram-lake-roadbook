@@ -553,13 +553,6 @@
 #return-form .time-results dd {color:#315e5c;font-size:clamp(1.08rem,2vw,1.71rem);line-height:1.27}
 #return-form #time-note {font-size:.81rem}
 
-@media(prefers-reduced-motion:no-preference) {
-  :root:not(.quiet-motion) .place-stack[open]>.stack-sheet {animation:shelf-unfold 230ms ease-out both}
-  @keyframes shelf-unfold {
-    from {opacity:.46;transform:translateY(-4px)}
-    to {opacity:1;transform:none}
-  }
-}
 @media(max-width:800px) {
   .prep-grid,.return-grid {grid-template-columns:minmax(0,1fr)}
   .stack-cover-tools {gap:.38rem}

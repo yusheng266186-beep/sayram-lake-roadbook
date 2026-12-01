@@ -33,7 +33,7 @@ strong,b {font-weight:550}
   letter-spacing:.043em;
 }
 .navigation a[aria-current] {font-weight:550}
-.header-note,.motion-control {font-size:.74rem;font-weight:460;letter-spacing:.014em}
+.header-note {font-size:.74rem;font-weight:460;letter-spacing:.014em}
 .hero h1 {
   font:390 clamp(4rem,7.2vw,6.85rem)/1.105 var(--serif);
   letter-spacing:.016em;

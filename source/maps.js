@@ -205,6 +205,24 @@
     const ctx=canvas.getContext('2d');
     const controls=all('[data-map-zoom]',figure);
     const scale=one('.geo-scale',stage);
+    const touchTools=htmlNode('div','','map-touch-tools');
+    const touchHint=htmlNode('span','双指缩放，单指划过可继续阅读','map-touch-hint');
+    const touchPan=htmlNode('button','拖动地图','map-touch-pan');
+    touchPan.type='button';
+    touchPan.setAttribute('aria-pressed','false');
+    touchTools.append(touchHint,touchPan);
+    one('.geo-caption',figure).prepend(touchTools);
+    function setTouchPan(active) {
+      touchPan.setAttribute('aria-pressed',String(active));
+      touchPan.textContent=active?'完成拖动':'拖动地图';
+      touchHint.textContent=active?'单指可拖动图面':'双指缩放，单指划过可继续阅读';
+      stage.classList.toggle('touch-panning',active);
+    }
+    touchPan.addEventListener('click',()=>{
+      const active=touchPan.getAttribute('aria-pressed')==='false';
+      setTouchPan(active);
+      if (active && view.zoom<=1) zoomBy('in');
+    });
     const leaders=htmlNode('div','','map-leaders');
     leaders.setAttribute('aria-hidden','true');
     stage.insertBefore(leaders,layer);
@@ -231,6 +249,9 @@
     const touches=new Map();
 
     function configure(key) {
+      setTouchPan(false);
+      touches.clear();
+      gesture=null;
       frameKey=key;
       map=guide.maps[key];
       vectors=frameVectors(key);
@@ -375,7 +396,7 @@
 
     function startPulse(index) {
       const [name,first]=map.dayTrack[index] || [];
-      if (!name || root.classList.contains('quiet-motion')) return null;
+      if (!name) return null;
       const route=map.routes[name];
       const distance=([x,y],[a,b])=>Math.hypot((x-a)*aspect,y-b);
       const origin=map.sites[first];
@@ -388,7 +409,7 @@
     function drawPulse(now) {
       const {points,lengths,start}=pulse;
       const progress=Math.max(0,(now-start)/580);
-      if (progress>=1 || root.classList.contains('quiet-motion')) {
+      if (progress>=1) {
         pulse=null;
         return;
       }
@@ -496,7 +517,7 @@
     function zoomTo(zoom,center,{animate=true}={}) {
       cancelAnimationFrame(tween);
       const start=performance.now(), origin={...view};
-      const duration=animate&&!root.classList.contains('quiet-motion') ? 185 : 0;
+      const duration=animate ? 210 : 0;
       function tick(now) {
         const t=duration ? Math.min(1,(now-start)/duration) : 1;
         const ease=1-(1-t)**3;
@@ -509,6 +530,7 @@
 
     function zoomBy(action) {
       const next=action==='reset' ? 1 : Math.min(maxZoom(),Math.max(1,view.zoom*(action==='in'?1.4:1/1.4)));
+      if (next===1) setTouchPan(false);
       const center=next===1 ? [.5,.5] : view.zoom<=1 ? focusTarget() : [view.x,view.y];
       zoomTo(next,center);
     }
@@ -554,17 +576,18 @@
       magnifyAt(anchoredAt(x,y),x,y,view.zoom*Math.exp(-event.deltaY*.008));
     },{passive:false});
     stage.addEventListener('pointerdown',event=>{
-      if (event.button!==0 || event.target.closest('button, a') || !spanX) return;
+      if (event.button!==0 || !spanX) return;
+      const touch = event.pointerType==='touch';
+      const onMarker = event.target.closest('button, a');
+      if (!touch && onMarker) return;
       const [x,y]=localPoint(event);
-      if (event.pointerType==='touch') {
-        touches.set(event.pointerId,[x,y]);
-        stage.setPointerCapture(event.pointerId);
-      }
+      if (touch) touches.set(event.pointerId,[x,y]);
       cancelAnimationFrame(tween);
       if (touches.size===2) {
+        for (const id of touches.keys()) stage.setPointerCapture(id);
         const pair=touchPair();
         gesture={type:'pinch',distance:Math.max(1,pair.distance),anchor:anchoredAt(...pair.point),zoom:view.zoom};
-      } else if (view.zoom>1 && touches.size<2) {
+      } else if (!onMarker && view.zoom>1 && touches.size<2 && (!touch || stage.classList.contains('touch-panning'))) {
         gesture={type:'drag',id:event.pointerId,x,y,at:[view.x,view.y]};
         stage.setPointerCapture(event.pointerId);
         stage.classList.add('is-dragging');
@@ -582,11 +605,13 @@
     });
     for (const eventName of ['pointerup','pointercancel','lostpointercapture']) {
       stage.addEventListener(eventName,event=>{
+        if (event.type==='lostpointercapture' && event.target!==stage) return;
         touches.delete(event.pointerId);
         if (gesture?.type==='pinch' || gesture?.id===event.pointerId) {
           gesture=null;
           stage.classList.remove('is-dragging');
         }
+        if (!touches.size && view.zoom<=1) setTouchPan(false);
       });
     }
 
@@ -603,7 +628,7 @@
         } else shoreIndex=index;
         if (reveal && view.zoom>1) {
           if (initialFrame==='ili' && index<0) zoomTo(1,[.5,.5],{animate:false});
-          else applyView(view.zoom,...focusTarget());
+          else zoomTo(view.zoom,focusTarget());
         }
         schedule();
       },
@@ -612,8 +637,7 @@
         configure(key);
       },
       focus(at,level) {
-        cancelAnimationFrame(tween);
-        applyView(Math.min(maxZoom(),Math.max(1,level)),...at);
+        zoomTo(Math.min(maxZoom(),Math.max(1,level)),at);
       },
       zoomLevel:()=>view.zoom,
       invalidate:schedule,

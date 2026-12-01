@@ -135,9 +135,9 @@
   line-height: 1.32;
 }
 
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  :root:not(.quiet-motion) .place:focus-within .place-thumb,
-  :root:not(.quiet-motion) .place:hover .place-thumb { transform: scale(1.055); }
+@media (hover:hover) {
+  .place:focus-within .place-thumb,
+  .place:hover .place-thumb { transform: scale(1.055); }
 }
 @media (min-width: 721px) {
   .point-side { align-self: start; }

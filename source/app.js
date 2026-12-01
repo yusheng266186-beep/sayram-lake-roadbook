@@ -8,6 +8,7 @@
   const all = (selector, parent = document) => [...parent.querySelectorAll(selector)];
   const pictures = new Map();
   const artStyle = getComputedStyle(root);
+  const coverPortrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
   function imageSource(key) {
     if (!pictures.has(key)) {
       const asset = artStyle.getPropertyValue('--asset-' + key).trim();
@@ -16,9 +17,13 @@
     return pictures.get(key);
   }
   for (const img of all('img[data-art]')) {
-    const asset = imageSource(img.dataset.art);
+    const asset = imageSource(img.classList.contains('hero-img') && coverPortrait.matches ? 'cover-phone' : img.dataset.art);
     if (asset) img.src = asset;
   }
+  coverPortrait.addEventListener('change', () => {
+    const hero = one('.hero-img[data-art]');
+    if (hero) hero.src = imageSource(coverPortrait.matches ? 'cover-phone' : 'cover');
+  });
   const daily = all('.day');
   const tabs = all('[data-day]');
   const navLinks = all('.navigation a');
@@ -31,11 +36,15 @@
   }
 
   let readDay = 0;
-  function chooseDay(number) {
+  function chooseDay(number, animate = false) {
     if (number === readDay) return;
     readDay = number;
     for (const day of daily) day.classList.toggle('is-current', day.id === 'day-' + number);
-    sceneAt('#itinerary',byId('day-'+number).dataset.dayScene);
+    const current = byId('day-' + number);
+    sceneAt('#itinerary',current.dataset.dayScene);
+    if (animate) gently(one('.day-lead', current), [
+      {opacity:.5, transform:'translateY(9px)'}, {opacity:1, transform:'none'},
+    ]);
     for (const tab of tabs) {
       if (Number(tab.dataset.day) === number) tab.setAttribute('aria-current', 'date');
       else tab.removeAttribute('aria-current');
@@ -47,18 +56,18 @@
     byId('toast').classList.remove('show');
     const day = /^day-([1-8])(?:-stop-\d+|-group-\d+|-schedule)?$/.exec(name);
     if (day) {
-      chooseDay(Number(day[1]));
+      chooseDay(Number(day[1]), scroll);
       updateNav('itinerary');
       const target = byId(name);
       for (let drawer=target?.closest('details');drawer;drawer=drawer.parentElement.closest('details')) {
         drawer.open=true;
       }
-      if (scroll) target?.scrollIntoView({ block: 'start' });
+      if (scroll) target?.scrollIntoView({block:'start',behavior:'instant'});
       return;
     }
-    const anchorNav = {route:'itinerary',lake:'itinerary','trip-points':'directory',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep'};
+    const anchorNav = {route:'itinerary',lake:'itinerary',directory:'trip-points',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep'};
     updateNav(anchorNav[name] || name);
-    if (scroll) byId(name)?.scrollIntoView({ block: 'start' });
+    if (scroll) byId(name)?.scrollIntoView({block:'start',behavior:'instant'});
   }
 
   function linkFromClick(event, link) {
@@ -67,14 +76,33 @@
 
   const dialogs = all('dialog');
   let dismissedDialog;
+  const dialogAnimations = new WeakMap();
+  function dismissDialog(dialog) {
+    if (!dialog.open || dialogAnimations.has(dialog)) return;
+    const mobile = phoneLayout.matches;
+    const animation = dialog.animate(
+      [{opacity:1,transform:'none'},{opacity:0,transform:mobile?'translateY(20px)':'translateY(10px) scale(.99)'}],
+      {duration:170,easing:'ease-in',fill:'forwards'},
+    );
+    dialogAnimations.set(dialog,animation);
+    animation.finished.then(() => {
+      if (dialog.open) dialog.close();
+    }).catch(() => {});
+  }
   for (const dialog of dialogs) {
-    one('.dialog-close', dialog).addEventListener('click', () => dialog.close());
+    one('.dialog-close', dialog).addEventListener('click', () => dismissDialog(dialog));
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      dismissDialog(dialog);
+    });
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dismissDialog(dialog);
     });
     dialog.addEventListener('close', () => {
+      dialogAnimations.get(dialog)?.cancel();
+      dialogAnimations.delete(dialog);
       if (history.state?.guideDialog === dialog.id) {
         dismissedDialog = dialog;
         history.back();
@@ -158,6 +186,7 @@
 
   async function copyAddress(address, button) {
     const dialog = byId('place-dialog');
+    const status = one('.place-copy-status', dialog);
     try {
       await navigator.clipboard.writeText(address);
     } catch {
@@ -176,12 +205,12 @@
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        toast('已选中地址，可手动复制');
+        status.textContent = '已选中地址，可手动复制';
         return;
       }
     }
     button.textContent = '地址已复制';
-    toast('已复制地址');
+    status.textContent = '已复制地址';
   }
 
   function showPlace(index, opener) {
@@ -193,18 +222,21 @@
     const query = new URLSearchParams({
       keyword:place.nav || place.address, callnative:'0', src:'sayram-field-guide',
     });
+    const arrival = htmlNode('section', '', 'place-arrival');
+    arrival.setAttribute('aria-label','所在位置与导航');
     const actions = htmlNode('div', '', 'links place-drawer-actions');
     const button = htmlNode('button', '复制地址', 'outline');
     button.type = 'button';
     button.addEventListener('click', () => void copyAddress(place.address, button));
-    actions.append(externalLink('https://uri.amap.com/search?' + query, '打开高德'));
-    const addressBody=htmlNode('div','','drawer-body');
-    addressBody.append(htmlNode('address',place.address));
-    if (place.mapTip) addressBody.append(htmlNode('p',place.mapTip,'fine'));
-    addressBody.append(button);
-    const addressDrawer=readingDrawer('地址','address-drawer',addressBody);
-    copy.append(htmlNode('p', `${place.area} · ${place.category} · ${place.days.map(d => 'D' + d).join(' / ')}`, 'fine place-drawer-meta'),
-      actions,addressDrawer);
+    const navigation = externalLink('https://uri.amap.com/search?' + query, '打开高德');
+    navigation.classList.add('place-navigate');
+    actions.append(navigation,button);
+    const copyStatus = htmlNode('span','','sr place-copy-status');
+    copyStatus.setAttribute('role','status');
+    arrival.append(
+      htmlNode('p',`${place.area} · ${place.category} · 第 ${place.days.join('、')} 天`,'fine place-drawer-meta'),
+      htmlNode('address',place.address),actions,copyStatus,
+    );
     const body = byId('place-modal-body');
     const summary = htmlNode('div','','place-story');
     const story=shortCopy(place.why || place.detail,45);
@@ -214,6 +246,7 @@
     if (summary.childElementCount) copy.prepend(summary);
     if (place.feature) copy.append(readingAside('看什么',place.feature));
     if (place.notice) copy.append(readingAside('现场留意',place.notice));
+    if (place.mapTip) copy.append(readingAside('入口与停车',place.mapTip));
     if (place.why || story.length>1) {
       const detail=story.slice(1).join('')+(place.why ? place.detail : '');
       copy.append(readingAside('停靠与行程说明',detail));
@@ -221,7 +254,7 @@
     if (place.coordinate && directoryPointType(place.category)) {
       const mapButton=htmlNode('button','地图定位','small-action');
       mapButton.type='button';
-      mapButton.addEventListener('click',()=> {dialog.mapTarget=index;dialog.close();});
+      mapButton.addEventListener('click',()=> {dialog.mapTarget=index;dismissDialog(dialog);});
       actions.append(mapButton);
     }
     if (place.photoRefs?.length || place.artRefs?.length || place.source || place.imageSource) {
@@ -245,16 +278,16 @@
       copy.append(readingDrawer(place.photoRefs?.length ? '查看实景与出处' : '地点和插画参照','photo-references',real));
     }
     const gallery = placeGallery(place);
-    body.replaceChildren();
+    body.replaceChildren(arrival);
     if (gallery) body.append(gallery);
     body.append(copy);
     openDialog(dialog, opener);
-    sceneAt('#directory',place.image);
+    if (byId('directory').contains(opener)) sceneAt('#directory',place.image);
     return true;
   }
 
   function showImage(key, caption, opener) {
-    if (!pictures.has(key)) return;
+    if (!imageSource(key)) return;
     const dialog = byId('image-dialog');
     if (typeof dialog.showModal !== 'function') return;
     byId('image-modal-title').textContent = caption;
@@ -279,7 +312,7 @@
       return;
     }
     if (target.hasAttribute('data-image')) {
-      showImage(target.dataset.image, target.dataset.caption, target);
+      showImage(coverPortrait.matches && target.classList.contains('hero-credit') ? 'cover-phone' : target.dataset.image, target.dataset.caption, target);
       return;
     }
     if (target.dataset.poiTarget !== undefined) {
@@ -318,8 +351,9 @@
   });
 
   const sectionTrail = [
-    ['route','itinerary'], ['itinerary','itinerary'], ['trip-points','directory'], ['directory','directory'], ['table','table'],
-    ['stay','prep'], ['return','return'], ['sources','prep'],
+    ['route','itinerary'], ['itinerary','itinerary'], ['lake','itinerary'], ['trip-points','trip-points'],
+    ['directory','trip-points'], ['table','table'], ['stay','prep'], ['transport','prep'],
+    ['alternates','prep'], ['prep','prep'], ['return','return'], ['sources','prep'],
   ].map(([section, nav]) => [byId(section), nav]);
   const phoneLayout = matchMedia('(max-width: 700px)');
   const cover = one('.hero');
@@ -336,8 +370,6 @@
       const limit = Math.min(innerHeight * .35, 235);
       const reached = sectionTrail.filter(([section]) => section.getBoundingClientRect().top <= limit);
       updateNav(reached.length ? reached[reached.length - 1][1] : '');
-      const current = daily.findLast(day => day.getBoundingClientRect().top <= limit);
-      if (current && byId('itinerary').getBoundingClientRect().bottom > limit) chooseDay(Number(current.id.slice(4)));
       navFrame = 0;
     });
   }, {passive:true});
@@ -362,7 +394,7 @@
     return '¥' + fmt.format(low) + '–' + fmt.format(high);
   }
 
-  function updateBudget(people) {
+  function updateBudget(people, animate = false) {
     const subtotals = {person:[0,0],group:[0,0]};
     for (const row of all('[data-budget-row]')) {
       const budget = guide.budgets[Number(row.dataset.budgetRow)];
@@ -383,9 +415,10 @@
     byId('budget-total').textContent = range(low,high);
     byId('budget-person').textContent = range(Math.round(low / people),Math.round(high / people)) + ' / 人';
     byId('budget-rooms').textContent = guide.roomPlans[people];
+    if (animate) gently(byId('budget-total'),[{opacity:.56,transform:'translateY(3px)'},{opacity:1,transform:'none'}],200);
   }
 
-  all('input[name=people]').forEach(input => input.addEventListener('change', () => updateBudget(Number(input.value))));
+  all('input[name=people]').forEach(input => input.addEventListener('change', () => updateBudget(Number(input.value),true)));
 
   const checklist = all('[data-check]');
   const checkSteps = all('[data-check-step]').map(section => ({
@@ -407,6 +440,7 @@
       section.dataset.complete=String(done===boxes.length);
     }
     if (save) {
+      gently(byId('check-count'),[{opacity:.54},{opacity:1}],180);
       try { localStorage.setItem(storageKey, JSON.stringify(active)); }
       catch { toast('此浏览器未保存勾选'); }
     }
@@ -431,7 +465,8 @@
     const label = [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2,'0')).join(':');
     return (day === -1 ? '前一天 ' : day === 1 ? '次日 ' : day > 1 ? '第三天 ' : '') + label;
   }
-  function calculate() {
+  function calculate(animate = false) {
+    if (animate) gently(one('.time-results'),[{opacity:.64,transform:'translateY(3px)'},{opacity:1,transform:'none'}],200);
     if (!depart.value || !arrive.value) {
       byId('car-time').textContent = '—';
       byId('rail-time').textContent = '—';
@@ -452,8 +487,8 @@
         : '用试算时间筛当天车次，再按实际到港和取行李时间决定。';
   }
   byId('return-form').addEventListener('submit', event => event.preventDefault());
-  depart.addEventListener('input', calculate);
-  arrive.addEventListener('input', calculate);
+  depart.addEventListener('input', () => calculate(true));
+  arrive.addEventListener('input', () => calculate(true));
 
   let printClosed = [];
   window.addEventListener('beforeprint', () => {
@@ -467,18 +502,10 @@
   });
   byId('print-page').addEventListener('click', () => window.print());
 
-  byId('place-address-jump').addEventListener('click', () => {
-    const address = one('#place-modal-body address');
-    if (!address) return;
-    address.closest('details').open=true;
-    address.tabIndex = -1;
-    address.focus({preventScroll:true});
-    address.scrollIntoView({block:'center'});
-  });
-
   /* EDITION */
 
   root.classList.add('js');
+  initializeInteraction();
   syncPhoneCover();
   for (const drawer of all('[data-fold-on-load]')) drawer.open=false;
   byId('offline-download').hidden = !location.protocol.startsWith('http');
