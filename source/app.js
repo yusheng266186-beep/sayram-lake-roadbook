@@ -6,6 +6,7 @@
   const byId = id => document.getElementById(id);
   const one = (selector, parent = document) => parent.querySelector(selector);
   const all = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+  root.classList.add('js');
   const pictures = new Map();
   const artStyle = getComputedStyle(root);
   const coverPortrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
@@ -16,13 +17,28 @@
     }
     return pictures.get(key);
   }
-  for (const img of all('img[data-art]')) {
-    const asset = imageSource(img.classList.contains('hero-img') && coverPortrait.matches ? 'cover-phone' : img.dataset.art);
-    if (asset) img.src = asset;
+  const artObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) revealArt(entry.target);
+  },{rootMargin:'420px 0px'}) : null;
+
+  function revealArt(img) {
+    const key = img.classList.contains('hero-img') && coverPortrait.matches ? 'cover-phone' : img.dataset.art;
+    if (!key || img.dataset.loadedArt===key) return;
+    const asset = imageSource(key);
+    if (!asset) return;
+    img.dataset.loadedArt = key;
+    img.src = asset;
+    artObserver?.unobserve(img);
   }
+
+  function queueArt(img) {
+    if (artObserver && img.loading==='lazy') artObserver.observe(img);
+    else revealArt(img);
+  }
+  for (const img of all('img[data-art]')) queueArt(img);
   coverPortrait.addEventListener('change', () => {
     const hero = one('.hero-img[data-art]');
-    if (hero) hero.src = imageSource(coverPortrait.matches ? 'cover-phone' : 'cover');
+    if (hero) revealArt(hero);
   });
   const daily = all('.day');
   const tabs = all('[data-day]');
@@ -42,9 +58,12 @@
     for (const day of daily) day.classList.toggle('is-current', day.id === 'day-' + number);
     const current = byId('day-' + number);
     sceneAt('#itinerary',current.dataset.dayScene);
-    if (animate) gently(one('.day-lead', current), [
-      {opacity:.5, transform:'translateY(9px)'}, {opacity:1, transform:'none'},
-    ]);
+    if (animate) {
+      revealArt(one('.day-photo img',current));
+      gently(one('.day-lead', current),[
+        {opacity:.5, transform:'translateY(9px)'}, {opacity:1, transform:'none'},
+      ]);
+    }
     for (const tab of tabs) {
       if (Number(tab.dataset.day) === number) tab.setAttribute('aria-current', 'date');
       else tab.removeAttribute('aria-current');
@@ -134,11 +153,13 @@
     return node;
   }
 
-  function artNode(key, alt) {
+  function artNode(key, alt, lazy = false) {
     const img = htmlNode('img');
-    img.src = imageSource(key);
+    img.dataset.art = key;
+    if (lazy) img.loading = 'lazy';
     img.alt = alt;
     img.decoding = 'async';
+    queueArt(img);
     return img;
   }
 
@@ -384,7 +405,10 @@
     byId('lake-map-mode').textContent=one('h3',atlasCards[index]).textContent;
     shoreMap.set(index,true);
     sceneAt('#lake',one('img[data-art]',atlasCards[index]).dataset.art);
-    if (changed) gently(atlasCards[index],[{opacity:.48,transform:"translateY(3px)"},{opacity:1,transform:"none"}]);
+    if (changed) {
+      revealArt(one('img[data-art]',atlasCards[index]));
+      gently(atlasCards[index],[{opacity:.48,transform:'translateY(3px)'},{opacity:1,transform:'none'}]);
+    }
   }
 
   mapButtons.forEach(button => button.addEventListener('click', () => selectPoint(Number(button.dataset.point))));
@@ -504,7 +528,6 @@
 
   /* EDITION */
 
-  root.classList.add('js');
   initializeInteraction();
   syncPhoneCover();
   for (const drawer of all('[data-fold-on-load]')) drawer.open=false;

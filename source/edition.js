@@ -147,7 +147,7 @@
     rangeFill(routeInput);
     toggleChoices(routeControls,'routeDay',String(day));
     const chosen = tripFrames[day];
-    one('img[data-art]',chosen).loading='eager';
+    if (animate) revealArt(one('img[data-art]',chosen));
     const fresh = !chosen.classList.contains('is-current');
     for (const frame of tripFrames) frame.classList.toggle('is-current',frame === chosen);
     if (fresh && animate) gently(chosen,[{opacity:.48,transform:'translateY(6px)'},{opacity:1,transform:'none'}]);
@@ -246,7 +246,7 @@
     const changed = stop.hidden;
     toggleChoices(returnTabs,'returnTab',String(index));
     for (const panel of returnStops) panel.hidden = panel !== stop;
-    one('img',stop).loading = 'eager';
+    if (animate) revealArt(one('img',stop));
     sceneAt('#return',stop.dataset.returnScene);
     if (animate && changed) gently(stop,[{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
   }

@@ -26,7 +26,7 @@
       card.classList.toggle('is-stack-lead',visible[0]===card);
     }
     if (stack.node.open) {
-      for (const card of visible) one('img',card).loading='eager';
+      for (const card of visible) revealArt(one('img',card));
     }
     stack.count.textContent=stack.matches.length+' 处';
     stack.pager.hidden=stack.matches.length<=placesPerPage;
@@ -38,7 +38,7 @@
   function showStack(stack) {
     for (const group of placeStacks) group.node.open=group===stack;
     for (const card of stack.matches.slice(stack.page*placesPerPage,(stack.page+1)*placesPerPage)) {
-      one('img',card).loading='eager';
+      revealArt(one('img',card));
     }
     sceneAt('#directory',stack.node.dataset.sceneKey);
   }
@@ -148,7 +148,6 @@
     foodPicker.style.setProperty('--dish-columns',shown.size);
     for (const dish of dishes) {
       dish.choice.hidden=!shown.has(dish);
-      if (!dish.choice.hidden) one('img',dish.choice).loading='eager';
     }
   }
 
@@ -162,7 +161,6 @@
       item.choice.setAttribute('aria-pressed',String(item===dish));
       item.choice.tabIndex=item===dish ? 0 : -1;
     }
-    dish.image.loading='eager';
     foodPosition.textContent=(dishPosition+1)+' / '+menuDishes.length;
     foodPosition.append(htmlNode('span',' · '+dish.title,'sr'));
     for (const step of foodSteps) {

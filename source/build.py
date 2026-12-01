@@ -270,7 +270,7 @@ def render_day(d):
      </header>
      <div class="day-spread">
        <figure class="day-photo">
-        {picture(d['image'], caption, eager=True)}
+        {picture(d['image'], caption)}
         {enlarge(d['image'], caption)}
         <figcaption><span>{esc(caption)}</span><span>旅行插画</span></figcaption>
        </figure>
@@ -367,7 +367,7 @@ def render_place_shelves():
 
 def render_route_days():
     summary = f'''<article class="trip-frame is-current" data-trip-frame="0" data-route-scene="cover">
-      <figure class="spread-art">{picture('cover', '湖湾、草甸和远处天山', eager=True)}</figure>
+      <figure class="spread-art">{picture('cover', '湖湾、草甸和远处天山')}</figure>
       <div class="trip-frame-copy"><p class="fine">自贡往返 · 8 天 7 晚</p><h3>沿着河谷去看湖</h3>
       <p>自贡坐高铁至成都天府，往返飞伊宁。在伊宁取车，串起赛湖、霍城、伊宁和特克斯。</p>
       <div class="trip-route-stops" aria-label="住宿安排"><span>伊宁 3 晚</span><span>赛湖东门 2 晚</span><span>特克斯 2 晚</span></div>
@@ -388,7 +388,7 @@ def render_alternates():
 
 def render_atlas():
     return ''.join(f'''<article class="atlas-card{' is-current' if i == 0 else ''}" data-atlas="{i}">
-      <figure class="spread-art">{picture(image, title + '旅行插画', eager=True)}</figure>
+      <figure class="spread-art">{picture(image, title + '旅行插画')}</figure>
       <div class="atlas-copy"><p class="fine">{esc(meta)}</p><h3>{esc(title)}</h3><p>{esc(copy)}</p>{place_action(place, '查看停靠位置')}</div></article>'''
       for i, (image, title, meta, copy, place) in enumerate(ATLAS))
 

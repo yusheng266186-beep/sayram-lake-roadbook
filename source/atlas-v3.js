@@ -237,14 +237,13 @@
       return button;
     }));
     byId('map-landmarks').hidden=!choices.length;
+    if (artObserver) all('img[data-art]',pointList).forEach(img=>artObserver.unobserve(img));
     pointList.replaceChildren(...list.map(({place,index})=>{
       const row=htmlNode('li');
       const button=pointChoice(index,'','point-list-button');
       const thumb=htmlNode('span','','point-list-thumb');
       if (imageSource(place.image)) {
-        const image=artNode(place.image,'');
-        image.loading='lazy';
-        thumb.append(image);
+        thumb.append(artNode(place.image,'',true));
       }
       button.append(thumb,htmlNode('span',place.title,'point-list-name'),
         htmlNode('span',place.category+(place.coordinate.precision==='area'?' · 片区':''),'point-kind-label'));
