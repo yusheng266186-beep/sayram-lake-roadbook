@@ -182,8 +182,8 @@
   .map-topline .geo-map-title h3,.point-selected h3,.atlas-copy h3,.trip-frame-copy h3 {font-weight:410}
   .map-topline .geo-controls button {min-height:44px;min-width:38px;font-weight:420}
   .map-spread .route-scale > label,.map-spread .route-tabs button,.map-spread .shore-tabbar button {font-weight:420}
-  .map-spread .route-tabs button,.map-spread .shore-tabbar button {min-height:40px}
-  .map-spread .route-scale,.map-spread > .shore-tabbar {padding-block:.52rem}
+  .map-spread .route-tabs button {min-height:40px}
+  .map-spread .route-scale {padding-block:.52rem}
   .map-spread .map-pin-name {font-weight:430}
   .js .map-spread :is(.trip-frame,.atlas-card).is-current {
     grid-template-areas:"copy" "art";
@@ -326,7 +326,8 @@
 @media screen and (min-width:560px) and (max-width:700px) and (orientation:landscape) and (max-height:500px) {
   .day-spread {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"facts art" "plan plan"}
   .map-spread:is(.route-layout,.atlas,.point-layout) {grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}
-  .map-spread:is(.route-layout,.atlas) {grid-template-areas:"rail rail" "map preview"}
+  .map-spread.route-layout {grid-template-areas:"rail rail" "map preview"}
+  .map-spread.atlas {grid-template-areas:"map preview"}
   .map-spread.point-layout {grid-template-areas:"map preview" "rail rail"}
 }
 

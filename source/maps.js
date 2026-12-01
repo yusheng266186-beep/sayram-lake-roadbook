@@ -9,7 +9,7 @@
     paper:'#f3ebda',
     bands:['#eee5d0','#e7ddc7','#e0d6bf','#d8cfb8','#cfc7b1'],
     minor:'#8d75533c', major:'#8068465c',
-    water:'#64878eaa', shore:'#6b9491',
+    water:'#64878eaa', shore:'#3e636c8c',
     road:'#a18b675e', artery:'#9c7b54',
     route:'#a75439', routeCase:'#fbefd8',
   };
@@ -53,10 +53,10 @@
     if (record.feathered) return record.feathered;
     const tile=document.createElement('canvas');
     const {image}=record;
-    tile.width=image.naturalWidth;
-    tile.height=image.naturalHeight;
+    tile.width=Math.min(1440,image.naturalWidth);
+    tile.height=Math.round(image.naturalHeight*tile.width/image.naturalWidth);
     const brush=tile.getContext('2d');
-    brush.drawImage(image,0,0);
+    brush.drawImage(image,0,0,tile.width,tile.height);
     brush.globalCompositeOperation='destination-in';
     for (const axis of ['x','y']) {
       const edge=brush.createLinearGradient(0,0,axis==='x'?tile.width:0,axis==='y'?tile.height:0);
@@ -179,16 +179,12 @@
     if (!mapVectorCache.has(key)) {
       const map=guide.maps[key];
       const contours=guide.contours[key];
-      const shoreline=map.outline.flat(2);
-      const xs=shoreline.map(([x])=>x), ys=shoreline.map(([,y])=>y);
-      const lakeBox=shoreline.length ? [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)] : null;
       mapVectorCache.set(key,{
         bands:contours.bands.map(rings=>mapVector(rings,true,true)),
         major:mapVector(contours.major,false,true), minor:mapVector(contours.minor,false,true),
         shore:mapVector(contours.shore || [],false,true),
         water:mapVector(map.features.water),
         lake:mapVector(map.outline.flat(),true),
-        lakeBox,
         artery:mapVector(map.features.artery), road:mapVector(map.features.road),
         day:new Map(Object.entries(map.routes || {}).map(([name,points])=>[name,mapVector([points])])),
         full:mapVector(Object.values(map.routes || {})),
@@ -239,7 +235,7 @@
     references.setAttribute('aria-hidden','true');
     stage.insertBefore(references,layer);
 
-    let frameKey, map, vectors, features=[], landPaint, waterPaint;
+    let frameKey, map, vectors, features=[], landPaint, lakeDetail;
     let nested=[];
     let view={zoom:1,x:.5,y:.5};
     let width=0,height=0,spanX=0,spanY=0,aspect=1;
@@ -256,10 +252,10 @@
       map=guide.maps[key];
       vectors=frameVectors(key);
       landPaint=atlasPainting(key,schedule);
-      waterPaint=vectors.lakeBox ? atlasPainting('water',schedule) : null;
       nested=key==='ili' ? ['huocheng','yining','tekes','lake'].map(key=>({
         key, ...pictureBox(map,guide.maps[key]),
       })) : [];
+      lakeDetail=nested.find(tile=>tile.key==='lake');
       const [west,south,east,north]=map.bounds;
       aspect=(east-west)*Math.PI/180/(mapMercator(north)-mapMercator(south));
       stage.style.setProperty('--map-ratio',aspect.toFixed(5));
@@ -315,10 +311,14 @@
       if (landPaint?.ready) {
         ctx.drawImage(landPaint.image,0,0,1,1);
         stage.dataset.atlasArt='atlas-'+frameKey;
-        if (view.zoom>1.55) paintDetails();
-        ctx.fillStyle='#f8efd920';
-        ctx.fillRect(0,0,1,1);
-        stroke(vectors.major,'#514e382c',.63);
+        if (frameKey==='lake') {
+          stroke(vectors.major,'#435b4033',.54);
+        } else {
+          if (view.zoom>1.55) paintDetails();
+          ctx.fillStyle='#f8efd920';
+          ctx.fillRect(0,0,1,1);
+          stroke(vectors.major,'#514e382c',.63);
+        }
         return;
       }
       delete stage.dataset.atlasArt;
@@ -347,21 +347,37 @@
     function drawWater() {
       stroke(vectors.water,atlasInk.water,frameKey==='ili'?.86:1.05);
       if (!map.outline.length) return;
-      const lagoon=ctx.createLinearGradient(.15,.12,.79,.86);
-      lagoon.addColorStop(0,'#9ab9b2');
-      lagoon.addColorStop(.45,'#81a8a4');
-      lagoon.addColorStop(1,'#5b898e');
-      ctx.fillStyle=lagoon;
-      ctx.fill(vectors.lake,'evenodd');
-      ctx.save();
-      ctx.clip(vectors.lake,'evenodd');
-      if (waterPaint?.ready) {
-        const [left,top,right,bottom]=vectors.lakeBox;
-        ctx.drawImage(waterPaint.image,left,top,right-left,bottom-top);
+      if (frameKey!=='lake' || !landPaint?.ready) {
+        const basin=ctx.createLinearGradient(.2,.24,.73,.76);
+        basin.addColorStop(0,'#508f9f');
+        basin.addColorStop(1,'#2e617e');
+        ctx.fillStyle=basin;
+        ctx.fill(vectors.lake,'evenodd');
+
+        // The regional map reuses the georeferenced lake when it reaches detail scale.
+        const detail=lakeDetail && view.zoom>1.55 && atlasPainting('lake',schedule);
+        if (detail?.ready) {
+          ctx.save();
+          ctx.clip(vectors.lake,'evenodd');
+          ctx.globalAlpha=Math.min(1,(view.zoom-1.55)*1.35);
+          ctx.drawImage(detail.image,lakeDetail.x,lakeDetail.y,lakeDetail.w,lakeDetail.h);
+          ctx.restore();
+        }
       }
-      ctx.restore();
-      stroke(vectors.lake,'#fcf2df',2.1);
-      stroke(vectors.lake,atlasInk.shore,.85);
+      stroke(vectors.lake,atlasInk.shore,frameKey==='lake' ? .57 : .73);
+    }
+
+    function drawShoreRoad() {
+      const dedicated=initialFrame==='lake';
+      stroke(vectors.shore,'#fff4dbdc',dedicated ? 3.1 : 2.3);
+      stroke(vectors.shore,'#895d44ce',dedicated ? 1.55 : 1.16);
+      if (!dedicated) return;
+      const [x,y]=map.sites[map.selected[shoreIndex]];
+      const ink=ctx.createRadialGradient(x,y,.025,x,y,.162);
+      ink.addColorStop(0,'#a8563c');
+      ink.addColorStop(.7,'#a8563c83');
+      ink.addColorStop(1,'#a8563c00');
+      stroke(vectors.shore,ink,2.55);
     }
 
     function emphasize(path,weight=2.6) {
@@ -383,10 +399,7 @@
       stroke(vectors.artery,'#fff2daab',2.6);
       stroke(vectors.artery,atlasInk.artery,.96);
 
-      if (frameKey==='lake') {
-        if (!options.drawPlaces) emphasize(vectors.shore,2.45);
-        else stroke(vectors.shore,'#a47b658f',1.25);
-      }
+      if (frameKey==='lake') drawShoreRoad();
       if (initialFrame==='ili' && !options.drawPlaces) {
         if (dayIndex>=0) stroke(vectors.full,'#a9543a45',1.4);
         emphasize(dayRoute(dayIndex),dayIndex<0 ? 2.45 : 2.95);

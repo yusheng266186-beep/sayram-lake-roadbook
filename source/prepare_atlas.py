@@ -6,7 +6,6 @@ import json
 from math import asinh, ceil, floor, pi, radians, tan
 from pathlib import Path
 
-import contourpy
 import numpy as np
 from PIL import Image
 
@@ -48,7 +47,7 @@ def read_elevation(cache, bounds, zoom, size):
                 rgb = np.asarray(source.convert('RGB'), dtype=np.float32)
             heights[y*256:(y+1)*256, x*256:(x+1)*256] = rgb[...,0]*256 + rgb[...,1] + rgb[...,2]/256 - 32768
     sample = Image.fromarray(heights).transform(
-        (size, size), Image.Transform.EXTENT,
+        size, Image.Transform.EXTENT,
         (x0-col*256, y0-row*256, x1-col*256, y1-row*256),
         resample=Image.Resampling.BILINEAR,
     )
@@ -79,6 +78,8 @@ def encode(points, threshold):
 
 
 def contours(elevation, first_band, band_step, contour_step):
+    import contourpy
+
     axis = np.linspace(0, 1, elevation.shape[0])
     generator = contourpy.contour_generator(x=axis, y=axis, z=elevation, fill_type='OuterOffset')
     lowest, highest = float(elevation.min()), float(elevation.max())
@@ -129,7 +130,7 @@ def main():
     atlas = {}
     for name, (zoom, size, first, band, interval) in FRAMES.items():
         bounds = frames[name]['bounds']
-        elevation = read_elevation(args.cache, bounds, zoom, size)
+        elevation = read_elevation(args.cache, bounds, zoom, (size, size))
         atlas[name] = contours(elevation, first, band, interval)
         if name in ('ili', 'lake'):
             atlas[name]['shore'] = shore_paths(args.cache, bounds)

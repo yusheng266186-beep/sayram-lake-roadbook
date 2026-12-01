@@ -65,8 +65,16 @@
     gap:.72rem var(--sheet-gap);
     min-width:0;
   }
-  .map-spread:is(.route-layout,.atlas) {grid-template-areas:"rail rail" "map preview"}
-  .map-spread.atlas {grid-template-areas:"rail ." "map preview"}
+  .map-spread.route-layout {grid-template-areas:"rail rail" "map preview"}
+  .map-spread.atlas {
+    grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);
+    grid-template-areas:"map preview";
+    align-items:start;
+  }
+  #lake .atlas .geo-figure {grid-template-rows:auto auto auto auto}
+  #lake .atlas .atlas-content {align-self:start}
+  .js #lake .atlas-card.is-current {grid-template-rows:auto auto}
+  #lake .atlas .spread-art {aspect-ratio:1.68}
   html:not(.js) .map-spread:is(.route-layout,.atlas) {display:block}
   .map-spread .geo-figure.interactive,.map-spread .geo-figure {
     grid-area:map;
@@ -141,7 +149,7 @@
   .map-spread .point-visual {flex:1;min-height:10rem;aspect-ratio:auto;order:-1}
   .map-spread .point-counts:empty {display:none}
   .map-spread .point-actions {margin-block-start:.18rem}
-  .map-spread > :is(.route-scale,.shore-tabbar,.atlas-landmark-strip) {
+  .map-spread > :is(.route-scale,.atlas-landmark-strip) {
     grid-area:rail;
     margin:0;
     border:1px solid var(--map-rule);
@@ -157,15 +165,7 @@
   }
   .map-spread .route-scale input[type=range] {height:32px}
   .map-spread .route-tabs button {min-width:0;min-height:34px}
-  .js .map-spread .shore-tabbar {
-    display:grid;
-    grid-template-columns:auto repeat(4,minmax(0,1fr));
-    gap:.43rem;
-  }
-  .map-spread :is(.shore-tab-title,.atlas-landmark-strip > span) {color:#6d5645;font-size:.79rem}
-  .map-spread .shore-tab-title {padding-inline-end:.62rem}
-  .map-spread .shore-tabbar button {border-color:transparent}
-  .map-spread .shore-tabbar button[aria-pressed=true] {border-color:var(--map-rule)}
+  .map-spread .atlas-landmark-strip > span {color:#6d5645;font-size:.79rem}
   .point-filters {flex-wrap:wrap;overflow:visible}
   .point-list-drawer {margin-block-start:.73rem}
   .point-list {
@@ -444,7 +444,8 @@
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:"map" "rail" "preview";
   }
-  .map-spread:is(.route-layout,.atlas) {grid-template-areas:"rail" "map" "preview"}
+  .map-spread.route-layout {grid-template-areas:"rail" "map" "preview"}
+  .map-spread.atlas {grid-template-areas:"map" "preview"}
   .js .map-spread :is(.trip-frame,.atlas-card).is-current {grid-template-rows:auto auto}
   .spread-art,.map-spread .point-visual {aspect-ratio:1.86}
   .point-list {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -455,8 +456,7 @@
   html {scroll-padding-block-end:calc(68px + env(safe-area-inset-bottom))}
   .scene-host {--scene-margin:var(--scene-sheet)}
   main .scene-host {--scene-side-strength:84%;--scene-sheet-strength:80%}
-  .js .map-spread .shore-tabbar {grid-template-columns:auto repeat(4,minmax(0,1fr));gap:.28rem}
-  .map-spread .shore-tab-title {padding-inline-end:.18rem}
+  #lake .atlas .spread-art {aspect-ratio:2.35}
   .point-list,.day-spread,.js .stay-card,.return-grid .return-notes {grid-template-columns:minmax(0,1fr)}
   .day-spread {grid-template-areas:"facts" "plan" "art"}
   .day-spread .day-photo img {height:auto}
@@ -475,8 +475,6 @@
 }
 
 @media screen and (max-width:390px) {
-  .js .map-spread .shore-tabbar {gap:.15rem}
-  .map-spread .shore-tabbar button {padding-inline:.22rem}
   .route-basics {column-gap:.45rem}
   .route-basics span:not(:first-child) {padding-inline-start:0;border:0}
   .route-basics span + span::before {content:"·";margin-inline-end:.45rem;color:#597269}

@@ -143,7 +143,7 @@ if os.environ.get('SAYRAM_RELEASE') == '1':
     assert len(place_art) == 23 and len({a['key'] for a in place_art.values()}) == 23
     assert all(p.get('image') in ART and p.get('artCaption') for p in places), 'Every listed place needs labeled artwork'
     assert all(f.get('image') in ART for f in foods), 'Every food card needs artwork'
-    assert all('atlas-'+key in ART for key in (*contours,'water')), 'The composite maps require all six paintings'
+    assert all('atlas-'+key in ART for key in contours), 'Each map frame needs a base illustration'
 
 
 def short_paragraphs(value, classname='reading-paragraph'):
@@ -527,7 +527,8 @@ def render_return():
 
 EXTRA_SOURCES = [
     ('art', 'OpenStreetMap · 地图数据与署名', 'https://www.openstreetmap.org/copyright', '道路、水体与场所坐标由 © OpenStreetMap contributors 提供，按 ODbL 使用。'),
-    ('art', 'Mapzen · 高程数据', 'https://registry.opendata.aws/terrain-tiles/', '2026 年 11 月 27 日取得高程数据，离线绘制地形明暗与轮廓。'),
+    ('art', 'Mapzen · 高程数据', 'https://registry.opendata.aws/terrain-tiles/', '2026 年 11 月 27 日和 12 月 1 日取得地表高程，用于绘制地形明暗、等高线与赛湖俯视底图。'),
+    ('art', 'NASA · 赛里木湖轨道影像', 'https://eol.jsc.nasa.gov/searchphotos/photo.pl?frame=111450&mission=ISS057&roll=E', '用作环湖地图的地貌和水面观感参照。底图湖岸与道路来自 OpenStreetMap，高程来自 Mapzen。'),
     ('transport', '中国民航局 · 充电宝乘机规则', 'https://www.caac.gov.cn/PHONE/XWZX/MHYW/202506/t20250626_227805.html', '充电宝随身，检查清晰 3C 标识和产品召回情况。'),
     ('visit', '博州融媒体 · 区间车历史站序', 'https://www.boznews.cn/sy/zhxw/202403/t20240315_19797325.html', '2024 年 60 元核价和当时环湖站序。乘车以到访当天为准。'),
     ('visit', '自治区发展改革委 · 赛湖区间车核价', 'https://xjdrc.xinjiang.gov.cn/xjfgw/c108396/202403/f896815d1f5f4f699597aae98dd58552.shtml', '2024 年区间车为 60 元/人次。参考历史票制和站序。'),

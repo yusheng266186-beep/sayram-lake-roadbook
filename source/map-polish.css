@@ -141,6 +141,12 @@
   letter-spacing:.16em;
   text-shadow:0 1px 3px #30585c;
 }
+.geo-stage[data-frame=lake] .map-context-name[data-context=water] {
+  color:#fff5e3;
+  font-weight:420;
+  letter-spacing:.18em;
+  text-shadow:0 1px 3px #163f55;
+}
 .map-context-name[data-context=road] {
   border:1px solid #8f775a77;
   border-radius:3px;
@@ -403,7 +409,7 @@
 .route-tabs button[aria-pressed=true] {background:#efe4cf;border-color:var(--map-rule);color:#754b34}
 .route-tabs button:hover:not([aria-pressed=true]) {background:#edf0e3}
 
-.shore-tabbar,.atlas-landmark-strip {
+.atlas-landmark-strip {
   display:flex;
   gap:.33rem .47rem;
   align-items:center;
@@ -411,7 +417,7 @@
   border-block-start:1px solid var(--map-rule);
   background:var(--map-paper);
 }
-.shore-tabbar button,.atlas-landmark-button {
+.atlas-landmark-button {
   color:var(--map-ink);
   font:500 .78rem/1.3 var(--sans);
   border:1px solid transparent;
@@ -420,15 +426,46 @@
   min-height:36px;
   background:transparent;
 }
-.shore-tabbar {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.shore-tabbar button {border-color:#ad98764d}
-.shore-tabbar button[aria-pressed=true],.atlas-landmark-button[aria-pressed=true] {background:#eee1c9;border-color:var(--map-rule);color:#71482f}
+.atlas-landmark-button[aria-pressed=true] {background:#eee1c9;border-color:var(--map-rule);color:#71482f}
 .atlas-landmark-strip {align-items:start;flex-wrap:wrap;gap:.2rem .5rem}
 .atlas-landmark-strip > span {color:#79543c;font-size:.74rem;min-height:34px;display:grid;align-items:center}
 #point-landmarks {display:flex;gap:.18rem .23rem;flex-wrap:wrap;min-width:0}
 .atlas-landmark-button {display:flex;align-items:center;gap:.27rem}
 .atlas-landmark-button .map-glyph {width:13px;height:13px}
-.atlas-landmark-button:hover,.shore-tabbar button:hover {border-color:var(--map-rule);background:#edead9}
+.atlas-landmark-button:hover {border-color:var(--map-rule);background:#edead9}
+
+#lake .atlas {--map-rule:#8b9a886c}
+#lake .atlas .geo-figure {background:#f3f1e4}
+#lake .atlas .geo-stage {border:0;background:#e1d9ac}
+#lake .atlas canvas {opacity:1}
+#lake .atlas .shore-tabbar {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(.24rem,1vw,.55rem);
+  padding:.32rem var(--drawer-gutter) .4rem;
+  border-block-end:1px solid var(--map-rule);
+  background:#e9eddf;
+}
+#lake .shore-tabbar button {
+  min-height:44px;
+  border:1px solid transparent;
+  border-radius:5px;
+  padding:.2rem .32rem;
+  background:transparent;
+  color:var(--map-ink);
+  font:425 .87rem/1.4 var(--sans);
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+#lake .shore-tabbar button:hover {background:#f7f0df}
+#lake .shore-tabbar button[aria-pressed=true] {
+  border-color:#a4826192;
+  background:#f6e8cb;
+  color:#71462f;
+}
+#lake .shore-tabbar button:active {background:#e6d7b9}
+#lake .atlas .geo-controls {border-color:#8d9d8b79;background:#edf0e4}
+#lake .atlas .geo-controls button + button {border-color:#8d9d8b77}
+#lake .atlas .map-legend .legend-route::before {background:#945e43}
 
 .point-tools {gap:.55rem 1rem;margin-bottom:.85rem;min-width:0}
 .point-filters {

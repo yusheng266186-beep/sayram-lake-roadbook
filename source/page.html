@@ -90,16 +90,15 @@
 </div></section>
 <section class="lake-section" id="lake" aria-labelledby="lake-title">
  <div class="shell section">
-  <div class="section-head"><div class="title-cluster">@@MARKLAKE@@<div><h2 id="lake-title">一圈赛里木湖</h2><p>第 3 天 · 环湖道路约 92 公里。点选湖岸查看停留建议与入口。</p></div></div><a class="quiet-link" href="#day-3">回到第 3 天</a></div>
+  <div class="section-head"><div class="title-cluster">@@MARKLAKE@@<div><h2 id="lake-title">一圈赛里木湖</h2><p>第 3 天 · 环湖约 92 公里。选一段湖岸，查看入口与停留建议。</p></div></div><a class="quiet-link" href="#day-3">回到第 3 天</a></div>
   <div class="atlas map-spread">
-   <div class="shore-tabbar interactive" aria-label="按岸段选停靠点">
-    <span class="shore-tab-title">选一段湖岸</span>
-    <button type="button" data-point="0" aria-pressed="true">东岸</button><button type="button" data-point="1" aria-pressed="false">北岸</button><button type="button" data-point="2" aria-pressed="false">西岸</button><button type="button" data-point="3" aria-pressed="false">南岸</button>
-   </div>
    <figure class="geo-figure interactive">
     <div class="map-topline">
      <div class="geo-map-title"><h3 id="lake-map-title">环湖停靠</h3><p id="lake-map-mode">东门与月亮湾</p></div>
      <div class="geo-controls" aria-label="调整环湖地图"><button type="button" data-map-zoom="out" aria-label="缩小环湖地图">−</button><button type="button" data-map-zoom="in" aria-label="放大环湖地图">＋</button><button type="button" data-map-zoom="reset">复位</button></div>
+    </div>
+    <div class="shore-tabbar" role="group" aria-label="按岸段选停靠点">
+     <button type="button" data-point="0" aria-controls="atlas-content" aria-pressed="true">东岸</button><button type="button" data-point="1" aria-controls="atlas-content" aria-pressed="false">北岸</button><button type="button" data-point="2" aria-controls="atlas-content" aria-pressed="false">西岸</button><button type="button" data-point="3" aria-controls="atlas-content" aria-pressed="false">南岸</button>
     </div>
     <div class="map-board geo-stage" role="group" aria-labelledby="lake-map-title" aria-describedby="map-keyboard" tabindex="0" data-map="lake">
      <canvas id="lake-map" width="960" height="855" aria-hidden="true"></canvas>
@@ -118,7 +117,7 @@
     </div>
     <figcaption class="geo-caption"><div class="map-legend"><span class="legend-route">环湖参考路段</span><span class="legend-road">外围道路</span></div>@@MAPCREDITS@@</figcaption>
    </figure>
-   <div class="atlas-content" id="atlas-content">@@ATLAS@@</div>
+   <div class="atlas-content" id="atlas-content" aria-live="polite">@@ATLAS@@</div>
   </div>
   <div class="lake-notes">
    <details class="reading-drawer"><summary><span class="drawer-label">怎么买门票、约车辆？</span></summary>
