@@ -35,6 +35,7 @@
       const waiters=new Set();
       const record={image,waiters,ready:false,feathered:null};
       image.decoding='async';
+      if (key==='lake' && location.hash==='#lake') image.fetchPriority='high';
       image.addEventListener('load',()=>{
         record.ready=true;
         for (const redraw of waiters) redraw();

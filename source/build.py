@@ -1,5 +1,6 @@
 from base64 import b64encode
 from datetime import date, timedelta
+from hashlib import sha256
 from html import escape
 import json
 import os
@@ -53,7 +54,13 @@ def picture(key, label='', css='', eager=False):
 
 
 def asset_url(path, hosted):
-    return './assets/' + path.name if hosted else 'data:image/webp;base64,' + b64encode(path.read_bytes()).decode()
+    if not hosted:
+        return 'data:image/webp;base64,' + b64encode(path.read_bytes()).decode()
+    url = './assets/' + path.name
+    if path.stem == 'atlas-lake':
+        version = sha256(path.read_bytes()).hexdigest()[:10]
+        return f'{url}?v={version}'
+    return url
 
 
 def hero_picture(hosted):
