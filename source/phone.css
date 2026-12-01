@@ -14,8 +14,8 @@
   }
   body {padding-block-end:calc(var(--phone-dock) + env(safe-area-inset-bottom));line-height:1.69;letter-spacing:.009em}
   main {
-    --section-space:clamp(2.3rem,10vw,3.6rem);
-    --sheet-gap:.85rem;
+    --section-space:clamp(2.25rem,9vw,3.45rem);
+    --sheet-gap:.78rem;
     --sheet-pad:clamp(.88rem,4.2vw,1.25rem);
     --drawer-gutter:var(--sheet-pad);
   }
@@ -153,23 +153,27 @@
   .day-at-a-glance .day-plan-head h4,.day-at-a-glance .day-glance dd {font-weight:425}
   .day-at-a-glance .day-glance dt {font-weight:390}
   .day-at-a-glance .day-watch {font-size:.88rem;line-height:1.62}
-  .day-plan {margin-block-start:.82rem}
   .day-plan .timeline summary {padding-block:.62rem}
   .day-plan .timeline .stop-title,.timeline-tools nav a {font-weight:430}
   .timeline summary .stop-tag {white-space:normal}
 
   /* Keep region, category and map controls in separate rows with clear tap targets. */
   .point-tools {display:grid;gap:.6rem;margin-block-end:.79rem}
-  .point-tools .point-filters {display:grid;grid-template-columns:1fr 1fr 1fr .85fr 1.13fr;gap:2px;padding:3px;overflow:visible}
+  .point-tools .point-filters {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) repeat(2,minmax(0,1fr)) minmax(0,1.12fr);
+    gap:.15rem;
+    padding:.19rem;
+    overflow:visible;
+  }
   .point-tools .point-filters button {
     min-height:44px;
     min-width:0;
-    padding:.2rem .09rem;
-    font-size:.76rem;
+    padding:.23rem .17rem;
+    font-size:.83rem;
     font-weight:var(--phone-control-weight);
     line-height:1.25;
     white-space:normal;
-    word-break:keep-all;
     overflow-wrap:anywhere;
   }
   .point-kinds {gap:.4rem}
@@ -181,23 +185,39 @@
   .map-spread .route-tabs button,.map-spread .shore-tabbar button {min-height:40px}
   .map-spread .route-scale,.map-spread > .shore-tabbar {padding-block:.52rem}
   .map-spread .map-pin-name {font-weight:430}
-  .map-spread .point-selected,.map-spread .trip-frame-copy,.map-spread .atlas-copy {gap:.49rem}
+  .js .map-spread :is(.trip-frame,.atlas-card).is-current {
+    grid-template-areas:"copy" "art";
+  }
+  .map-spread .spread-art,.map-spread .point-visual {aspect-ratio:2.72}
+  .map-spread .point-visual {
+    order:0;
+    flex:none;
+    min-height:0;
+    margin:.27rem calc(var(--point-padding)*-1) calc(var(--point-padding)*-1);
+    border-block-start:1px solid var(--map-rule);
+    border-block-end:0;
+  }
+  .map-spread :is(.point-selected,.trip-frame-copy,.atlas-copy) {gap:.49rem}
+  .map-spread :is(.trip-frame-copy,.atlas-copy,.point-actions) :is(a,button) {min-height:44px}
 
+  .js .directory-index .directory-tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .62rem}
+  .directory-index .search {grid-column:1 / -1}
   .js .directory-index .region-tabs {
     display:grid;
     grid-template-columns:.72fr .72fr 1.46fr .98fr 1.25fr;
     gap:2px;
-    background:#eee9da;
+    background:#eae7d9;
     border-radius:8px;
     padding:3px;
   }
   .directory-index .region-tabs button {min-height:43px;padding:.16rem .13rem;border-radius:5px;border-color:transparent;background:transparent;font-size:.75rem;font-weight:var(--phone-control-weight);line-height:1.3;white-space:normal}
   .directory-index .region-tabs button[aria-pressed=true] {background:#e0e9db;border-color:#95a88c;color:#2b5149}
-  .directory-index .directory-tools {gap:.53rem .6rem;padding-top:.72rem}
   .directory-tools :is(.search,.filter-label),.directory-tools label {font-weight:420}
   .directory-tools :is(input,select,.select-trigger) {font-size:1rem;font-weight:390;min-height:45px}
   .select-popup .select-option[aria-selected=true] {font-weight:450}
-  .directory-index .directory-status {margin-block:.3rem .2rem}
+  .directory-index .directory-status {min-height:42px;margin-block:.33rem .12rem}
+  .directory-status :is(button,a) {min-height:42px;padding-inline:.53rem;font-size:.78rem;font-weight:420}
+  #place-reset {border:1px solid #a1937670;background:#f2ebdc}
   .stack-cover {grid-template-columns:clamp(65px,23vw,115px) minmax(0,1fr) auto;gap:.6rem;min-height:88px;padding-inline:.75rem}
   .stack-cover .stack-title strong {font-size:clamp(1rem,4.05vw,1.28rem);font-weight:400;text-wrap:pretty}
   .stack-title .stack-area {font-weight:380}
@@ -205,7 +225,8 @@
   .place-stack .stack-intro,.place-stack .stack-sheet {line-height:1.62}
 
   .food-spread .food-head {gap:.56rem .68rem}
-  .food-head .food-filter button {min-height:41px;padding-inline:.56rem;font-weight:420}
+  .js .food-head .food-filter {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  .food-head .food-filter button {min-height:44px;padding:.22rem .28rem;font-weight:420;line-height:1.25}
   .food-head .food-sequence button,.stack-pager button {width:42px;height:42px}
   .food-spread .food-copy h3 {font-size:clamp(1.55rem,7.3vw,2.4rem)}
   .food-spread .food-copy :is(.food-kicker,.small-action,.food-price),.food-pairing summary {font-weight:420}
@@ -283,16 +304,32 @@
   .day-at-a-glance .day-glance dd {grid-area:value;margin:0}
   .day-at-a-glance .day-glance dt {grid-area:label}
   .directory-index .directory-tools :is(.select-trigger,select) {padding-inline:.46rem;font-size:.95rem}
-  .point-tools .point-filters button {font-size:.71rem}
-  .food-head .food-filter button {font-size:.75rem;padding-inline:.47rem}
+  .food-head .food-filter button {font-size:.76rem;padding-inline:.21rem}
   .return-tabs button strong {font-size:.91rem}
   .return-tabs button span {font-size:.71rem}
 }
 
 @media screen and (max-width:700px) and (orientation:landscape) and (max-height:500px) {
+  :root {--phone-dock:3.1rem}
   .hero {min-height:max(100svh,23rem)}
   .hero-inner {padding-block-end:3.85rem}
   .hero h1 {font-size:clamp(2.45rem,8.5vw,3.65rem);margin-block:.35rem .5rem}
   .hero-actions {margin-block-start:.75rem}
   .hero-scroll,.hero-credit {inset-block-end:.55rem}
+  .section-head {grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-block-end:.72rem}
+  .section-head .title-cluster h2 {font-size:clamp(1.5rem,4.9vw,1.94rem)}
+  .section-head .title-cluster p {margin-block-start:.28rem}
+  .point-tools {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.48rem}
+  .point-tools .point-filters {flex:1 1 20rem}
+}
+
+@media screen and (min-width:560px) and (max-width:700px) and (orientation:landscape) and (max-height:500px) {
+  .day-spread {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"facts art" "plan plan"}
+  .map-spread:is(.route-layout,.atlas,.point-layout) {grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}
+  .map-spread:is(.route-layout,.atlas) {grid-template-areas:"rail rail" "map preview"}
+  .map-spread.point-layout {grid-template-areas:"map preview" "rail rail"}
+}
+
+@media screen and (max-width:950px) and (orientation:landscape) and (max-height:500px) {
+  main {--section-space:1.65rem}
 }

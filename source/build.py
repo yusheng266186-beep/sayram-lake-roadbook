@@ -251,7 +251,7 @@ def render_day(d):
     phase_links, stops = sections_for_day(d, plan)
     features = {2: '果子沟过境', 3: '湖区主游日', 4: '薰衣草花期', 6: '草原接驳日', 8: '当日回自贡'}
     theme = 'lake-day' if number == 3 else 'grass-day' if number == 6 else 'lavender-day' if number == 4 else ''
-    lake_link = '<a class="small-action" href="#lake">湖岸图鉴</a>' if number == 3 else ''
+    lake_link = '<a class="small-action" href="#lake">环湖地图</a>' if number == 3 else ''
     special = f'<span class="feature-tag">{features[number]}</span>' if number in features else ''
     caption = d['caption']
     stay = place_action(d['stay'], d['stay']) if number < 8 else esc(d['stay'])
@@ -264,44 +264,44 @@ def render_day(d):
        <h3 id="day-title-{number}" tabindex="-1">{esc(d['title'])}</h3>
        <p class="day-summary">{keep_place_names(DAY_INTROS[number - 1])}</p>
        <div class="day-actions">
-        <a class="small-action day-jump" href="#day-{number}-schedule">看当天时刻</a>
-        <a class="small-action" href="#directory" data-filter-day="{number}">查当天的地点</a>{lake_link}
+        <a class="small-action day-jump" href="#day-{number}-schedule">停靠时刻</a>
+        <a class="small-action" href="#directory" data-filter-day="{number}">当天地点</a>{lake_link}
        </div>
      </header>
      <div class="day-spread">
-       <figure class="day-photo">
-        {picture(d['image'], caption)}
-        {enlarge(d['image'], caption)}
-        <figcaption><span>{esc(caption)}</span><span>旅行插画</span></figcaption>
-       </figure>
        <div class="day-at-a-glance">
         <div class="day-plan-head"><h4>当天要点</h4><span>夜宿 · {esc(NIGHT_STOPS[number-1])}</span></div>
         {facts_panel(plan["facts"])}
         <p class="day-watch">{keep_place_names(plan['note'])}</p>
        </div>
-     </div>
-     <div class="day-plan">
-       <details class="reading-drawer day-schedule" id="day-{number}-schedule" open data-fold-on-load>
-        <summary><span class="drawer-label">停靠与时刻</span><span class="drawer-meta">{len(d['stops'])} 项安排</span></summary>
-        <div class="drawer-body">
-         {scrubber(number, d['stops'])}
-         <div class="timeline">
-          <div class="timeline-tools"><nav aria-label="第 {number} 天分段">{phase_links}</nav><button type="button" class="small-action interactive" data-open-day="{number}" aria-expanded="false">展开全部</button></div>
-          {stops}
+       <div class="day-plan">
+        <details class="reading-drawer day-schedule" id="day-{number}-schedule" open data-fold-on-load>
+         <summary><span class="drawer-label">停靠与时刻</span><span class="drawer-meta">{len(d['stops'])} 项安排</span></summary>
+         <div class="drawer-body">
+          {scrubber(number, d['stops'])}
+          <div class="timeline">
+           <div class="timeline-tools"><nav aria-label="第 {number} 天分段">{phase_links}</nav><button type="button" class="small-action interactive" data-open-day="{number}" aria-expanded="false">展开全部</button></div>
+           {stops}
+          </div>
          </div>
-        </div>
-       </details>
-       <details class="reading-drawer">
-        <summary><span class="drawer-label">当天节奏、交通与夜宿</span></summary>
-        <div class="drawer-body">{short_paragraphs(d['summary'])}<dl class="day-facts">
-         <div><dt>交通</dt><dd>{esc(d['transit'])}</dd></div><div><dt>夜宿</dt><dd>{stay}</dd></div>
-        </dl></div>
-       </details>
-       <details class="reading-drawer">
-        <summary><span class="drawer-label">当天确认与备用安排</span></summary>
-        <div class="drawer-body day-decisions"><h4>出发前确认</h4>{short_paragraphs(d['decision'])}
-         <h4>遇变化怎么走</h4>{short_paragraphs(d['fallback'])}</div>
-       </details>
+        </details>
+        <details class="reading-drawer">
+         <summary><span class="drawer-label">交通与夜宿</span></summary>
+         <div class="drawer-body">{short_paragraphs(d['summary'])}<dl class="day-facts">
+          <div><dt>交通</dt><dd>{esc(d['transit'])}</dd></div><div><dt>夜宿</dt><dd>{stay}</dd></div>
+         </dl></div>
+        </details>
+        <details class="reading-drawer">
+         <summary><span class="drawer-label">要确认的事与备选</span></summary>
+         <div class="drawer-body day-decisions"><h4>出发前确认</h4>{short_paragraphs(d['decision'])}
+          <h4>遇变化怎么走</h4>{short_paragraphs(d['fallback'])}</div>
+        </details>
+       </div>
+       <figure class="day-photo">
+        {picture(d['image'], caption)}
+        {enlarge(d['image'], caption)}
+        <figcaption><span>{esc(caption)}</span><span>旅行插画</span></figcaption>
+       </figure>
      </div>
      <nav class="day-neighbors" aria-label="相邻行程">{prev}{nxt}</nav>
     </article>'''
@@ -367,16 +367,16 @@ def render_place_shelves():
 
 def render_route_days():
     summary = f'''<article class="trip-frame is-current" data-trip-frame="0" data-route-scene="cover">
-      <figure class="spread-art">{picture('cover', '湖湾、草甸和远处天山')}</figure>
       <div class="trip-frame-copy"><p class="fine">自贡往返 · 8 天 7 晚</p><h3>沿着河谷去看湖</h3>
-      <p>自贡坐高铁至成都天府，往返飞伊宁。在伊宁取车，串起赛湖、霍城、伊宁和特克斯。</p>
+      <p>自贡坐高铁到成都天府，飞抵伊宁后取车，走赛湖、霍城和特克斯。</p>
       <div class="trip-route-stops" aria-label="住宿安排"><span>伊宁 3 晚</span><span>赛湖东门 2 晚</span><span>特克斯 2 晚</span></div>
-      <a class="small-action" href="#itinerary">打开八天行程</a></div></article>'''
+      <a class="small-action" href="#itinerary">打开八天行程</a></div>
+      <figure class="spread-art">{picture('cover', '湖湾、草甸和远处天山')}</figure></article>'''
     return summary + ''.join(f'''<article class="trip-frame" data-trip-frame="{d['id']}" data-route-scene="{d['image']}">
-      <figure class="spread-art">{picture(d['image'], d['caption'])}</figure>
       <div class="trip-frame-copy"><p class="fine">第 {d['id']} 天 · {esc(plan['route'])}</p><h3>{esc(d['title'])}</h3><p>{esc(plan['note'])}</p>
       <div class="route-preview-actions"><a class="small-action" href="#day-{d['id']}">读第 {d['id']} 天</a>
-      {'<a class="small-action" href="#lake">打开环湖图</a>' if d['id'] == 3 else ''}</div></div></article>'''
+      {'<a class="small-action" href="#lake">打开环湖图</a>' if d['id'] == 3 else ''}</div></div>
+      <figure class="spread-art">{picture(d['image'], d['caption'])}</figure></article>'''
       for d, plan in zip(days, editorial['days']))
 
 
@@ -388,8 +388,8 @@ def render_alternates():
 
 def render_atlas():
     return ''.join(f'''<article class="atlas-card{' is-current' if i == 0 else ''}" data-atlas="{i}">
-      <figure class="spread-art">{picture(image, title + '旅行插画')}</figure>
-      <div class="atlas-copy"><p class="fine">{esc(meta)}</p><h3>{esc(title)}</h3><p>{esc(copy)}</p>{place_action(place, '查看停靠位置')}</div></article>'''
+      <div class="atlas-copy"><p class="fine">{esc(meta)}</p><h3>{esc(title)}</h3><p>{esc(copy)}</p>{place_action(place, '查看停靠位置')}</div>
+      <figure class="spread-art">{picture(image, title + '旅行插画')}</figure></article>'''
       for i, (image, title, meta, copy, place) in enumerate(ATLAS))
 
 

@@ -39,7 +39,7 @@
 .day-lead .day-actions .day-jump {background:#315f59;color:#fffaf1;border-color:#315f59}
 .day-lead .day-actions .day-jump:hover {background:#214b49}
 .day-lead .day-kicker {font-size:.86rem}
-.day-lead .day-date {padding-inline-start:.56rem;border-inline-start:1px solid #a0907663;color:#485f56}
+.day-lead .day-date {padding-inline-start:.56rem;border-inline-start:1px solid #a0907663;color:#36514a}
 .day-spread {align-items:start}
 .day-spread .day-photo img {height:auto}
 .day-at-a-glance .day-plan-head {padding-block-end:.1rem}
@@ -134,7 +134,6 @@
       linear-gradient(0deg,#102936 0%,#0e2d40e9 19%,#102e40bb 33%,#173e5545 57%,transparent 74%);
   }
   .hero .hero-deck {font-size:clamp(.94rem,3.92vw,1.03rem)}
-  .day-spread .day-at-a-glance {grid-row:1}
   .day-spread .day-photo img {aspect-ratio:2}
   .day .day-lead .day-summary {font-size:1rem;line-height:1.61}
   .day .day-plan .reading-drawer .drawer-label {font-size:.94rem}
@@ -163,6 +162,9 @@
 @media screen and (max-width:430px) {
   .map-spread .geo-controls button[data-map-zoom=reset] {padding-inline:.35rem}
   .day-lead .day-actions {gap:.31rem}
+}
+@media screen and (max-width:360px) {
+  .day-lead .day-date {padding-inline-start:0;border-inline-start:0}
 }
 @media print {
   .js .day {display:block}

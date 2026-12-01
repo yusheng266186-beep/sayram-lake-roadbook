@@ -75,7 +75,7 @@
 </div></section>
 <section class="itinerary-chapter" id="itinerary" aria-labelledby="itinerary-title"><div class="section shell">
  <div class="section-head">
-  <div class="title-cluster">@@MARKROAD@@<div><h2 id="itinerary-title">八天怎么走</h2><p>首选 2027 年 6 月 20–27 日。按实售航班定档，全篇用北京时间。</p></div></div>
+  <div class="title-cluster">@@MARKROAD@@<div><h2 id="itinerary-title">八天怎么走</h2><p>首选 2027 年 6 月 20–27 日，按实售航班定档。全篇用北京时间。</p></div></div>
   <a class="quiet-link" href="#transport">看去程与用车</a>
  </div>
  <details class="reading-drawer route-overview"><summary><span class="drawer-label">出发日期和八天落脚一览</span></summary>
@@ -143,7 +143,7 @@
   <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="point-title">沿途地点地图</h2><p>从地标认方位，再找附近的景点、住处和餐饮。</p></div></div><a class="quiet-link" href="#directory">查完整地点图鉴</a></div>
   <div class="interactive">
    <div class="point-tools">
-    <nav class="point-filters" aria-label="地图片区"><button type="button" data-point-region="ili" aria-pressed="true">伊犁全程</button><button type="button" data-point-region="lake" aria-pressed="false">赛里木湖</button><button type="button" data-point-region="huocheng" aria-pressed="false">霍城花田</button><button type="button" data-point-region="yining" aria-pressed="false">伊宁市</button><button type="button" data-point-region="tekes" aria-pressed="false">特克斯<wbr>与草原</button></nav>
+    <nav class="point-filters" aria-label="地图片区"><button type="button" data-point-region="ili" aria-pressed="true" aria-label="伊犁全程">全程</button><button type="button" data-point-region="lake" aria-pressed="false">赛里木湖</button><button type="button" data-point-region="huocheng" aria-pressed="false" aria-label="霍城花田">霍城</button><button type="button" data-point-region="yining" aria-pressed="false" aria-label="伊宁市">伊宁</button><button type="button" data-point-region="tekes" aria-pressed="false" aria-label="特克斯与喀拉峻">特克斯</button></nav>
     <fieldset class="point-kinds"><legend class="sr">地图类型</legend><label><input type="checkbox" value="景点" checked><span data-kind-symbol="景点">景点</span></label><label><input type="checkbox" value="住宿" checked><span data-kind-symbol="住宿">住宿</span></label><label><input type="checkbox" value="餐饮" checked><span data-kind-symbol="餐饮">餐饮</span></label></fieldset>
    </div>
    <div class="point-layout map-spread">
@@ -178,18 +178,21 @@
  </div>
 </section>
 <section class="directory-chapter" id="directory" aria-labelledby="directory-title"><div class="section shell">
- <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="directory-title">沿途地点图鉴</h2><p>按片区打开图册，查看停靠时间、地址与地图位置。</p></div></div><a class="quiet-link" href="#trip-points">在地图里找</a></div>
+ <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="directory-title">沿途地点图鉴</h2><p>搜地名，查地址、停留建议和导航。</p></div></div><a class="quiet-link" href="#trip-points">在地图里找</a></div>
  <div class="directory-index">
- <div class="region-tabs interactive" aria-label="地点片区">
-  <button type="button" data-region="all" aria-pressed="true">全部</button><button type="button" data-region="yining" aria-pressed="false">伊宁</button><button type="button" data-region="lake" aria-pressed="false">赛湖与霍城</button><button type="button" data-region="tekes" aria-pressed="false">特克斯</button><button type="button" data-region="transfer" aria-pressed="false">往返接驳</button>
- </div>
  <div class="directory-tools interactive">
-  <label class="search"><span>搜索地点</span><input id="place-search" type="search" placeholder="东门、六星街、酒店…" autocomplete="off"></label>
+  <label class="search"><span>搜索地点</span><input id="place-search" type="search" placeholder="东门、六星街、酒店" autocomplete="off" enterkeyhint="search"></label>
   <div class="select-field"><label for="place-day">按天找</label><select id="place-day" data-theme-select><option value="">全程</option>@@DAYOPTIONS@@</select></div>
-  <div class="select-field"><label for="place-kind">类别</label><select id="place-kind" data-theme-select><option value="">全部</option><option>景点</option><option>住宿</option><option>餐饮</option><option>车站</option></select></div>
+  <div class="select-field"><label for="place-kind">地点类别</label><select id="place-kind" data-theme-select><option value="">全部</option><option>景点</option><option>住宿</option><option>餐饮</option><option>车站</option></select></div>
+  <div class="region-tabs" role="group" aria-label="地点片区">
+   <button type="button" data-region="all" aria-pressed="true">全部</button><button type="button" data-region="yining" aria-pressed="false">伊宁</button><button type="button" data-region="lake" aria-pressed="false">赛湖与霍城</button><button type="button" data-region="tekes" aria-pressed="false">特克斯</button><button type="button" data-region="transfer" aria-pressed="false">往返接驳</button>
+  </div>
+ </div>
+ <div class="directory-status interactive">
+  <p id="place-count" class="fine" role="status"></p>
+  <a id="directory-return" class="small-action" href="#itinerary" hidden>回到当天</a>
   <button id="place-reset" class="plain-button" type="button" hidden>清除筛选</button>
  </div>
- <div class="directory-status"><p id="place-count" class="fine interactive" role="status"></p><a id="directory-return" class="small-action" href="#itinerary" hidden>回到当天</a></div>
  <p id="no-places" hidden>没有符合的地点。试试换关键词或清除筛选。</p>
  </div>
  <div class="directory-stacks">@@PLACES@@</div>
@@ -276,16 +279,11 @@
 </section>
 <section id="return" class="return-section" aria-labelledby="return-title">
  <div class="section shell">
-  <div class="section-head"><div class="title-cluster">@@MARKTICKET@@<div><h2 id="return-title">最后一天，回自贡</h2><p>伊宁起飞，经成都天府同场换乘。优先选 19:00 或更早到港的航班。</p></div></div><a class="quiet-link" href="#day-8">看第 8 天行程</a></div>
-  <div class="return-toolbar interactive">
-   <nav class="return-tabs" aria-label="查看返程各站">@@RETURNTABS@@</nav>
-   <a class="quiet-link" href="#return-form">跳到返程试算</a>
-  </div>
+  <div class="section-head"><div class="title-cluster">@@MARKTICKET@@<div><h2 id="return-title">最后一天，回自贡</h2><p>伊宁飞成都天府，再同场接高铁。优先选 19:00 或更早到港的航班。</p></div></div><a class="quiet-link" href="#day-8">看第 8 天行程</a></div>
   <div class="return-grid">
-    <div class="return-journey"><ol class="return-stops" aria-label="返程路线">@@RETURNSTOPS@@</ol></div>
     <form class="calculator interactive" id="return-form">
      <div class="return-form-heading"><h3>用机票时刻倒推</h3><span>北京时间</span></div>
-     <p class="return-instructions">填入票面起飞与到港时刻，排出还车和接高铁的时间。</p>
+     <p class="return-instructions">填票面时刻，查最迟还车和最早接高铁的时间。</p>
      <div class="time-fields"><label>伊宁起飞<input id="depart-time" type="time" value="13:20" required></label><label>天府到港<input id="arrive-time" type="time" value="17:10" required></label></div>
      <dl class="time-results">
       <div><dt>最迟到还车点</dt><dd id="car-time">10:20</dd><dd class="time-interval">起飞前 3 小时</dd></div>
@@ -294,6 +292,10 @@
      <p class="return-advice" id="time-note" role="status">填入航班时刻后，按列出的最早时间查高铁。</p>
      <div class="return-form-actions"><a class="quiet-link" href="https://www.12306.cn/" target="_blank" rel="noopener">去 12306 查车</a><button class="small-action" id="return-reset" type="button">恢复示例时刻</button></div>
     </form>
+    <div class="return-track">
+     <nav class="return-tabs interactive" aria-label="查看返程各站">@@RETURNTABS@@</nav>
+     <div class="return-journey"><ol class="return-stops" aria-label="返程路线">@@RETURNSTOPS@@</ol></div>
+    </div>
     <div class="return-notes">
       <details class="reading-drawer"><summary><span class="drawer-label">换乘和接送备选</span></summary><div class="drawer-body">
        <ol><li>伊宁在起飞前 3 小时到还车点，留出验车和去航站楼的时间。</li>

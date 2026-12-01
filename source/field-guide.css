@@ -558,7 +558,6 @@
   .stack-cover-tools {gap:.38rem}
 }
 @media(max-width:700px) {
-  #place-reset {position:absolute;inset:.25rem .62rem auto auto;min-height:29px;padding:.14rem .45rem;font-size:.75rem}
   .stack-cover {grid-template-columns:clamp(78px,28vw,130px) minmax(0,1fr) auto;gap:.56rem;min-height:88px;padding:.48rem .72rem}
   #table .food-pairing > div {display:grid;gap:.67rem}
   .food-pairing article + article {border-inline-start:0;border-block-start:1px solid #bf9e835e;padding:.58rem 0 0}

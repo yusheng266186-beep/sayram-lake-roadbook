@@ -206,7 +206,7 @@
     const controls=all('[data-map-zoom]',figure);
     const scale=one('.geo-scale',stage);
     const touchTools=htmlNode('div','','map-touch-tools');
-    const touchHint=htmlNode('span','双指缩放，单指划过可继续阅读','map-touch-hint');
+    const touchHint=htmlNode('span','双指缩放，单指滑动页面','map-touch-hint');
     const touchPan=htmlNode('button','拖动地图','map-touch-pan');
     touchPan.type='button';
     touchPan.setAttribute('aria-pressed','false');
@@ -215,7 +215,7 @@
     function setTouchPan(active) {
       touchPan.setAttribute('aria-pressed',String(active));
       touchPan.textContent=active?'完成拖动':'拖动地图';
-      touchHint.textContent=active?'单指可拖动图面':'双指缩放，单指划过可继续阅读';
+      touchHint.textContent=active?'单指可拖动图面':'双指缩放，单指滑动页面';
       stage.classList.toggle('touch-panning',active);
     }
     touchPan.addEventListener('click',()=>{

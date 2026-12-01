@@ -125,7 +125,7 @@
       expand.setAttribute('aria-label','查看插画 · '+caption);
       visual.append(artNode(key,caption),expand,htmlNode('figcaption',caption+' · 插画','point-image-caption'));
     }
-    pointSelected.replaceChildren(visual,...body);
+    pointSelected.replaceChildren(...body,visual);
     sceneAt(pointSection,key);
     gently(visual,[{opacity:.58},{opacity:1}]);
   }
