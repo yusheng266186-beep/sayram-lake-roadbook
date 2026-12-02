@@ -179,7 +179,7 @@
   color:#31584b;
   font-size:.82rem;
 }
-.place-share-sheet input {
+.place-share-sheet #place-share-url {
   width:100%;
   min-width:0;
   padding:.44rem .62rem;
@@ -187,7 +187,9 @@
   border-radius:6px;
   background:#fbf7eb;
   color:#305951;
-  font-size:1rem;
+  font-size:.86rem;
+  line-height:1.58;
+  user-select:all;
 }
 .prep-head-actions {display:flex;flex-wrap:wrap;gap:.42rem;align-items:center}
 .prep-head-actions .prep-offline {background:#dfeaddc7;border-color:#8ba28c;color:#2d594d}

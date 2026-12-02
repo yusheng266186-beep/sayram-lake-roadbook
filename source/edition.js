@@ -2,146 +2,48 @@
     for (const item of items) item.setAttribute('aria-pressed', String(item.dataset[key] === selected));
   }
 
-  const menus = new Map();
-  for (const select of all('select[data-theme-select]')) {
-    const field = select.parentElement;
-    const label = one('label',field);
-    const trigger = htmlNode('button', '', 'select-trigger');
-    const popup = htmlNode('div', '', 'select-popup');
-    const selectedText = htmlNode('span');
-    const arrow = htmlNode('span', '', 'select-arrow');
-    label.id = select.id + '-label';
-    selectedText.id = select.id + '-value';
-    popup.id = select.id + '-options';
-    popup.hidden = true;
-    popup.setAttribute('role','listbox');
-    popup.setAttribute('aria-labelledby',label.id);
-    trigger.type = 'button';
-    trigger.setAttribute('aria-haspopup','listbox');
-    trigger.setAttribute('aria-expanded','false');
-    trigger.setAttribute('aria-controls',popup.id);
-    trigger.setAttribute('aria-labelledby',label.id + ' ' + selectedText.id);
-    trigger.append(selectedText,arrow);
-    field.append(trigger,popup);
-    const choices = [...select.options].map((option,index) => {
-      const item = htmlNode('button',option.textContent,'select-option');
-      item.type = 'button';
-      item.setAttribute('role','option');
-      item.tabIndex = -1;
-      item.addEventListener('click', () => {
-        select.selectedIndex = index;
-        close(true);
-        select.dispatchEvent(new Event('change',{bubbles:true}));
-      });
-      popup.append(item);
-      return item;
-    });
-    function sync() {
-      selectedText.textContent = select.selectedOptions[0].textContent;
-      choices.forEach((item,i) => item.setAttribute('aria-selected',String(i === select.selectedIndex)));
+  const filterPanel = byId('filter-panel');
+  const filterChoices = byId('filter-choices');
+  const filterTriggers = all('[data-filter-field]');
+  let filterInput;
+
+  function syncFilterLabels() {
+    for (const trigger of filterTriggers) {
+      const name = trigger.dataset.filterField;
+      const value = byId('place-'+name).value;
+      const options = byId('filter-'+name+'-options').content;
+      const option = all('[data-option]',options).find(item=>item.dataset.option===value);
+      byId('filter-'+name+'-value').textContent = option?.dataset.label || options.firstElementChild.dataset.label;
+      trigger.classList.toggle('has-value',Boolean(value));
     }
-    function close(restore) {
-      if (trigger.getAttribute('aria-expanded')!=='true') return;
-      trigger.setAttribute('aria-expanded','false');
-      popup.inert = true;
-      const animation = popup.animate([{opacity:1},{opacity:0}],{duration:130});
-      animation.finished.then(() => {
-        if (trigger.getAttribute('aria-expanded')==='false') popup.hidden=true;
-      }).catch(()=>{});
-      if (restore) trigger.focus({preventScroll:true});
-    }
-    function placeMenu() {
-      const box = field.getBoundingClientRect();
-      const visual = window.visualViewport;
-      const viewTop = visual?.offsetTop || 0;
-      const viewBottom = viewTop + (visual?.height || innerHeight);
-      const dockHeight = one('.navigation').getBoundingClientRect().height;
-      // Reserve the resting position even while the bottom navigation slides in.
-      const bottom = phoneLayout.matches ? Math.min(viewBottom,innerHeight-dockHeight) : viewBottom;
-      const top = Math.max(viewTop,masthead.getBoundingClientRect().bottom);
-      const below = bottom - box.bottom - 8;
-      const above = box.top - top - 8;
-      const up = below < Math.min(210,choices.length * 42) && above > below;
-      popup.classList.toggle('opens-up',up);
-      popup.style.setProperty('--available',Math.max(40,Math.floor(up ? above : below))+'px');
-      return up;
-    }
-    function refreshPosition() {
-      if (trigger.getAttribute('aria-expanded')==='true') placeMenu();
-    }
-    function open(index = select.selectedIndex) {
-      for (const menu of menus.values()) menu.close(false);
-      const up=placeMenu();
-      popup.getAnimations().forEach(animation=>animation.cancel());
-      popup.hidden = false;
-      popup.inert = false;
-      trigger.setAttribute('aria-expanded','true');
-      gently(popup,[{opacity:.25,transform:`translateY(${up ? 5 : -5}px)`},{opacity:1,transform:'none'}],170);
-      choices[index].focus({preventScroll:true});
-      refreshPosition();
-      keepVisible(choices[index]);
-    }
-    function keepVisible(choice) {
-      const item = choice.getBoundingClientRect();
-      const panel = popup.getBoundingClientRect();
-      if (item.top < panel.top) popup.scrollTop -= panel.top - item.top + 4;
-      if (item.bottom > panel.bottom) popup.scrollTop += item.bottom - panel.bottom + 4;
-    }
-    trigger.addEventListener('click', () => trigger.getAttribute('aria-expanded')==='true' ? close(true) : open());
-    trigger.addEventListener('keydown', event => {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        open();
-      }
-    });
-    popup.addEventListener('keydown', event => {
-      const index = choices.indexOf(document.activeElement);
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        close(true);
-      } else if (event.key === 'Tab') {
-        close(true);
-      } else {
-        const move = {Home:0,End:choices.length-1,ArrowDown:Math.min(choices.length-1,index+1),ArrowUp:Math.max(0,index-1)};
-        if (event.key in move) {
-          event.preventDefault();
-          choices[move[event.key]].focus({preventScroll:true});
-          keepVisible(choices[move[event.key]]);
-        } else if (event.key.length === 1 && !event.altKey && !event.metaKey && !event.ctrlKey && event.key !== ' ') {
-          const match = choices.find(item => item.textContent.startsWith(event.key));
-          if (match) {
-            match.focus({preventScroll:true});
-            keepVisible(match);
-          }
-        }
-      }
-    });
-    field.addEventListener('focusout', event => {
-      if (event.relatedTarget && !field.contains(event.relatedTarget)) close(false);
-    });
-    label.addEventListener('click', event => {
-      event.preventDefault();
-      trigger.focus({preventScroll:true});
-      trigger.click();
-    });
-    select.addEventListener('change',sync);
-    select.classList.add('native-select-enhanced');
-    menus.set(select,{close,sync,field,refreshPosition});
-    sync();
   }
-  document.addEventListener('pointerdown', event => {
-    for (const menu of menus.values()) if (!menu.field.contains(event.target)) menu.close(false);
+
+  for (const trigger of filterTriggers) {
+    trigger.addEventListener('click',event=>{
+      if (filterPanel.open) return;
+      const name = trigger.dataset.filterField;
+      filterInput = byId('place-'+name);
+      byId('filter-title').textContent = name==='day' ? '按天找地点' : '按类别找地点';
+      filterChoices.dataset.filterMode = name;
+      filterChoices.replaceChildren(byId('filter-'+name+'-options').content.cloneNode(true));
+      const options = all('[data-option]',filterChoices);
+      const selected = options.find(option=>option.dataset.option===filterInput.value) || options[0];
+      for (const option of options) option.setAttribute('aria-pressed',String(option===selected));
+      setChoiceFocus(filterChoices,selected);
+      openLocalPanel(filterPanel,trigger);
+      if (event.detail===0 && event.isTrusted) selected.focus({preventScroll:true});
+    });
+  }
+  bindChoiceKeys(filterChoices);
+  filterChoices.addEventListener('click',event=>{
+    const option = event.target.closest('[data-option]');
+    if (!option || dialogAnimations.has(filterPanel)) return;
+    if (filterInput.value!==option.dataset.option) {
+      filterInput.value = option.dataset.option;
+      filterInput.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    dismissDialog(filterPanel);
   });
-  const refreshMenus=()=>{
-    for (const menu of menus.values()) menu.refreshPosition();
-  };
-  window.addEventListener('scroll',refreshMenus,{passive:true});
-  window.addEventListener('resize',refreshMenus,{passive:true});
-  window.visualViewport?.addEventListener('scroll',refreshMenus,{passive:true});
-  window.visualViewport?.addEventListener('resize',refreshMenus,{passive:true});
-  function syncMenus() {
-    for (const menu of menus.values()) menu.sync();
-  }
 
   function rangeFill(input) {
     const progress = (+input.value - +input.min) / (+input.max - +input.min || 1);

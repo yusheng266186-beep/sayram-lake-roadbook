@@ -47,7 +47,7 @@
     sceneAt('#directory',stack.node.dataset.sceneKey);
   }
 
-  function filterPlaces() {
+  function filterPlaces(openMatch = true) {
     placeClear.hidden=!placeSearch.value.length;
     const terms=placeSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const day=Number(placeDay.value);
@@ -71,7 +71,7 @@
     byId('no-places').hidden=shown>0;
     const filtered=terms.length || day || kind || activeRegion!=='all' || directoryMapScope;
     placeReset.hidden=!filtered;
-    if (shown && filtered) {
+    if (shown && filtered && openMatch) {
       const stack=placeStacks.find(item=>item.node.open) || placeStacks.find(item=>item.matches.length);
       showStack(stack);
     }
@@ -102,28 +102,62 @@
 
   function syncDirectoryBack() {
     if (history.state?.guideDialog) return;
-    const day=history.state?.guideDay;
+    const state=history.state;
     const back=byId('directory-return');
-    back.hidden=!day;
-    if (day) {
-      back.href='#day-'+day;
-      back.textContent='回到第 '+day+' 天';
+    back.hidden=state?.guideReturn!=='directory';
+    if (!back.hidden) {
+      back.href=state.guideBack;
+      back.textContent=state.guideBackLabel;
     }
   }
 
-  function resetPlaces(day='',mapScope=null) {
+  function updateDirectoryScope(mapScope) {
     directoryMapScope=mapScope;
     const source=byId('directory-map-scope');
     source.hidden=!mapScope;
     source.textContent=mapScope ? mapScope.label : '';
+  }
+
+  function resetPlaces(day='',mapScope=null,kind='',region='all') {
+    updateDirectoryScope(mapScope);
     placeSearch.value='';
-    placeKind.value='';
+    placeKind.value=kind;
     placeDay.value=day;
-    changeRegion('all',false);
+    changeRegion(region,false);
     for (const stack of placeStacks) if (stack.node.open) settleDrawer(stack.node,false);
     sceneAt('#directory',placeStacks[0].node.dataset.sceneKey);
-    syncMenus();
+    syncFilterLabels();
     filterPlaces();
+  }
+
+  function directoryView() {
+    return {
+      query:placeSearch.value,day:placeDay.value,kind:placeKind.value,region:activeRegion,scope:directoryMapScope,
+      stacks:placeStacks.map(({page,node})=>({page,open:node.open})),
+    };
+  }
+
+  function restoreDirectoryView(saved) {
+    const {query,day,kind,region,scope,stacks} = saved;
+    if (query!==placeSearch.value || day!==placeDay.value || kind!==placeKind.value || region!==activeRegion || scope!==directoryMapScope) {
+      placeSearch.value=query;
+      placeDay.value=day;
+      placeKind.value=kind;
+      updateDirectoryScope(scope);
+      changeRegion(region,false);
+      syncFilterLabels();
+      filterPlaces(false);
+    }
+    for (const [i,stack] of placeStacks.entries()) {
+      const {page,open} = stacks[i];
+      const changed = stack.node.open!==open || stack.page!==page;
+      if (!changed) continue;
+      if (stack.node.open!==open) settleDrawer(stack.node,open);
+      stack.page=page;
+      showStackPage(stack);
+    }
+    const current=placeStacks.find(stack=>stack.node.open);
+    sceneAt('#directory',(current || placeStacks[0]).node.dataset.sceneKey);
   }
 
   for (const stack of placeStacks) {
@@ -153,10 +187,16 @@
     if (event.key==='Escape' && placeSearch.value) {
       event.preventDefault();
       clearPlaceQuery();
+    } else if (event.key==='Enter' && !event.isComposing) {
+      event.preventDefault();
+      placeSearch.blur();
+      gently(byId('place-count'),[{opacity:.45},{opacity:1}],240);
     }
   });
-  placeDay.addEventListener('change',filterPlaces);
-  placeKind.addEventListener('change',filterPlaces);
+  for (const field of [placeDay,placeKind]) field.addEventListener('change',()=>{
+    syncFilterLabels();
+    filterPlaces();
+  });
   placeReset.addEventListener('click',()=>{
     resetPlaces();
     regionButtons[0].focus({preventScroll:true});
@@ -172,8 +212,13 @@
   }));
   const foodSteps=all('[data-dish-step]');
   const foodPosition=byId('food-position');
+  let foodGroup='all';
   let menuDishes=dishes;
   let dishPosition=0;
+
+  function foodRegion() {
+    return {伊宁:'yining',湖区:'lake',特克斯:'tekes'}[foodGroup] || 'all';
+  }
 
   function showDishChoices() {
     const pairedCapacity=Math.max(2,Math.min(6,2*Math.floor(foodPicker.clientWidth/170)));
@@ -216,6 +261,7 @@
   }
 
   function filterFood(group) {
+    foodGroup=group;
     toggleChoices(foodButtons,'food',group);
     menuDishes=dishes.filter(({card})=>{
       const area=card.dataset.foodArea;
@@ -224,7 +270,9 @@
     showDish(0);
   }
 
-  for (const button of foodButtons) button.addEventListener('click',()=>filterFood(button.dataset.food));
+  for (const button of foodButtons) button.addEventListener('click',()=>{
+    if (button.dataset.food!==foodGroup) filterFood(button.dataset.food);
+  });
   for (const button of foodSteps) button.addEventListener('click',()=>{
     if (button.getAttribute('aria-disabled')!=='true') showDish(dishPosition+Number(button.dataset.dishStep));
   });

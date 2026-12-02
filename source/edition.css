@@ -145,26 +145,10 @@ html.js .trip-frame:not(.is-current),html.js .region-card:not(.is-current),html.
 .region-card p {margin:.45rem 0 .65rem;font-size:.92rem;color:#2e5552}
 .region-card .links a {font-size:.8rem;min-height:36px}
 .directory-tools {position:relative;padding:12px 14px;background:#eee8da;border:1px solid #d8ccb2;border-radius:10px;gap:.58rem}
-.directory-tools input,.directory-tools select {border:1px solid #acaa91;background:#fffbef;border-radius:6px;box-shadow:inset 0 1px 2px #7e684317}
+.directory-tools input {border:1px solid #acaa91;background:#fffbef;border-radius:6px;box-shadow:inset 0 1px 2px #7e684317}
 .directory-tools input::placeholder {color:#607674}
 .select-field {position:relative;min-width:106px}
 .select-field label {display:block;margin-bottom:1px}
-.directory-tools select {appearance:none;padding-right:2rem;background:linear-gradient(45deg,transparent 50%,#37635d 50%) calc(100% - 13px) 51%/5px 5px no-repeat,linear-gradient(135deg,#37635d 50%,transparent 50%) calc(100% - 8px) 51%/5px 5px no-repeat,#fffbef}
-.js select.native-select-enhanced {display:none}
-.select-trigger {
-  display:flex;min-height:43px;width:100%;justify-content:space-between;align-items:center;gap:12px;
-  padding:.38rem .69rem;background:#fbf8eb;border:1px solid #b5b59b;border-radius:6px;color:#21494c;font-size:.9rem;
-}
-.select-trigger[aria-expanded=true] {background:#edf1e5;border-color:#7f9e8d}
-.select-arrow {width:8px;height:8px;border:0 solid #305c58;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
-.select-trigger[aria-expanded=true] .select-arrow {transform:translateY(2px) rotate(225deg)}
-.select-popup {position:absolute;min-width:100%;max-height:min(253px,var(--available,43vh));left:0;top:calc(100% + 6px);padding:4px;z-index:8;background:#fbf8ed;border:1px solid #96ac98;border-radius:7px;overflow:auto;box-shadow:0 10px 21px #173e3831;animation:raise-in .19s var(--ease)}
-.select-popup.opens-up {top:auto;bottom:calc(100% + 6px)}
-.select-option {display:flex;align-items:center;justify-content:space-between;gap:4px;border:0;border-radius:4px;background:none;white-space:nowrap;text-align:left;color:#21494c;min-height:41px;width:100%;padding:.3rem .58rem;font-size:.84rem}
-.select-option:is(:hover,:focus-visible) {background:#e9eee3;outline-offset:-2px}
-.select-option[aria-selected=true] {font-weight:750;background:#e0eadf}
-.select-option[aria-selected=true]::after {content:"✓";font-weight:800;color:#387459}
-@keyframes raise-in {from{opacity:.4;transform:translateY(-4px)} to{opacity:1;transform:none}}
 .directory-status {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;margin-block:.3rem}
 .directory-status .small-action {min-height:35px}
 .place {padding:.78rem .4rem .78rem .2rem}

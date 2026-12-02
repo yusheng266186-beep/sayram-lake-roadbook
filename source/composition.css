@@ -468,13 +468,12 @@
     gap:.2rem;
   }
   .prep-ledger .budget-breakdown {margin-block-start:.4rem}
-  .prep-grid .prep-shortcuts,.return-grid .return-notes {
+  .return-grid .return-notes {
     grid-column:1 / -1;
     margin:0;
     padding:0;
     background:transparent;
   }
-  .prep-grid .prep-shortcuts a {background:#f7f3e7cc;border:1px solid #a79d846b;border-radius:5px;padding-inline:.61rem}
   .return-grid .return-stops {grid-template-columns:repeat(3,minmax(0,1fr))}
   .return-grid #return-form {
     padding:var(--sheet-pad);

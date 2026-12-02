@@ -139,9 +139,7 @@ strong,b {font-weight:530}
   letter-spacing:.022em;
   font-weight:500;
 }
-.directory-tools :is(select,input[type=search]),.select-trigger {font-size:1rem}
-.select-popup :is(button,[role=option]) {font-size:.91rem;font-weight:445;line-height:1.45}
-.select-popup [aria-selected=true] {font-weight:550}
+#place-search,.select-trigger {font-size:1rem}
 
 .food-copy h3 {font:400 clamp(1.32rem,2.35vw,1.99rem)/1.27 var(--songti);letter-spacing:.025em}
 .food-pairing summary {font-size:.95rem;font-weight:505}

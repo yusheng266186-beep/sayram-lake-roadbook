@@ -23,6 +23,7 @@
   };
   let pointRegion='ili';
   let poiSelected=null;
+  let pointGroup=null;
   let pointPage=0;
   let pointScope=null;
   let quickSelection=null;
@@ -38,6 +39,37 @@
       (!pointScope || pointScope.indices.has(index)) && allowed.includes(place.category) && placedIn(place,pointRegion));
   }
   const geoScale = makeMap('point-map','ili',{drawPlaces:drawPointPlaces});
+
+  function pointView() {
+    const drawer = byId('point-list-drawer');
+    return {
+      region:pointRegion,scope:pointScope,kinds:pointKinds.map(input=>input.checked),
+      selected:poiSelected,group:pointGroup,quick:quickSelection,page:pointPage,
+      listOpen:drawer.open,listScroll:pointList.scrollTop,frame:geoScale.readView(),
+    };
+  }
+
+  function restorePointView(saved) {
+    const frameChanged = saved.region!==pointRegion;
+    const resultsChanged = frameChanged || saved.scope!==pointScope || pointKinds.some((input,i)=>input.checked!==saved.kinds[i]);
+    if (resultsChanged) {
+      pointScope=saved.scope;
+      pointKinds.forEach((input,i)=>{input.checked=saved.kinds[i];});
+      if (frameChanged) choosePointRegion(saved.region);
+      else showPointResults();
+    }
+    if (saved.group && saved.group!==pointGroup) showPointGroup(saved.group);
+    else if (saved.selected!==poiSelected || (!saved.group && pointGroup)) {
+      if (saved.selected===null) showPointOverview(pointListEntries());
+      else selectPlacePoint(saved.selected);
+    }
+    if (saved.quick!==quickSelection) showPointQuick(saved.quick);
+    const drawer=byId('point-list-drawer');
+    if (drawer.open!==saved.listOpen) settleDrawer(drawer,saved.listOpen);
+    if (saved.page!==pointPage) showPointPage(saved.page);
+    pointList.scrollTop=saved.listScroll;
+    geoScale.restoreView(saved.frame);
+  }
 
   function updatePointQuick(animate=false) {
     const wasHidden=pointQuick.hidden;
@@ -213,6 +245,8 @@
     gently(visual,[{opacity:.58},{opacity:1}]);
   }
   function showPointOverview(list) {
+    poiSelected=null;
+    pointGroup=null;
     const [area,key,name,note,featured]=pointViews[pointRegion];
     const meta=htmlNode('p',area+(pointScope ? ' · 图鉴筛选' : ' · 片区总览'),'point-meta');
     const counts=htmlNode('ul','','point-counts');
@@ -265,6 +299,7 @@
     const labels=htmlNode('div','','point-group');
     labels.append(...entries.map(({index,place})=>pointChoice(index,place.title,'small-action')));
     poiSelected=null;
+    pointGroup=entries;
     presentPoint('group',place.image,place.artCaption,htmlNode('p',entries.length+' 处 · 可继续放大','point-meta'),heading,labels);
     updatePointRows(null);
     showPointQuick({name:'附近 '+entries.length+' 处地点',meta:'地图聚合点'});
@@ -308,6 +343,7 @@
     if (!place?.coordinate) return;
     const changed=poiSelected!==index;
     poiSelected=index;
+    pointGroup=null;
     const meta=htmlNode('p',place.area+' · '+place.category+(place.coordinate.precision==='area'?' · 片区点':''),'point-meta');
     const name=htmlNode('h3',place.title);
     const details=htmlNode('dl','','point-details');
@@ -336,9 +372,16 @@
   function syncPointDirectoryLink() {
     if (history.state?.guideDialog) return;
     const toDirectory=one('.section-head [data-points-directory]',pointSection);
-    toDirectory.textContent=pointScope ? '返回图鉴筛选'
-      : history.state?.guideReturn==='directory' ? '返回地点图鉴'
-      : pointRegion==='ili' && pointKinds.every(input=>input.checked) ? '查地点图鉴' : '查当前地图地点';
+    const state=history.state;
+    const canReturn=state?.guideReturn==='map';
+    toDirectory.href=canReturn ? state.guideBack : '#directory';
+    toDirectory.textContent=canReturn ? state.guideBackLabel
+      : pointScope ? '返回图鉴筛选' : pointRegion==='ili' && pointKinds.every(input=>input.checked) ? '查地点图鉴' : '查当前地图地点';
+    const emptyBack=one('[data-points-directory]',pointSelected);
+    if (emptyBack) {
+      emptyBack.href=toDirectory.hash;
+      emptyBack.textContent=toDirectory.textContent;
+    }
   }
   function showPointResults() {
     const list=pointListEntries();
@@ -380,12 +423,14 @@
       poiSelected=null;
       showPointOverview(list);
     } else selectPlacePoint(poiSelected);
+    syncPointDirectoryLink();
     geoScale.invalidate();
   }
   function choosePointRegion(region) {
     if (!guide.maps[region]) return;
     pointRegion=region;
     poiSelected=null;
+    pointGroup=null;
     for (const btn of pointButtons) btn.setAttribute('aria-pressed',String(btn.dataset.pointRegion===region));
     byId('point-region-title').textContent=pointViews[region][0];
     geoScale.switchFrame(region);
@@ -399,6 +444,23 @@
     const region=placed.length ? frames.find(key=>placed.every(index=>placedIn(guide.places[index],key))) || 'ili' : 'ili';
     choosePointRegion(region);
     if (placed.length===1) selectPlacePoint(placed[0],true);
+  }
+
+  function setMapArea(region,kind) {
+    pointScope=null;
+    for (const input of pointKinds) input.checked=!kind || input.value===kind;
+    choosePointRegion(region);
+  }
+
+  function mapReturnContext(opener,label) {
+    const section=opener?.closest('[data-guide-nav]');
+    const fallback={directory:'返回地点图鉴',table:'返回伊犁食单',stay:'返回七晚落脚',itinerary:'返回当天行程',lake:'返回环湖攻略',return:'返回返程安排'};
+    const current=byId(location.hash.slice(1));
+    return {
+      guideReturn:'map',
+      guideBack:section ? (section.contains(current) ? location.hash : '#'+section.id) : '#directory',
+      guideBackLabel:label || fallback[section?.id] || '返回原处',
+    };
   }
   function sendPointScopeToDirectory() {
     if (pointScope) return;
@@ -416,10 +478,15 @@
     setPointScope(null);
     pointButtons[0].focus({preventScroll:true});
   });
-  pointButtons.forEach(btn=>btn.addEventListener('click',()=>choosePointRegion(btn.dataset.pointRegion)));
+  pointButtons.forEach(btn=>btn.addEventListener('click',()=>{
+    if (btn.dataset.pointRegion!==pointRegion) holdGuideView(btn,()=>choosePointRegion(btn.dataset.pointRegion));
+  }));
   pointKinds.forEach(input=>input.addEventListener('change',showPointResults));
   for (const button of pointSteps) button.addEventListener('click',()=>{
-    if (button.getAttribute('aria-disabled')!=='true') showPointPage(pointPage+Number(button.dataset.pointStep));
+    if (button.getAttribute('aria-disabled')==='true') return;
+    showPointPage(pointPage+Number(button.dataset.pointStep));
+    pointList.scrollTop=0;
+    gently(pointList,[{opacity:.63,transform:'translateY(3px)'},{opacity:1,transform:'none'}],190);
   });
   showPointResults();
 
@@ -429,8 +496,7 @@
     const target={'赛里木湖':'lake',霍城:'huocheng',伊宁:'yining',特克斯:'tekes'}[place.area] || 'ili';
     const inside=key=>placedIn(place,key);
     const region=inside(target) ? target : inside('lake') ? 'lake' : 'ili';
-    navigateGuide('#trip-points',{
-      opener,destination:one('.map-topline',pointSection),prepare:()=>{
+    const prepare=()=>{
         if (pointScope && !pointScope.indices.has(index)) {
           pointScope=null;
           for (const input of pointKinds) input.checked=true;
@@ -439,6 +505,11 @@
         if (pointRegion!==region) choosePointRegion(region);
         else showPointResults();
         selectPlacePoint(index,true);
-      },
+    };
+    if (pointSection.contains(opener)) {
+      prepare();
+      alignGuide(one('.map-topline',pointSection),true,true);
+    } else navigateGuide('#trip-points',{
+      opener,destination:one('.map-topline',pointSection),context:mapReturnContext(opener),prepare,
     });
   }

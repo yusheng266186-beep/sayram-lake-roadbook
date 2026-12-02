@@ -99,15 +99,31 @@
   }
 
   const readingPositions = new Map();
+  const readingTools = new Map();
   const dayStrip = one('.day-strip');
   let entrySequence = 0;
   let handledURL = location.href;
+  let activeReadingEntry = history.state?.guideDialog ? null : history.state?.guideEntry;
+
+  function rememberReadingTools() {
+    if (!activeReadingEntry) return;
+    readingTools.set(activeReadingEntry,{directory:directoryView(),map:pointView()});
+  }
+
+  function restoreReadingTools(entry) {
+    const saved = readingTools.get(entry);
+    if (!saved) return;
+    restoreDirectoryView(saved.directory);
+    restorePointView(saved.map);
+  }
 
   function writeGuideEntry(method, state, url = location.href) {
+    if (method==='pushState') rememberReadingTools();
     history[method]({...state,guideEntry:`${performance.timeOrigin}:${++entrySequence}`},'',url);
     // WebKit gives a new entry its own scroll restoration setting.
     history.scrollRestoration='manual';
     handledURL = location.href;
+    activeReadingEntry = state.guideDialog ? null : history.state.guideEntry;
   }
 
   function captureGuidePosition(opener) {
@@ -205,12 +221,11 @@
       chooseDay(Number(day[1]), smooth, true);
       updateNav('itinerary');
     } else {
-      const anchorNav = {route:'itinerary',lake:'itinerary',directory:'trip-points',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep','save-guide':'prep','point-list-drawer':'trip-points'};
       if (target?.hasAttribute('data-stay-card')) {
         showStay(Number(target.dataset.stayCard),smooth);
         target = byId('stay');
       }
-      updateNav(anchorNav[target?.id] || name);
+      updateNav(target?.closest('[data-guide-nav]')?.dataset.guideNav || '');
     }
     for (let drawer=target?.closest('details');drawer;drawer=drawer.parentElement.closest('details')) openGuideDrawer(drawer);
     if (!target) return;
@@ -218,15 +233,18 @@
     alignGuide(destination || target,smooth,keepVisible);
   }
 
-  function navigateGuide(hash, {opener, prepare, destination, context, keepVisible = false} = {}) {
-    if (location.hash!==hash || context) {
+  function navigateGuide(hash, {opener, prepare, destination, context, keepVisible = false, focus = !keepVisible, replace = false} = {}) {
+    const sameContext = !context || Object.entries(context).every(([key,value])=>history.state?.[key]===value);
+    if (replace) {
+      writeGuideEntry('replaceState',context || {},hash);
+    } else if (location.hash!==hash || !sameContext) {
       rememberReading(opener);
       writeGuideEntry('pushState',context || {},hash);
     }
     prepare?.();
     syncDirectoryBack();
     syncPointDirectoryLink();
-    goToHash(hash,{smooth:true,focus:!keepVisible,keepVisible,destination});
+    goToHash(hash,{smooth:true,focus,keepVisible,destination});
     rememberReading();
   }
 
@@ -238,6 +256,8 @@
   let dismissedDialog;
   const dialogAnimations = new WeakMap();
   const historyClosedDialogs = new WeakSet();
+  const guideMenu = byId('guide-menu');
+  const guideMenuTrigger = byId('open-guide-index');
   function dismissDialog(dialog) {
     if (!dialog.open || dialogAnimations.has(dialog)) return;
     const mobile = phoneLayout.matches;
@@ -269,6 +289,7 @@
     dialog.addEventListener('close', () => {
       dialogAnimations.get(dialog)?.cancel();
       dialogAnimations.delete(dialog);
+      if (dialog.hasAttribute('data-local-dialog')) dialog.openedBy?.setAttribute('aria-expanded','false');
       if (historyClosedDialogs.delete(dialog)) return;
       if (history.state?.guideDialog === dialog.id) {
         dismissedDialog = dialog;
@@ -377,7 +398,7 @@
       catch { return false; }
       finally {
         field.remove();
-        if (dialog.open) button.focus();
+        if (dialog.open) button.focus({preventScroll:true});
       }
     }
   }
@@ -402,12 +423,7 @@
   sharePlaceButton.addEventListener('click',async ()=>{
     const dialog=byId('place-dialog');
     const hash=dialog.shareHash;
-    const title=byId('place-modal-title').textContent;
     const url=new URL(hash,guide.website).href;
-    if (navigator.share) {
-      try { await navigator.share({title,url}); return; }
-      catch (error) { if (error.name==='AbortError') return; }
-    }
     const copied=await copyText(url,dialog,sharePlaceButton);
     if (!dialog.open || dialog.shareHash!==hash) return;
     const field=byId('place-share-url');
@@ -415,9 +431,13 @@
     byId('place-share-status').textContent=copied ? '地点链接已复制' : '复制此链接，同行者可直达这个地点';
     field.hidden=copied;
     if (!copied) {
-      field.value=url;
-      field.focus();
-      field.select();
+      field.textContent=url;
+      field.focus({preventScroll:true});
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(field);
+      selection.removeAllRanges();
+      selection.addRange(range);
     }
   });
 
@@ -511,7 +531,7 @@
     if (push) rememberReading(opener);
     dialog.openedBy = opener;
     dialog.openedHash = background ?? location.hash;
-    dialog.openedEntry = previous?.guideEntry;
+    dialog.openedEntry = push ? previous?.guideEntry : previous?.returnEntry;
     dialog.shareHash=shareHash;
     dialog.openedPosition = captureGuidePosition(opener);
     dialog.scrollTop = 0;
@@ -524,6 +544,38 @@
       },shareHash || location.href);
     }
   }
+
+  function positionLocalPanels() {
+    const panel = one('.guide-panel[open]');
+    if (!panel) return;
+    const viewport = window.visualViewport;
+    const height = viewport?.height || innerHeight;
+    const top = viewport?.offsetTop || 0;
+    panel.style.setProperty('--panel-height',height+'px');
+    panel.style.setProperty('--panel-center',(top+height/2)+'px');
+    panel.style.setProperty('--panel-floor',Math.max(0,innerHeight-height-top)+'px');
+  }
+
+  function openLocalPanel(panel, opener) {
+    opener.setAttribute('aria-expanded','true');
+    openDialog(panel,opener,null,null,{control:opener.id});
+    positionLocalPanels();
+    one('h2',panel).focus({preventScroll:true});
+  }
+
+  for (const name of ['resize','scroll']) window.visualViewport?.addEventListener(name,positionLocalPanels,{passive:true});
+  window.addEventListener('resize',positionLocalPanels,{passive:true});
+  guideMenuTrigger.addEventListener('click',event=>{
+    if (!linkFromClick(event,guideMenuTrigger) || guideMenu.open) return;
+    event.preventDefault();
+    const groups=byId('guide-index-groups').cloneNode(true);
+    groups.removeAttribute('id');
+    for (const link of all('a',groups)) {
+      if (link.hash===location.hash) link.setAttribute('aria-current','location');
+    }
+    byId('guide-menu-body').replaceChildren(groups);
+    openLocalPanel(guideMenu,guideMenuTrigger);
+  });
 
   document.addEventListener('click', event => {
     const target = event.target.closest('[data-place], [data-image], a[href^="#"]');
@@ -544,43 +596,84 @@
     if (!target.hash || !byId(target.hash.slice(1))) return;
     event.preventDefault();
     const returnTo = history.state?.guideReturn;
-    if ((target.id==='directory-return' && returnTo==='day') ||
-        (target.hasAttribute('data-points-directory') && returnTo==='directory')) {
+    if (returnTo && (target.dataset.returnFrom===returnTo || (target.hasAttribute('data-points-directory') && returnTo==='map'))) {
       history.back();
       return;
     }
-    const options = {opener:target,keepVisible:target.hasAttribute('data-day')};
+    const options = {
+      opener:target,
+      destination:byId(target.dataset.guideTarget),
+      keepVisible:target.hasAttribute('data-day') || target.classList.contains('header-lookup'),
+    };
+    if (target.classList.contains('header-lookup')) options.focus=event.detail===0;
+    if (target.dataset.follow) options.context={guideReturn:target.dataset.follow};
     if (target.hasAttribute('data-directory-map')) {
-      options.context={guideReturn:'directory'};
+      options.context=mapReturnContext(target,'返回地点图鉴');
       options.prepare=()=>setPointScope(directorySelection());
     } else if (target.hasAttribute('data-points-directory')) {
+      options.context={guideReturn:'directory',guideBack:'#trip-points',guideBackLabel:'返回沿途地图'};
       options.prepare=sendPointScopeToDirectory;
     }
     if (target.dataset.filterDay) {
-      options.context={guideReturn:'day',guideDay:Number(target.dataset.filterDay)};
+      const day=target.dataset.filterDay;
+      options.context={guideReturn:'directory',guideBack:'#day-'+day,guideBackLabel:'回到第 '+day+' 天'};
       options.prepare=()=>resetPlaces(target.dataset.filterDay);
+    }
+    if (target.dataset.filterKind) {
+      options.context={guideReturn:'directory',guideBack:'#table',guideBackLabel:'返回伊犁食单'};
+      options.prepare=()=>resetPlaces('',null,target.dataset.filterKind,foodRegion());
+    }
+    if (target.hasAttribute('data-food-stay')) {
+      const area=foodRegion();
+      if (area!=='all') {
+        navigateGuide('#stay-'+area,options);
+        return;
+      }
+    }
+    if (target.dataset.mapArea) {
+      options.context=mapReturnContext(target);
+      options.prepare=()=>setMapArea(target.dataset.mapArea);
+    }
+    if (target.hasAttribute('data-map-stay')) {
+      options.context=mapReturnContext(target,'返回七晚落脚');
+      options.prepare=()=>setMapArea(['yining','lake','tekes'][currentStay],'住宿');
+    }
+    if (guideMenu.open && guideMenu.contains(target)) {
+      if (target.hash===location.hash) {
+        dismissDialog(guideMenu);
+        return;
+      }
+      historyClosedDialogs.add(guideMenu);
+      guideMenu.close();
+      options.replace=true;
     }
     navigateGuide(target.hash,options);
   });
 
   function readGuideLocation() {
     handledURL=location.href;
+    if (activeReadingEntry && history.state?.guideEntry!==activeReadingEntry) rememberReadingTools();
     if (!history.state?.guideEntry) writeGuideEntry('replaceState',history.state || {});
-    syncDirectoryBack();
-    syncPointDirectoryLink();
+    const state=history.state;
+    activeReadingEntry=state.guideDialog ? null : state.guideEntry;
     if (dismissedDialog) {
+      syncDirectoryBack();
+      syncPointDirectoryLink();
       restoreDialogFocus(dismissedDialog);
       dismissedDialog = null;
       return;
     }
-    const state=history.state;
     let closed;
     for (const dialog of [...dialogs].reverse()) {
       if (!dialog.open || state.guideDialog===dialog.id || (dialog.shareHash && dialog.shareHash===location.hash)) continue;
       historyClosedDialogs.add(dialog);
       dialog.mapTarget=null;
       dialog.close();
-      if (!dialog.hasAttribute('data-local-dialog')) closed=dialog;
+      closed=dialog;
+    }
+    if (state.control) {
+      if (!byId(state.guideDialog)?.open) byId(state.control)?.click();
+      return;
     }
     if (state?.guideDialog==='image-dialog' && state.image) {
       if (location.hash.startsWith('#place-')) goToHash(location.hash);
@@ -594,9 +687,14 @@
       return;
     }
     if (closed && closed.openedHash===location.hash && (!closed.openedEntry || closed.openedEntry===state.guideEntry)) {
+      syncDirectoryBack();
+      syncPointDirectoryLink();
       restoreDialogFocus(closed);
       return;
     }
+    if (!state.guideDialog && !location.hash.startsWith('#place-')) restoreReadingTools(state.guideEntry);
+    syncDirectoryBack();
+    syncPointDirectoryLink();
     const position=readingPositions.get(state.guideEntry);
     if (position && !location.hash.startsWith('#place-')) {
       restoreReading(position);
@@ -617,11 +715,7 @@
     if (location.href!==handledURL) readGuideLocation();
   });
 
-  const sectionTrail = [
-    ['route','itinerary'], ['itinerary','itinerary'], ['lake','itinerary'], ['trip-points','trip-points'],
-    ['directory','trip-points'], ['table','table'], ['stay','prep'], ['transport','prep'],
-    ['alternates','prep'], ['prep','prep'], ['return','return'], ['sources','prep'],
-  ].map(([section, nav]) => [byId(section), nav]);
+  const sectionTrail = all('[data-guide-nav]');
   const phoneLayout = matchMedia('(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) and (any-pointer: coarse)');
   const cover = one('.hero');
   const masthead = one('.head');
@@ -631,8 +725,8 @@
   function updateReadingNav() {
     syncPhoneCover();
     const limit = Math.min(innerHeight * .35, 235);
-    const reached = sectionTrail.filter(([section]) => section.getBoundingClientRect().top <= limit);
-    updateNav(reached.length ? reached[reached.length - 1][1] : '');
+    const reached = sectionTrail.findLast(section=>section.getBoundingClientRect().top<=limit);
+    updateNav(reached?.dataset.guideNav || '');
   }
   window.addEventListener('resize', syncPhoneCover, {passive:true});
   let navFrame = 0;

@@ -262,7 +262,7 @@ def place_action(name, label):
 
 
 def render_stop(day, index, stop):
-    location = ('<a href="#lake">查看湖岸停靠图</a>' if stop['place'] == '赛里木湖景区'
+    location = ('<a href="#lake" data-follow="lake">查看湖岸停靠图</a>' if stop['place'] == '赛里木湖景区'
                 else place_action(stop['place'], '查看地点与导航'))
     return f'''<details id="day-{day}-stop-{index + 1}">
       <summary><span class="time">{esc(stop['time'])}</span><span class="stop-title">{esc(stop['title'])}<span class="stop-tag">{esc(stop['tag'])}</span></span></summary>
@@ -278,16 +278,20 @@ def render_day(d):
     phase_links, stops = sections_for_day(d, plan)
     features = {2: '果子沟过境', 3: '湖区主游日', 4: '薰衣草花期', 6: '草原接驳日', 8: '当日回自贡'}
     theme = 'lake-day' if number == 3 else 'grass-day' if number == 6 else 'lavender-day' if number == 4 else ''
-    lake_link = '<a class="small-action" href="#lake">环湖地图</a>' if number == 3 else ''
+    day_spur = {
+        3: '<a class="small-action" href="#lake" data-follow="lake">环湖地图</a>',
+        8: '<a class="small-action" href="#return-form" data-follow="flight">返程试算</a>',
+    }.get(number, '')
     special = f'<span class="feature-tag">{features[number]}</span>' if number in features else ''
     caption = d['caption']
     stay = place_action(d['stay'], d['stay']) if number < 8 else esc(d['stay'])
     start, access, access_link, night = DAY_QUICK[number - 1]
+    follow = ' data-follow="lake"' if number == 3 else ' data-follow="flight"' if number == 8 else ''
     night_link = place_action(d['stay'], night) if number < 8 else f'<a href="#return">{esc(night)}</a>'
     facts = facts_panel(plan['facts'])
     endpoints = day_endpoints(number, d['stops'])
     prev = f'<a href="#day-{number - 1}">上一天 · {esc(days[number - 2]["short"])}</a>' if number > 1 else '<a href="#transport">去程与用车</a>'
-    nxt = f'<a href="#day-{number + 1}">下一天 · {esc(days[number]["short"])}</a>' if number < 8 else '<a href="#return">返程倒推</a>'
+    nxt = f'<a href="#day-{number + 1}">下一天 · {esc(days[number]["short"])}</a>' if number < 8 else '<a href="#return-form" data-follow="flight">返程试算</a>'
     return f'''<article class="day {theme}{' is-current' if number == 1 else ''}" id="day-{number}" data-day-scene="{d['image']}" aria-labelledby="day-title-{number}">
      <header class="day-lead">
        <p class="day-kicker">第 {number} 天 <span>·</span> {esc(d['phase'])} {special}
@@ -296,7 +300,7 @@ def render_day(d):
        <p class="day-summary">{keep_place_names(DAY_INTROS[number - 1])}</p>
        <div class="day-actions">
         <a class="small-action day-jump" href="#day-{number}-schedule">停靠时刻</a>
-        <a class="small-action" href="#directory" data-filter-day="{number}">当天地点</a>{lake_link}
+        <a class="small-action" href="#directory" data-guide-target="directory-tools" data-filter-day="{number}">当天地点</a>{day_spur}
        </div>
      </header>
      <div class="day-spread">
@@ -304,7 +308,7 @@ def render_day(d):
         <div class="day-plan-head"><h4>当天要点</h4><span class="day-night-wide">夜宿 · {esc(NIGHT_STOPS[number-1])}</span></div>
         <ul class="day-quick phone-only">
          <li><span>首站</span><a href="#day-{number}-stop-1">{esc(start)} <small>{esc(d['stops'][0]['time'])}</small></a></li>
-         <li><span>怎么接</span><a href="{access_link}">{esc(access)}</a></li>
+         <li><span>怎么接</span><a href="{access_link}"{follow}>{esc(access)}</a></li>
          <li><span>{'回到家' if number == 8 else '今晚住'}</span>{night_link}</li>
         </ul>
         {facts}
@@ -464,7 +468,7 @@ def render_place(p, i):
      <div class="place-top"><figure class="place-plate">{card_picture}</figure><div class="place-card-copy"><p class="place-meta">{esc(p['area'])} · {esc(p['category'])}</p>
      <h3><span class="place-static-name">{title}</span><button class="place-link" type="button" data-place="{i}">{title}</button></h3>
      {quick}{glimpse}<p class="place-address place-static">{address}</p>{marker}</div></div>
-     <details><summary>停靠提示</summary>{short_paragraphs(p['detail'])}</details>
+     <details class="reading-drawer"><summary><span class="drawer-label">停靠提示</span></summary><div class="drawer-body">{short_paragraphs(p['detail'])}</div></details>
      <div class="place-nav-static">{external(target, '高德查找')}</div>
     </article>'''
 
@@ -491,6 +495,7 @@ def render_food(f, position):
     day = int(f['day'])
     index = f.get('stop') or next((i for i,s in enumerate(days[day - 1]['stops'],1) if s['tag'] == '餐饮'), None)
     food_target = f'day-{day}-stop-{index}' if index else f'day-{day}'
+    food_target_label = '看第 ' + str(day) + (' 天餐段' if index else ' 天行程')
     venue = f.get('place', FOOD_VENUES.get(name, ''))
     mapped = find_place(venue) if venue else None
     map_link = (f'<a href="#trip-points" class="interactive" data-poi-target="{mapped}">在地图看</a>'
@@ -508,7 +513,7 @@ def render_food(f, position):
        {external(f['source'], '餐食资料') if f.get('source') else ''}</div>
       </div>
      </details>
-     <div class="dish-actions"><a class="quiet-link" href="#{food_target}">打开当天餐段</a>
+     <div class="dish-actions"><a class="quiet-link" href="#{food_target}">{food_target_label}</a>
       {place_action(venue, display_venue) if display_venue else ''}</div>
      </div></article>'''
 
@@ -708,7 +713,7 @@ def write_hosted_assets(host):
 
 
 doc = {
-    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css', 'controls.css'),
+    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css', 'controls.css', 'guide-index.css'),
     'FONTLICENSES': '\n\n'.join('\n'.join(line.rstrip() for line in path.read_text().splitlines())
                               for path in sorted((SOURCE / 'fonts').glob('*-OFL.txt'))),
     'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('interaction.js', 'atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js', 'clock.js')),
@@ -721,7 +726,7 @@ doc = {
     'OVERVIEW': ''.join(f'<li><a href="#day-{d["id"]}">{esc(d["short"])}</a><span>{esc(place)}</span></li>' for d,place in zip(days,NIGHT_STOPS)),
     'DAYNAV': ''.join(f'<a href="#day-{d["id"]}" data-day="{d["id"]}"><span class="day-num">{d["id"]:02}</span><span>{esc(d["short"])}</span></a>' for d in days),
     'DAYS': ''.join(map(render_day, days)),
-    'DAYOPTIONS': ''.join(f'<option value="{d["id"]}">第 {d["id"]} 天</option>' for d in days),
+    'DAYOPTIONS': ''.join(f'<button type="button" data-option="{d["id"]}" data-label="第 {d["id"]} 天"><span>第 {d["id"]} 天</span><small>{esc(d["short"])}</small></button>' for d in days),
     'ATLAS': render_atlas(),
     'MAPCREDITS': '<span class="map-credits"><span>插画底图</span>' + external(maps['credits']['data'], '© OpenStreetMap') + external(maps['credits']['terrain'], '高程数据') + '</span>',
     'PLACES': render_place_shelves(),

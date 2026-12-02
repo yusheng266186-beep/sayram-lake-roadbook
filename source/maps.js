@@ -699,6 +699,14 @@
         zoomTo(Math.min(maxZoom(),Math.max(1,level)),at);
       },
       zoomLevel:()=>view.zoom,
+      readView:()=>({...view,panning:stage.classList.contains('touch-panning')}),
+      restoreView(saved) {
+        if (view.zoom!==saved.zoom || view.x!==saved.x || view.y!==saved.y) {
+          cancelAnimationFrame(tween);
+          applyView(saved.zoom,saved.x,saved.y);
+        }
+        if (stage.classList.contains('touch-panning')!==saved.panning) setTouchPan(saved.panning);
+      },
       invalidate:schedule,
     };
   }

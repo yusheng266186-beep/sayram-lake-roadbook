@@ -69,12 +69,36 @@
     }
   }
 
+  function setChoiceFocus(group, chosen) {
+    for (const button of all(':scope > button',group)) button.tabIndex = button===chosen ? 0 : -1;
+  }
+
+  function bindChoiceKeys(group) {
+    group.addEventListener('keydown',event=>{
+      const buttons = all(':scope > button',group);
+      const index = buttons.indexOf(event.target);
+      if (index<0) return;
+      const columns = parseInt(getComputedStyle(group).getPropertyValue('--choice-columns'),10) || 1;
+      const moves = {ArrowLeft:index-1,ArrowRight:index+1,ArrowUp:index-columns,ArrowDown:index+columns,Home:0,End:buttons.length-1};
+      if (!(event.key in moves)) return;
+      event.preventDefault();
+      const target = buttons[Math.min(buttons.length-1,Math.max(0,moves[event.key]))];
+      setChoiceFocus(group,target);
+      target.focus({preventScroll:true});
+      const panel=group.closest('.guide-panel');
+      const bounds=panel.getBoundingClientRect();
+      const item=target.getBoundingClientRect();
+      if (item.top<bounds.top+10) panel.scrollTop-=bounds.top+10-item.top;
+      else if (item.bottom>bounds.bottom-10) panel.scrollTop+=item.bottom-bounds.bottom+10;
+    });
+  }
+
   function initializeInteraction() {
     document.addEventListener('click', event => {
       const summary = event.target.closest('summary');
       if (!summary || event.target.closest('a, button, input, select') || event.defaultPrevented) return;
       const drawer = summary.parentElement;
-      if (!drawer.matches('.reading-drawer,.timeline details,.place-stack,.alternate,.prep-step details,.food-pairing')) return;
+      if (!drawer.matches('.reading-drawer,.timeline details,.place-stack,.alternate,.food-pairing')) return;
       const body = summary.nextElementSibling;
       if (!body || body.nextElementSibling) return;
       event.preventDefault();
