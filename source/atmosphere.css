@@ -69,6 +69,76 @@
 
 #lake.scene-host {--scene-center: 50% 53%}
 
+.route-stops {
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(160deg,#d9e6df,#f4ecdb 90%);
+}
+.route-stops.scene-host {
+  --scene-center:50% 55%;
+  --scene-sheet:#ecf1e467;
+  --scene-margin:#e8ebdc63;
+}
+.route-stops .scene-field::after {
+  background:linear-gradient(180deg,#e2ebe09c,transparent 24%,#e7eee329 72%,#e8eee5f0),
+    linear-gradient(90deg,var(--scene-margin),var(--scene-sheet) 22%,var(--scene-sheet) 79%,var(--scene-margin));
+}
+.route-tape {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.48rem clamp(.62rem,1.7vw,1.32rem);
+  padding-block:.94rem 1.32rem;
+}
+.route-tape-label {
+  grid-column:1 / -1;
+  color:#294a42;
+  font-size:.82rem;
+  letter-spacing:.1em;
+  font-weight:460;
+}
+.route-tape a {
+  display:grid;
+  grid-template-columns:.68rem minmax(0,1fr) .48rem;
+  grid-template-rows:auto auto;
+  align-items:center;
+  align-content:center;
+  gap:.16rem clamp(.44rem,1.14vw,.86rem);
+  min-height:72px;
+  padding:.61rem clamp(.62rem,1.45vw,1.14rem);
+  color:#204740;
+  border:1px solid #56796b6b;
+  border-radius:11px;
+  background:linear-gradient(135deg,#fff9e999,#f1f3e566);
+  box-shadow:inset 0 1px #fff8dc65,0 5px 15px #2a4c3a19;
+  backdrop-filter:blur(4px);
+  transition:background-color .22s ease,border-color .22s ease,transform .22s var(--ease);
+}
+.route-tape a:is(:hover,:focus-visible) {border-color:#648471;background-color:#fff6dc59}
+.route-tape a:active {transform:translateY(1px);background-color:#fff6dc75}
+.route-tape a:focus-visible {outline-offset:2px}
+.route-tape a::after {
+  content:"";
+  grid-area:1 / 3 / span 2;
+  width:.41rem;
+  height:.41rem;
+  border:solid #36584d;
+  border-width:1px 1px 0 0;
+  transform:rotate(45deg);
+}
+.route-tape .station {
+  grid-area:1 / 1 / span 2;
+  width:7px;
+  height:7px;
+  margin-inline-start:2px;
+  border-radius:50%;
+  background:#416c63;
+  box-shadow:0 0 0 3px #edf4e3b5;
+}
+.route-tape strong {grid-area:1 / 2;text-wrap:balance}
+.route-tape .station-copy {grid-area:2 / 2;color:#354f45}
+.station-copy > span {display:inline-block;white-space:nowrap}
+.station-copy > span + span::before {content:"·";margin-inline:.06rem .25rem}
+
 @media (min-width: 1000px) {
   :is(#directory, #itinerary) > .scene-backdrop {
     -webkit-mask-image: linear-gradient(90deg, transparent, black 1.25rem, black calc(100% - 1.25rem), transparent);

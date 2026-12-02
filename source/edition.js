@@ -30,8 +30,8 @@
       item.tabIndex = -1;
       item.addEventListener('click', () => {
         select.selectedIndex = index;
-        select.dispatchEvent(new Event('change',{bubbles:true}));
         close(true);
+        select.dispatchEvent(new Event('change',{bubbles:true}));
       });
       popup.append(item);
       return item;
@@ -109,14 +109,21 @@
           keepVisible(choices[move[event.key]]);
         } else if (event.key.length === 1 && !event.altKey && !event.metaKey && !event.ctrlKey && event.key !== ' ') {
           const match = choices.find(item => item.textContent.startsWith(event.key));
-          if (match) match.focus();
+          if (match) {
+            match.focus({preventScroll:true});
+            keepVisible(match);
+          }
         }
       }
     });
     field.addEventListener('focusout', event => {
       if (event.relatedTarget && !field.contains(event.relatedTarget)) close(false);
     });
-    label.addEventListener('click', event => { event.preventDefault(); trigger.focus(); });
+    label.addEventListener('click', event => {
+      event.preventDefault();
+      trigger.focus({preventScroll:true});
+      trigger.click();
+    });
     select.addEventListener('change',sync);
     select.classList.add('native-select-enhanced');
     menus.set(select,{close,sync,field,refreshPosition});
@@ -219,12 +226,8 @@
       input.value = keys[next];
       update();
     });
-    one('[data-slider-open]',scrub).addEventListener('click', () => {
-      const stop = stops[chosen];
-      if (location.hash !== '#' + stop.id) history.pushState(null,'','#' + stop.id);
-      goToHash('#' + stop.id,true);
-      one('summary',stop).focus({preventScroll:true});
-    });
+    const openStop = one('[data-slider-open]',scrub);
+    openStop.addEventListener('click',()=>navigateGuide('#'+stops[chosen].id,{opener:openStop,keepVisible:true}));
     const expand = one('[data-open-day]',day);
     function readExpanded() {
       const open = stops.every(stop => stop.open);
@@ -233,7 +236,7 @@
     }
     expand.addEventListener('click', () => {
       const open = !stops.every(stop => stop.open);
-      stops.forEach(stop => {stop.open = open;});
+      holdGuideView(expand,()=>stops.forEach(stop=>settleDrawer(stop,open)));
       readExpanded();
     });
     for (const stop of stops) {
@@ -249,14 +252,20 @@
 
   const stayButtons = all('[data-stay]');
   const stayCards = all('[data-stay-card]');
+  let currentStay=0;
   function showStay(index,animate=true) {
     const active=stayCards[index];
+    const changed=index!==currentStay;
+    currentStay=index;
     toggleChoices(stayButtons,'stay',String(index));
     for (const card of stayCards) card.classList.toggle('is-current',card===active);
     sceneAt('#stay',active.dataset.stayScene);
-    if (animate) gently(active,[{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
+    if (animate && changed) gently(active,[{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
   }
-  for (const button of stayButtons) button.addEventListener('click',()=>showStay(Number(button.dataset.stay)));
+  for (const button of stayButtons) button.addEventListener('click',()=>{
+    showStay(Number(button.dataset.stay));
+    rememberReading();
+  });
   showStay(0,false);
 
   const returnTabs = all('[data-return-tab]');
@@ -279,13 +288,9 @@
       event.preventDefault();
       const target = Math.max(0,Math.min(returnTabs.length-1,next));
       showReturnStop(target);
-      returnTabs[target].focus();
+      returnTabs[target].focus({preventScroll:true});
     });
   }
-  byId('return-reset').addEventListener('click', () => {
-    byId('return-form').reset();
-    calculate(true);
-  });
 
   function placeGallery(place) {
     const slides = (place.gallery || []).filter(([image]) => imageSource(image));

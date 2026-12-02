@@ -26,7 +26,7 @@
   let pointPage=0;
   let pointScope=null;
   let quickSelection=null;
-  let pointStageVisible=!('IntersectionObserver' in window);
+  const quickAreas = new Set();
 
   function within(p,box) {return p[0]>=box[0] && p[0]<=box[2] && p[1]>=box[1] && p[1]<=box[3];}
   function placedIn(place,region) {
@@ -41,7 +41,7 @@
 
   function updatePointQuick(animate=false) {
     const wasHidden=pointQuick.hidden;
-    pointQuick.hidden=!(quickSelection && pointStageVisible && phoneLayout.matches);
+    pointQuick.hidden=!(quickSelection && (quickAreas.size || !('IntersectionObserver' in window)) && phoneLayout.matches);
     if (!pointQuick.hidden && (wasHidden || animate)) {
       gently(pointQuick,[{opacity:.4,transform:'translateY(10px)'},{opacity:1,transform:'none'}],215);
     }
@@ -79,11 +79,15 @@
       if (margin===area) return;
       margin=area;
       observer?.disconnect();
-      observer=new IntersectionObserver(([entry])=>{
-        pointStageVisible=entry.isIntersecting && entry.intersectionRatio>=.18;
+      observer=new IntersectionObserver(entries=>{
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio>=.18) quickAreas.add(entry.target);
+          else quickAreas.delete(entry.target);
+        }
         updatePointQuick();
       },{rootMargin:margin,threshold:[0,.18]});
       observer.observe(pointStage);
+      observer.observe(pointLandmarks);
     };
     watchStage();
     if ('ResizeObserver' in window) {
@@ -95,7 +99,8 @@
   phoneLayout.addEventListener('change',()=>updatePointQuick());
   pointQuickAction.addEventListener('click',()=>{
     if (!Number.isInteger(quickSelection?.index)) {
-      pointSelected.scrollIntoView({block:'start',behavior:'smooth'});
+      alignGuide(pointSelected,true,true);
+      focusDestination(pointSelected);
     }
   });
   byId('point-quick-close').addEventListener('click',()=>{
@@ -146,7 +151,7 @@
         pin.title=cluster ? markerAria(entries) : anchor.place.title;
         pin.addEventListener('click',()=> {
           const target=pin.geoGroup;
-          if (target.entries.length===1) selectPlacePoint(target.entries[0].index,false,true);
+          if (target.entries.length===1) selectPlacePoint(target.entries[0].index);
           else if (pin.currentZoom<5.9) {
             geoScale.focus(target.coord,Math.min(6,pin.currentZoom*1.62));
             showPointGroup(target.entries);
@@ -180,11 +185,16 @@
     return {labels,obstacles};
   }
 
-  function pointChoice(index, label, className) {
+  function pointChoice(index, label, className, opensDetails=false) {
     const button=htmlNode('button',label,className);
     button.type='button';
     button.dataset.mapList=index;
-    button.addEventListener('click',()=>selectPlacePoint(index,true,true));
+    if (opensDetails) button.dataset.place=index;
+    button.addEventListener('click',()=>{
+      const anchor = pointSelected.contains(button) ? pointSelected : button;
+      holdGuideView(anchor,()=>selectPlacePoint(index,true));
+      if (!button.isConnected) focusDestination(pointSelected);
+    });
     return button;
   }
   function presentPoint(view, key, caption, ...body) {
@@ -218,7 +228,6 @@
       if (list.length>3) {
         const more=htmlNode('a','查看地点清单','small-action');
         more.href='#point-list-drawer';
-        more.addEventListener('click',()=>{byId('point-list-drawer').open=true;});
         actions.append(more);
       }
     } else if (list.length) {
@@ -260,15 +269,9 @@
     updatePointRows(null);
     showPointQuick({name:'附近 '+entries.length+' 处地点',meta:'地图聚合点'});
     animatePointDetails();
-    revealPointPreview();
   }
   function directoryPointType(category) {
     return pointKinds.some(v=>v.value===category);
-  }
-  function revealPointPreview() {
-    if (phoneLayout.matches && !pointStageVisible) {
-      pointStage.scrollIntoView({block:'center',behavior:'smooth'});
-    }
   }
   function showPointPage(page) {
     const rows=Array.from(pointList.children);
@@ -300,7 +303,7 @@
     }
     geoScale.invalidate();
   }
-  function selectPlacePoint(index,center=false,reveal=false) {
+  function selectPlacePoint(index,center=false) {
     const place=guide.places[index];
     if (!place?.coordinate) return;
     const changed=poiSelected!==index;
@@ -317,25 +320,28 @@
     const source=externalLink(place.coordinate.source,'位置来源');
     links.append(externalLink(placeNavigationURL(place),'导航'),button,source);
     presentPoint('place',place.image,place.artCaption,meta,name,htmlNode('p',summary,'point-note'),details,links);
-    if (reveal || center || quickSelection) {
+    if (center || quickSelection || changed) {
       showPointQuick({index,name:place.title});
     }
-    if (changed || reveal) animatePointDetails();
+    if (changed) animatePointDetails();
     updatePointRows(index);
     if (center) {
       const coords=pointCoords(place.coordinate,guide.maps[pointRegion]);
       if (within(coords,[0,0,1,1])) geoScale.focus(coords,Math.max(geoScale.zoomLevel(),pointRegion==='ili'?2.1:1.55));
     }
-    if (reveal) revealPointPreview();
   }
   function animatePointDetails() {
     gently(pointSelected,[{opacity:.72,transform:'translateY(6px)'},{opacity:1,transform:'none'}],230);
   }
+  function syncPointDirectoryLink() {
+    if (history.state?.guideDialog) return;
+    const toDirectory=one('.section-head [data-points-directory]',pointSection);
+    toDirectory.textContent=history.state?.guideReturn==='directory' ? (pointScope ? '返回图鉴筛选' : '返回地点图鉴')
+      : !pointScope && pointRegion==='ili' && pointKinds.every(input=>input.checked) ? '查地点图鉴' : '查当前地图地点';
+  }
   function showPointResults() {
     const list=pointListEntries();
-    const toDirectory=one('.section-head [data-points-directory]',pointSection);
-    toDirectory.textContent=pointScope ? '返回图鉴筛选'
-      : pointRegion==='ili' && pointKinds.every(input=>input.checked) ? '查地点图鉴' : '查当前地图地点';
+    syncPointDirectoryLink();
     byId('point-scope').hidden=!pointScope;
     if (pointScope) {
       const mapped=[...pointScope.indices].filter(index=>placedIn(guide.places[index],'ili')).length;
@@ -357,7 +363,7 @@
     if (artObserver) all('img[data-art]',pointList).forEach(img=>artObserver.unobserve(img));
     pointList.replaceChildren(...list.map(({place,index})=>{
       const row=htmlNode('li');
-      const button=pointChoice(index,'','point-list-button');
+      const button=pointChoice(index,'','point-list-button',true);
       const thumb=htmlNode('span','','point-list-thumb');
       if (imageSource(place.image)) {
         thumb.append(artNode(place.image,'',true,'thumb'));
@@ -394,8 +400,7 @@
     if (placed.length===1) selectPlacePoint(placed[0],true);
   }
   function sendPointScopeToDirectory() {
-    if (pointScope) return;
-    if (pointRegion==='ili' && pointKinds.every(input=>input.checked)) {
+    if (!pointScope && pointRegion==='ili' && pointKinds.every(input=>input.checked)) {
       resetPlaces();
       return;
     }
@@ -416,25 +421,22 @@
   });
   showPointResults();
 
-  function locateAtlasPlace(index,scroll=true) {
+  function locateAtlasPlace(index,opener) {
     const place=guide.places[index];
     if (!place || !directoryPointType(place.category) || !placedIn(place,'ili')) return;
     const target={'赛里木湖':'lake',霍城:'huocheng',伊宁:'yining',特克斯:'tekes'}[place.area] || 'ili';
     const inside=key=>placedIn(place,key);
     const region=inside(target) ? target : inside('lake') ? 'lake' : 'ili';
-    if (pointScope && !pointScope.indices.has(index)) {
-      pointScope=null;
-      for (const input of pointKinds) input.checked=true;
-    }
-    const option=pointKinds.find(input=>input.value===place.category);
-    option.checked=true;
-    if (pointRegion!==region) choosePointRegion(region);
-    else showPointResults();
-    selectPlacePoint(index,true);
-    if (scroll) {
-      if (location.hash !== '#trip-points') history.pushState(null,'','#trip-points');
-      goToHash('#trip-points',true);
-      byId('point-title').tabIndex=-1;
-      byId('point-title').focus({preventScroll:true});
-    }
+    navigateGuide('#trip-points',{
+      opener,destination:one('.map-topline',pointSection),prepare:()=>{
+        if (pointScope && !pointScope.indices.has(index)) {
+          pointScope=null;
+          for (const input of pointKinds) input.checked=true;
+        }
+        pointKinds.find(input=>input.value===place.category).checked=true;
+        if (pointRegion!==region) choosePointRegion(region);
+        else showPointResults();
+        selectPlacePoint(index,true);
+      },
+    });
   }

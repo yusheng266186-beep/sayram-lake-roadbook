@@ -1,4 +1,5 @@
   const motionByElement = new WeakMap();
+  const drawerMotions = new WeakMap();
 
   function gently(element, frames, duration = 260) {
     if (!element) return;
@@ -45,8 +46,30 @@
     for (const name of ['pointerup','pointercancel','lostpointercapture']) target.addEventListener(name,finish);
   }
 
+  function settleDrawer(drawer, opening) {
+    const summary = drawer.firstElementChild;
+    drawerMotions.get(drawer)?.animation.cancel();
+    drawerMotions.delete(drawer);
+    drawer.open = opening;
+    if (summary.nextElementSibling) summary.nextElementSibling.inert = false;
+    summary.removeAttribute('aria-expanded');
+    drawer.classList.remove('drawer-in-flight','is-closing');
+  }
+
+  function openGuideDrawer(drawer) {
+    if (!drawer.open || drawerMotions.has(drawer)) settleDrawer(drawer,true);
+  }
+
+  function holdGuideView(anchor, update) {
+    const before = anchor.getBoundingClientRect().top;
+    update();
+    const after = anchor.getBoundingClientRect().top;
+    if (before>=-anchor.offsetHeight && before<innerHeight && Math.abs(after-before)>1) {
+      window.scrollBy({top:after-before,behavior:'instant'});
+    }
+  }
+
   function initializeInteraction() {
-    const inFlight = new WeakMap();
     document.addEventListener('click', event => {
       const summary = event.target.closest('summary');
       if (!summary || event.target.closest('a, button, input, select') || event.defaultPrevented) return;
@@ -55,7 +78,7 @@
       const body = summary.nextElementSibling;
       if (!body || body.nextElementSibling) return;
       event.preventDefault();
-      const running = inFlight.get(drawer);
+      const running = drawerMotions.get(drawer);
       const opening = running ? !running.opening : !drawer.open;
       const initialHeight = drawer.getBoundingClientRect().height;
       running?.animation.cancel();
@@ -72,14 +95,9 @@
         {duration:opening?245:205,easing:'cubic-bezier(.22,.72,.24,1)'},
       );
       const run = {animation,opening};
-      inFlight.set(drawer,run);
+      drawerMotions.set(drawer,run);
       animation.finished.then(() => {
-        if (inFlight.get(drawer)!==run) return;
-        drawer.open = opening;
-        body.inert = false;
-        summary.removeAttribute('aria-expanded');
-        drawer.classList.remove('drawer-in-flight','is-closing');
-        inFlight.delete(drawer);
+        if (drawerMotions.get(drawer)===run) settleDrawer(drawer,opening);
       }).catch(() => {});
     });
 

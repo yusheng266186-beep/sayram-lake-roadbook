@@ -211,7 +211,6 @@
   .return-grid #return-form .return-instructions {margin:0;font-size:.91rem}
   .return-grid #return-form .time-fields {gap:.53rem}
   .return-grid #return-form .time-fields label,.return-grid #return-form .time-results dt {font-weight:var(--closing-label-weight)}
-  .return-grid #return-form .time-fields input {margin-top:.24rem}
   .return-grid #return-form .time-results {
     gap:.53rem;
     margin:0;

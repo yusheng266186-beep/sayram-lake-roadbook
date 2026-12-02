@@ -42,7 +42,7 @@ strong,b {font-weight:530}
 .hero-credit {font-size:.76rem;font-weight:430}
 .hero-actions :is(a,button) {font-size:.91rem;font-weight:520}
 .route-tape strong {font:450 clamp(1.1rem,2.25vw,1.61rem)/1.24 var(--songti);letter-spacing:.04em}
-.route-tape span:last-child {font-size:var(--meta-size);line-height:1.46}
+.route-tape .station-copy {font-size:var(--meta-size);line-height:1.46}
 
 .section-head h2,.sources>h2 {
   font:445 clamp(1.92rem,3.55vw,3.3rem)/1.24 var(--songti);
@@ -139,7 +139,7 @@ strong,b {font-weight:530}
   letter-spacing:.022em;
   font-weight:500;
 }
-.directory-tools :is(select,input[type=search]),.select-trigger,.time-fields input {font-size:1rem}
+.directory-tools :is(select,input[type=search]),.select-trigger {font-size:1rem}
 .select-popup :is(button,[role=option]) {font-size:.91rem;font-weight:445;line-height:1.45}
 .select-popup [aria-selected=true] {font-weight:550}
 

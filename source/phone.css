@@ -107,29 +107,23 @@
   .hero-credit {inset-inline-end:var(--phone-gutter);border-color:transparent;background:transparent;padding:.32rem 0 .32rem .5rem;gap:.4rem}
 
   .route-tape {
-    position:relative;
     grid-template-columns:minmax(0,1fr);
-    gap:0;
-    padding-block:1.25rem 1.18rem;
-    scroll-margin-block-start:-.65rem;
-    text-align:start;
+    gap:.38rem;
+    padding-block:.8rem 1.02rem;
   }
-  .route-tape-label {display:block;margin-block-end:.3rem;color:#586b62;font-size:var(--meta-size);letter-spacing:.11em}
+  .route-tape-label {margin-block-end:.07rem;font-size:var(--meta-size)}
   .route-tape a {
-    grid-template-columns:.95rem minmax(3.5rem,.7fr) minmax(0,1fr) .45rem;
-    align-items:center;
-    justify-items:start;
-    gap:.62rem;
-    min-height:46px;
-    padding:.36rem .24rem;
-    border-radius:5px;
+    grid-template-columns:.68rem auto minmax(0,1fr) .42rem;
+    grid-template-rows:auto;
+    gap:.55rem;
+    min-height:47px;
+    padding:.37rem .65rem;
+    border-radius:8px;
   }
-  .route-tape a + a {border-block-start:1px solid #a997773d}
-  .route-tape .station {width:7px;height:7px;margin:0;box-shadow:0 0 0 3px #dfe6d6;background:#426d68}
-  .route-tape a:not(:last-child)::after {content:none}
-  .route-tape a::before {grid-area:1 / 4;content:"";width:.37rem;height:.37rem;border:solid #617364;border-width:1px 1px 0 0;transform:rotate(45deg)}
+  .route-tape .station {grid-area:1 / 1}
+  .route-tape a::after {grid-area:1 / 4;width:.35rem;height:.35rem}
   .route-tape strong {font-size:clamp(1.04rem,4.2vw,1.38rem);font-weight:460;letter-spacing:.018em}
-  .route-tape a span:last-child {justify-self:end;font-size:var(--meta-size);text-align:end;text-wrap:pretty}
+  .route-tape .station-copy {grid-area:1 / 3;justify-self:end;text-align:end}
 
   /* Keep headings and their cards aligned on the same reading edge. */
   .journey .section {padding-block:var(--section-space)}
@@ -456,6 +450,11 @@
 }
 
 @media screen and (min-width:560px) and (max-width:1000px) and (orientation:landscape) and (max-height:500px) and (any-pointer:coarse) {
+  .route-tape {grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem .58rem}
+  .route-tape a {grid-template-columns:.68rem minmax(0,1fr) .42rem;grid-template-rows:repeat(2,auto);gap:.07rem .44rem;min-height:58px}
+  .route-tape .station {grid-area:1 / 1 / span 2}
+  .route-tape .station-copy {grid-area:2 / 2;justify-self:start;text-align:start}
+  .route-tape a::after {grid-area:1 / 3 / span 2}
   .day-spread {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"facts art" "plan plan"}
   .day-spread .day-photo img {height:100%}
   .day-plan .timeline summary {grid-template-columns:minmax(6.15rem,.28fr) minmax(0,1fr) 1rem}
@@ -470,6 +469,11 @@
   .js .food-spread .food.dish-spread {grid-template-columns:repeat(2,minmax(0,1fr))}
   .food-spread .dish-spread .food-photo img {height:100%;aspect-ratio:1.78}
   .point-quick {width:min(29rem,calc(100% - 2 * var(--phone-gutter)));margin-inline:auto}
+}
+
+@media screen and (min-width:560px) and (max-width:650px) and (orientation:landscape) and (max-height:500px) and (any-pointer:coarse) {
+  .route-tape .station-copy {display:grid;gap:.04rem;font-size:.75rem}
+  .station-copy > span + span::before {content:none}
 }
 
 @media screen and (min-width:721px) and (max-width:1000px) and (orientation:landscape) and (max-height:500px) and (any-pointer:coarse) {

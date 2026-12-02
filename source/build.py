@@ -403,12 +403,12 @@ def render_place_shelves():
          </summary>
          <div class="stack-sheet">
           <div class="stack-intro"><p>{esc(region['description'])}</p><a class="quiet-link" href="#day-{region['day']}">看第 {region['day']} 天</a></div>
-          <div class="directory-grid">{cards}{companion}</div>
           <nav class="stack-pager interactive" aria-label="{esc(label)}图册翻页">
            <button type="button" data-stack-step="-1" aria-label="上一页地点"><span aria-hidden="true">‹</span></button>
            <span data-stack-page role="status"></span>
            <button type="button" data-stack-step="1" aria-label="下一页地点"><span aria-hidden="true">›</span></button>
           </nav>
+          <div class="directory-grid">{cards}{companion}</div>
          </div>
         </details>''')
     assert sorted(accounted_for) == list(range(len(places))), 'Each place belongs to one shelf'
@@ -533,7 +533,8 @@ def render_stay(s, index):
         <p class="fine place-static">{esc(place['address'])}</p>
         <div class="links">{place_action(place['title'], '看图与地点')}{external(s[field+'Url'], '查房价')}</div>
         </div></article>''')
-    return f'''<article class="stay-card{' is-current' if index == 0 else ''}" data-stay-card="{index}" data-stay-scene="{esc(s['image'])}">
+    area = ('yining', 'lake', 'tekes')[index]
+    return f'''<article class="stay-card{' is-current' if index == 0 else ''}" id="stay-{area}" data-stay-card="{index}" data-stay-scene="{esc(s['image'])}">
      <div class="stay-overview"><div><p class="stay-days">{esc(s['days'])} · {esc(s['nights'])} 晚</p>
       <h3>{esc(s['title'])}</h3></div><p class="stay-price">{esc(s['range'])}</p></div>
      <div class="stay-picks">{"".join(choices)}</div>
@@ -710,7 +711,7 @@ doc = {
     'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css', 'controls.css'),
     'FONTLICENSES': '\n\n'.join('\n'.join(line.rstrip() for line in path.read_text().splitlines())
                               for path in sorted((SOURCE / 'fonts').glob('*-OFL.txt'))),
-    'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('interaction.js', 'atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js')),
+    'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('interaction.js', 'atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js', 'clock.js')),
     'TRIPFRAMES': render_route_days(),
     'ROUTETABS': '<button type="button" data-route-day="0" aria-pressed="true">全程</button>' + ''.join(f'<button type="button" data-route-day="{d["id"]}" aria-label="预览第 {d["id"]} 天 · {esc(d["short"])}" aria-pressed="false">{d["id"]:02}</button>' for d in days),
     'ALTERNATES': render_alternates(),

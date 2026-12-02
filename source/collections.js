@@ -36,7 +36,10 @@
   }
 
   function showStack(stack) {
-    for (const group of placeStacks) group.node.open=group===stack;
+    for (const group of placeStacks) {
+      if (group!==stack && group.node.open) settleDrawer(group.node,false);
+    }
+    if (!stack.node.open) openGuideDrawer(stack.node);
     for (const card of stack.matches.slice(stack.page*placesPerPage,(stack.page+1)*placesPerPage)) {
       revealArt(one('img',card));
     }
@@ -60,7 +63,7 @@
       });
       stack.page=0;
       stack.node.hidden=stack.matches.length===0;
-      if (stack.node.hidden) stack.node.open=false;
+      if (stack.node.hidden && stack.node.open) settleDrawer(stack.node,false);
       showStackPage(stack);
       shown+=stack.matches.length;
     }
@@ -97,6 +100,17 @@
     if (filter) filterPlaces();
   }
 
+  function syncDirectoryBack() {
+    if (history.state?.guideDialog) return;
+    const day=history.state?.guideDay;
+    const back=byId('directory-return');
+    back.hidden=!day;
+    if (day) {
+      back.href='#day-'+day;
+      back.textContent='回到第 '+day+' 天';
+    }
+  }
+
   function resetPlaces(day='',mapScope=null) {
     directoryMapScope=mapScope;
     const source=byId('directory-map-scope');
@@ -106,15 +120,9 @@
     placeKind.value='';
     placeDay.value=day;
     changeRegion('all',false);
-    for (const stack of placeStacks) stack.node.open=false;
+    for (const stack of placeStacks) if (stack.node.open) settleDrawer(stack.node,false);
     sceneAt('#directory',placeStacks[0].node.dataset.sceneKey);
     syncMenus();
-    const back=byId('directory-return');
-    back.hidden=!day;
-    if (day) {
-      back.href='#day-'+day;
-      back.textContent='回到第 '+day+' 天';
-    }
     filterPlaces();
   }
 
@@ -122,22 +130,14 @@
     stack.node.addEventListener('toggle',()=>{
       if (!stack.node.open || stack.node.hidden || printClosed.length) return;
       const summary=one('.stack-cover',stack.node);
-      const before=summary.getBoundingClientRect().top;
-      showStack(stack);
-      const y=summary.getBoundingClientRect().top;
-      if (before>=0 && before<innerHeight && y<0) {
-        summary.scrollIntoView({block:'start',behavior:'smooth'});
-      }
+      holdGuideView(summary,()=>showStack(stack));
     });
     for (const button of all('[data-stack-step]',stack.pager)) {
-      button.addEventListener('click',event=>{
+      button.addEventListener('click',()=>{
         if (button.getAttribute('aria-disabled')==='true') return;
         stack.page+=Number(button.dataset.stackStep);
         showStackPage(stack);
         gently(stack.grid,[{opacity:.56,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
-        if (event.detail && stack.grid.getBoundingClientRect().top<90) {
-          stack.grid.scrollIntoView({block:'start',behavior:'smooth'});
-        }
       });
     }
   }
@@ -159,7 +159,7 @@
   placeKind.addEventListener('change',filterPlaces);
   placeReset.addEventListener('click',()=>{
     resetPlaces();
-    placeSearch.focus({preventScroll:true});
+    regionButtons[0].focus({preventScroll:true});
   });
   regionButtons.forEach(button=>button.addEventListener('click',()=>changeRegion(button.dataset.region)));
 

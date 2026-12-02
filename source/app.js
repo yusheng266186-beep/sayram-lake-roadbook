@@ -98,7 +98,60 @@
     }
   }
 
-  function goToHash(hash, scroll) {
+  const readingPositions = new Map();
+  const dayStrip = one('.day-strip');
+  let entrySequence = 0;
+  let handledURL = location.href;
+
+  function writeGuideEntry(method, state, url = location.href) {
+    history[method]({...state,guideEntry:`${performance.timeOrigin}:${++entrySequence}`},'',url);
+    // WebKit gives a new entry its own scroll restoration setting.
+    history.scrollRestoration='manual';
+    handledURL = location.href;
+  }
+
+  function rememberReading(opener) {
+    const key = history.state?.guideEntry;
+    if (!key || location.href!==handledURL || history.state?.guideDialog || dialogs.some(dialog=>dialog.open)) return;
+    const node = opener || readingPositions.get(key)?.opener;
+    const offset = node?.isConnected && node.getClientRects().length ? node.getBoundingClientRect().top : null;
+    const inFlow = !node?.closest('.head,.day-strip,.point-quick,.skip,dialog');
+    readingPositions.set(key,{top:scrollY,day:readDay,stay:currentStay,opener:node,offset,inFlow});
+  }
+
+  function restoreReading(position) {
+    chooseDay(position.day);
+    if (position.stay>=0) showStay(position.stay,false);
+    const {opener,offset} = position;
+    const visible = opener?.isConnected && opener.getClientRects().length && Number.isFinite(offset);
+    const top = visible && position.inFlow ? scrollY + opener.getBoundingClientRect().top - offset : position.top;
+    if (visible && offset>=masthead.offsetHeight && offset<innerHeight) opener.focus({preventScroll:true});
+    window.scrollTo({top,behavior:'instant'});
+  }
+
+  function alignGuide(target, smooth = false, keepVisible = false) {
+    const from = scrollY;
+    const offset = masthead.offsetHeight + (target.closest('.day') ? dayStrip.offsetHeight : 0) + (target.id==='stops' ? 0 : 10);
+    const rect = target.getBoundingClientRect();
+    const dock = phoneLayout.matches ? one('.navigation',masthead).offsetHeight : 0;
+    if (keepVisible && rect.top>=offset-10 && rect.top<innerHeight-dock-75) return;
+    const top = target===document.body ? 0 : Math.max(0,Math.round(from+rect.top-offset));
+    if (Math.abs(top-from)<2) return;
+    const nearby = Math.abs(top-from) < innerHeight * 1.25;
+    window.scrollTo({top,behavior:smooth && nearby ? 'smooth' : 'instant'});
+  }
+
+  function focusDestination(target) {
+    const heading = target.matches('details') ? one('summary',target)
+      : byId(target.getAttribute('aria-labelledby')) || one('h2,h3,h4',target) || target;
+    if (!heading.matches('summary')) {
+      heading.classList.add('guide-focus-target');
+      if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+    }
+    heading.focus({preventScroll:true});
+  }
+
+  function goToHash(hash, {smooth=false, focus=false, keepVisible=false, destination=null} = {}) {
     const name = hash.slice(1);
     byId('toast').classList.remove('show');
     if (name.startsWith('place-')) {
@@ -108,28 +161,45 @@
       const previous=state?.guideDialog==='image-dialog' ? state.placeReturnHash : state?.returnHash;
       const background=typeof previous==='string' && !previous.startsWith('#place-') ? previous : '#directory';
       if (index===undefined) {
-        history.replaceState(null,'','#directory');
-        goToHash('#directory',scroll);
+        writeGuideEntry('replaceState',{},'#directory');
+        goToHash('#directory',{smooth,focus});
       } else if (!dialog.open || dialog.shareHash!==hash) {
-        goToHash(background || '#top',scroll);
-        showPlace(index,byId('directory-title'),background);
+        const position = readingPositions.get(state?.returnEntry);
+        if (position) restoreReading(position);
+        else goToHash(background || '#top');
+        showPlace(index,position?.opener?.isConnected ? position.opener : byId('directory-title'),background);
       }
       return;
     }
+    let target = byId(name || 'top');
     const day = /^day-([1-8])(?:-stop-\d+|-group-\d+|-schedule)?$/.exec(name);
     if (day) {
-      chooseDay(Number(day[1]), scroll, true);
+      chooseDay(Number(day[1]), smooth, true);
       updateNav('itinerary');
-      const target = byId(name);
-      for (let drawer=target?.closest('details');drawer;drawer=drawer.parentElement.closest('details')) {
-        drawer.open=true;
+    } else {
+      const anchorNav = {route:'itinerary',lake:'itinerary',directory:'trip-points',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep','save-guide':'prep','point-list-drawer':'trip-points'};
+      if (target?.hasAttribute('data-stay-card')) {
+        showStay(Number(target.dataset.stayCard),smooth);
+        target = byId('stay');
       }
-      if (scroll) target?.scrollIntoView({block:'start',behavior:'instant'});
-      return;
+      updateNav(anchorNav[target?.id] || name);
     }
-    const anchorNav = {route:'itinerary',lake:'itinerary',directory:'trip-points',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep','save-guide':'prep'};
-    updateNav(anchorNav[name] || name);
-    if (scroll) byId(name)?.scrollIntoView({block:'start',behavior:'instant'});
+    for (let drawer=target?.closest('details');drawer;drawer=drawer.parentElement.closest('details')) openGuideDrawer(drawer);
+    if (!target) return;
+    if (focus && target!==document.body) focusDestination(destination || target);
+    alignGuide(destination || target,smooth,keepVisible);
+  }
+
+  function navigateGuide(hash, {opener, prepare, destination, context, keepVisible = false} = {}) {
+    if (location.hash!==hash || context) {
+      rememberReading(opener);
+      writeGuideEntry('pushState',context || {},hash);
+    }
+    prepare?.();
+    syncDirectoryBack();
+    syncPointDirectoryLink();
+    goToHash(hash,{smooth:true,focus:!keepVisible,keepVisible,destination});
+    rememberReading();
   }
 
   function linkFromClick(event, link) {
@@ -138,8 +208,8 @@
 
   const dialogs = all('dialog');
   let dismissedDialog;
-  let skipRestoredHash=null;
   const dialogAnimations = new WeakMap();
+  const historyClosedDialogs = new WeakSet();
   function dismissDialog(dialog) {
     if (!dialog.open || dialogAnimations.has(dialog)) return;
     const mobile = phoneLayout.matches;
@@ -158,34 +228,42 @@
       event.preventDefault();
       dismissDialog(dialog);
     });
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
+    function onBackdrop(event) {
       const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dismissDialog(dialog);
+      return event.target===dialog && (event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom);
+    }
+    let backdropPress = false;
+    dialog.addEventListener('pointerdown',event=>{backdropPress=onBackdrop(event);});
+    dialog.addEventListener('click',event=>{
+      if (backdropPress && onBackdrop(event)) dismissDialog(dialog);
+      backdropPress=false;
     });
     dialog.addEventListener('close', () => {
       dialogAnimations.get(dialog)?.cancel();
       dialogAnimations.delete(dialog);
+      if (historyClosedDialogs.delete(dialog)) return;
       if (history.state?.guideDialog === dialog.id) {
         dismissedDialog = dialog;
         history.back();
       } else {
-        if (dialog.shareHash===location.hash) history.replaceState(null,'',dialog.openedHash || '#directory');
+        if (dialog.shareHash===location.hash) writeGuideEntry('replaceState',{},dialog.openedHash || '#directory');
         restoreDialogFocus(dialog);
       }
     });
   }
 
   function restoreDialogFocus(dialog) {
+    const url = location.href;
     requestAnimationFrame(() => {
+      if (location.href!==url || dialog.open) return;
       if (Number.isInteger(dialog.mapTarget)) {
         const index=dialog.mapTarget;
         dialog.mapTarget=null;
-        locateAtlasPlace(index);
+        locateAtlasPlace(index,dialog.openedBy);
         return;
       }
       if (dialog.openedBy?.isConnected) dialog.openedBy.focus({preventScroll:true});
-      if (dialog.openedHash === location.hash && Number.isFinite(dialog.openedAt)) {
+      if (dialog.openedHash===location.hash && Number.isFinite(dialog.openedAt) && Math.abs(window.scrollY-dialog.openedAt)>1) {
         window.scrollTo({top:dialog.openedAt,behavior:'instant'});
       }
     });
@@ -402,21 +480,28 @@
   }
 
   function openDialog(dialog, opener, shareHash=null, background=null, data={}) {
+    const previous = history.state;
+    const push = location.hash!==shareHash && previous?.guideDialog!==dialog.id;
+    if (push) rememberReading(opener);
     dialog.openedBy = opener;
     dialog.openedHash = background ?? location.hash;
+    dialog.openedEntry = previous?.guideEntry;
     dialog.shareHash=shareHash;
     dialog.openedAt = window.scrollY;
     dialog.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
     if (shareHash) byId('place-modal-title').focus({preventScroll:true});
-    if (location.hash!==shareHash && history.state?.guideDialog!==dialog.id) {
-      history.pushState({guideDialog:dialog.id,returnHash:dialog.openedHash,...data},'',shareHash || location.href);
+    if (push) {
+      writeGuideEntry('pushState',{
+        guideDialog:dialog.id, returnHash:dialog.openedHash,
+        returnEntry:previous?.returnEntry || previous?.guideEntry, ...data,
+      },shareHash || location.href);
     }
   }
 
   document.addEventListener('click', event => {
     const target = event.target.closest('[data-place], [data-image], a[href^="#"]');
-    if (!linkFromClick(event, target)) return;
+    if (event.defaultPrevented || !linkFromClick(event, target)) return;
     if (target.hasAttribute('data-place')) {
       if (showPlace(Number(target.dataset.place), target)) event.preventDefault();
       return;
@@ -427,59 +512,83 @@
     }
     if (target.dataset.poiTarget !== undefined) {
       event.preventDefault();
-      locateAtlasPlace(Number(target.dataset.poiTarget));
+      locateAtlasPlace(Number(target.dataset.poiTarget),target);
       return;
     }
-    if (target.hasAttribute('data-directory-map')) setPointScope(directorySelection());
-    if (target.hasAttribute('data-points-directory')) sendPointScopeToDirectory();
-    if (target.dataset.filterDay) {
-      resetPlaces(target.dataset.filterDay);
-      byId('directory-return').href = '#'+(target.closest('.day')?.id || 'day-' + target.dataset.filterDay);
-    }
-    if (target.dataset.regionJump) {
-      resetPlaces();
-      changeRegion(target.dataset.regionJump);
-    }
-    if (!target.hash) return;
+    if (!target.hash || !byId(target.hash.slice(1))) return;
     event.preventDefault();
-    if (location.hash !== target.hash) history.pushState(null, '', target.hash);
-    goToHash(target.hash, true);
+    const returnTo = history.state?.guideReturn;
+    if ((target.id==='directory-return' && returnTo==='day') ||
+        (target.hasAttribute('data-points-directory') && returnTo==='directory')) {
+      history.back();
+      return;
+    }
+    const options = {opener:target,keepVisible:target.hasAttribute('data-day')};
+    if (target.hasAttribute('data-directory-map')) {
+      options.context={guideReturn:'directory'};
+      options.prepare=()=>setPointScope(directorySelection());
+    } else if (target.hasAttribute('data-points-directory')) {
+      options.prepare=sendPointScopeToDirectory;
+    }
+    if (target.dataset.filterDay) {
+      options.context={guideReturn:'day',guideDay:Number(target.dataset.filterDay)};
+      options.prepare=()=>resetPlaces(target.dataset.filterDay);
+    }
+    navigateGuide(target.hash,options);
   });
 
-  window.addEventListener('hashchange', event => {
-    const hash=new URL(event.newURL).hash;
-    if (hash===skipRestoredHash) {
-      skipRestoredHash=null;
-      return;
-    }
-    if (hash===location.hash) goToHash(hash,true);
-  });
-  window.addEventListener('popstate', () => {
+  function readGuideLocation() {
+    handledURL=location.href;
+    if (!history.state?.guideEntry) writeGuideEntry('replaceState',history.state || {});
+    syncDirectoryBack();
+    syncPointDirectoryLink();
     if (dismissedDialog) {
-      if (dismissedDialog.shareHash) skipRestoredHash=location.hash;
       restoreDialogFocus(dismissedDialog);
       dismissedDialog = null;
       return;
     }
     const state=history.state;
+    let closed;
+    for (const dialog of [...dialogs].reverse()) {
+      if (!dialog.open || state.guideDialog===dialog.id || (dialog.shareHash && dialog.shareHash===location.hash)) continue;
+      historyClosedDialogs.add(dialog);
+      dialog.mapTarget=null;
+      dialog.close();
+      if (!dialog.hasAttribute('data-local-dialog')) closed=dialog;
+    }
     if (state?.guideDialog==='image-dialog' && state.image) {
-      if (location.hash.startsWith('#place-') && !byId('place-dialog').open) {
-        goToHash(location.hash,true);
-      }
+      if (location.hash.startsWith('#place-')) goToHash(location.hash);
       const {key,caption}=state.image;
-      showImage(key,caption,document.activeElement);
+      const placeOpener=one('#place-dialog[open] .gallery-viewport .lightbox-button');
+      if (!byId('image-dialog').open) showImage(key,caption,placeOpener || document.activeElement);
       return;
     }
-    const open = dialogs.findLast(dialog => dialog.open);
-    if (open) {
-      open.close();
-      if (open.openedHash === location.hash) {
-        if (open.shareHash) skipRestoredHash=location.hash;
-        return;
-      }
+    if (closed?.id==='image-dialog' && byId('place-dialog').open) {
+      restoreDialogFocus(closed);
+      return;
     }
-    if (history.state?.guideDialog && !location.hash.startsWith('#place-')) history.replaceState(null, '', location.href);
-    goToHash(location.hash || '#top', true);
+    if (closed && closed.openedHash===location.hash && (!closed.openedEntry || closed.openedEntry===state.guideEntry)) {
+      restoreDialogFocus(closed);
+      return;
+    }
+    const position=readingPositions.get(state.guideEntry);
+    if (position && !location.hash.startsWith('#place-')) {
+      restoreReading(position);
+      updateReadingNav();
+    } else {
+      // Let the browser apply a newly opened URL fragment before placing its reading target.
+      requestAnimationFrame(()=>{
+        if (history.state?.guideEntry!==state.guideEntry) return;
+        goToHash(location.hash || '#top');
+        updateReadingNav();
+        rememberReading();
+      });
+    }
+  }
+
+  window.addEventListener('popstate',readGuideLocation);
+  window.addEventListener('hashchange',()=>{
+    if (location.href!==handledURL) readGuideLocation();
   });
 
   const sectionTrail = [
@@ -493,15 +602,19 @@
   function syncPhoneCover() {
     root.classList.toggle('phone-cover', phoneLayout.matches && cover.getBoundingClientRect().bottom > masthead.offsetHeight + 16);
   }
+  function updateReadingNav() {
+    syncPhoneCover();
+    const limit = Math.min(innerHeight * .35, 235);
+    const reached = sectionTrail.filter(([section]) => section.getBoundingClientRect().top <= limit);
+    updateNav(reached.length ? reached[reached.length - 1][1] : '');
+  }
   window.addEventListener('resize', syncPhoneCover, {passive:true});
   let navFrame = 0;
   window.addEventListener('scroll', () => {
     if (navFrame) return;
     navFrame = requestAnimationFrame(() => {
-      syncPhoneCover();
-      const limit = Math.min(innerHeight * .35, 235);
-      const reached = sectionTrail.filter(([section]) => section.getBoundingClientRect().top <= limit);
-      updateNav(reached.length ? reached[reached.length - 1][1] : '');
+      updateReadingNav();
+      rememberReading();
       navFrame = 0;
     });
   }, {passive:true});
@@ -645,6 +758,7 @@
   for (const link of all('[data-offline-download]')) link.hidden=!location.protocol.startsWith('http');
   chooseDay(lastDay || 1);
   initializeCollections();
+  sceneAt('.route-stops','daylake');
   sceneAt('#prep','lavender');
   showReturnStop(0,false);
   sceneAt('#sources','daylake');
@@ -652,5 +766,10 @@
   updateBudget(Number(one('.people input:checked').value));
   updateChecklist(false);
   calculate();
-  if (location.hash) requestAnimationFrame(() => goToHash(location.hash, true));
+  history.scrollRestoration='manual';
+  if (!history.state?.guideEntry) writeGuideEntry('replaceState',history.state || {});
+  requestAnimationFrame(()=>{
+    if (location.hash) readGuideLocation();
+    else rememberReading();
+  });
 })();

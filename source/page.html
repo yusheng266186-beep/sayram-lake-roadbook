@@ -37,12 +37,14 @@
  <a class="hero-scroll phone-only" href="#stops">沿途落脚</a>
  <button class="hero-credit image-open" type="button" data-image="cover" data-caption="赛里木湖 · 夏季湖岸插画">赛里木湖 · 旅行插画 <span aria-hidden="true">↗</span></button>
 </section>
-<nav class="route-tape shell" id="stops" aria-label="主要停留点">
- <p class="route-tape-label phone-only">三处落脚地</p>
- <a href="#directory" data-region-jump="yining"><span class="station"></span><strong>伊宁</strong><span>第 1、4、7 晚 · 进出伊犁</span></a>
- <a href="#lake"><span class="station"></span><strong>赛里木湖</strong><span>第 2–3 晚 · 东门外</span></a>
- <a href="#directory" data-region-jump="tekes"><span class="station"></span><strong>特克斯</strong><span>第 5–6 晚 · 喀拉峻</span></a>
-</nav>
+<div class="route-stops">
+ <nav class="route-tape shell" id="stops" aria-label="三处落脚地">
+  <p class="route-tape-label">三处落脚地</p>
+  <a href="#stay-yining"><span class="station" aria-hidden="true"></span><strong>伊宁</strong><span class="station-copy"><span>第 1、4、7 晚</span> <span>进出伊犁</span></span></a>
+  <a href="#stay-lake"><span class="station" aria-hidden="true"></span><strong>赛里木湖</strong><span class="station-copy"><span>第 2–3 晚</span> <span>东门外</span></span></a>
+  <a href="#stay-tekes"><span class="station" aria-hidden="true"></span><strong>特克斯</strong><span class="station-copy"><span>第 5–6 晚</span> <span>喀拉峻</span></span></a>
+ </nav>
+</div>
 <section class="journey" id="route" aria-labelledby="route-title"><div class="shell section">
  <div class="section-head"><div class="title-cluster">@@MARKROAD@@<div><h2 id="route-title">从自贡到伊犁河谷</h2><p class="route-basics"><span>首选 2027 年 6 月 20–27 日</span><span>在伊宁取还车</span><span>三处住宿</span></p></div></div><div class="point-hotlinks"><a class="quiet-link" href="#trip-points">打开地点地图</a><a class="quiet-link" href="#stay">看七晚住处</a></div></div>
  <div class="route-layout map-spread">
@@ -169,12 +171,13 @@
    </div>
    <details class="reading-drawer point-list-drawer" id="point-list-drawer">
     <summary><span class="drawer-label">当前片区地点</span><span id="point-count" class="drawer-meta" role="status"></span></summary>
-    <div class="drawer-body"><ul id="point-list" class="point-list" aria-label="当前地图地点"></ul>
+    <div class="drawer-body">
      <nav class="stack-pager point-pager" id="point-pager" aria-label="地图地点翻页" hidden>
       <button type="button" data-point-step="-1" aria-label="上一页地图地点"><span aria-hidden="true">‹</span></button>
       <span id="point-page" role="status"></span>
       <button type="button" data-point-step="1" aria-label="下一页地图地点"><span aria-hidden="true">›</span></button>
      </nav>
+     <ul id="point-list" class="point-list" aria-label="当前地图地点"></ul>
     </div>
    </details>
   </div>
@@ -301,8 +304,16 @@
      <div class="return-form-heading"><h3>用机票时刻倒推</h3><span>北京时间</span></div>
      <p class="return-instructions">填票面时刻，查最迟还车和最早接高铁的时间。</p>
      <div class="time-fields">
-      <div class="time-field"><label for="depart-time">伊宁起飞</label><div class="time-entry"><input id="depart-time" type="time" value="13:20" required><span class="time-glyph" aria-hidden="true"></span></div></div>
-      <div class="time-field"><label for="arrive-time">天府到港</label><div class="time-entry"><input id="arrive-time" type="time" value="17:10" required><span class="time-glyph" aria-hidden="true"></span></div></div>
+      <div class="time-field">
+       <label id="depart-clock-label" for="depart-clock">伊宁起飞</label>
+       <button class="time-trigger" id="depart-clock" type="button" data-time-field="depart-time" aria-haspopup="dialog" aria-controls="time-picker" aria-labelledby="depart-clock-label depart-clock-value"><span id="depart-clock-value" data-time-value>13:20</span><span class="time-glyph" aria-hidden="true"></span></button>
+       <input id="depart-time" type="hidden" value="13:20">
+      </div>
+      <div class="time-field">
+       <label id="arrive-clock-label" for="arrive-clock">天府到港</label>
+       <button class="time-trigger" id="arrive-clock" type="button" data-time-field="arrive-time" aria-haspopup="dialog" aria-controls="time-picker" aria-labelledby="arrive-clock-label arrive-clock-value"><span id="arrive-clock-value" data-time-value>17:10</span><span class="time-glyph" aria-hidden="true"></span></button>
+       <input id="arrive-time" type="hidden" value="17:10">
+      </div>
      </div>
      <dl class="time-results">
       <div><dt>最迟到还车点</dt><dd id="car-time">10:20</dd><dd class="time-interval">起飞前 3 小时</dd></div>
@@ -367,6 +378,19 @@
  <div id="place-modal-body"></div>
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-modal-title"><div class="dialog-head"><h2 id="image-modal-title"></h2><button class="dialog-close" type="button" aria-label="关闭大图">×</button></div><div id="image-modal-body"></div></dialog>
+<dialog id="time-picker" class="time-picker" aria-labelledby="clock-title" data-local-dialog>
+ <form class="clock-form" id="clock-form" novalidate>
+  <header class="clock-head"><div><p>北京时间 · 24 小时制</p><h2 id="clock-title" tabindex="-1" autofocus>选择时刻</h2></div><button class="dialog-close" type="button" aria-label="关闭时刻选择">×</button></header>
+  <div class="clock-parts">
+   <div class="clock-part"><label for="clock-hour">小时</label><div class="clock-stepper"><button type="button" data-clock-step="-60" aria-label="减少一小时">−</button><input id="clock-hour" type="text" inputmode="numeric" autocomplete="off" maxlength="2" aria-describedby="clock-error"><button type="button" data-clock-step="60" aria-label="增加一小时">＋</button></div></div>
+   <span class="clock-colon" aria-hidden="true">:</span>
+   <div class="clock-part"><label for="clock-minute">分钟</label><div class="clock-stepper"><button type="button" data-clock-step="-1" aria-label="减少一分钟">−</button><input id="clock-minute" type="text" inputmode="numeric" autocomplete="off" maxlength="2" aria-describedby="clock-error"><button type="button" data-clock-step="1" aria-label="增加一分钟">＋</button></div></div>
+  </div>
+  <div class="clock-presets" role="group" aria-label="常用分钟"><span aria-hidden="true">常用</span><button type="button" data-clock-minute="0">:00</button><button type="button" data-clock-minute="15">:15</button><button type="button" data-clock-minute="30">:30</button><button type="button" data-clock-minute="45">:45</button></div>
+  <p class="clock-error" id="clock-error" role="status" hidden></p>
+  <footer class="clock-actions"><button class="outline" id="clock-cancel" type="button">取消</button><button class="primary" type="submit">应用时刻</button></footer>
+ </form>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 <script id="guide-data" type="application/json">@@DATA@@</script>
 <script>@@SCRIPT@@</script>

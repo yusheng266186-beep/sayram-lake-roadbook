@@ -38,10 +38,6 @@ button:active:not(:disabled) {filter:brightness(.96)}
 .outline {background:#f6efe1;border-color:#a68e70;color:#473a2c}
 :where(.quiet-link,.small-action,.links a,.day-neighbors a,.plain-button,.foot-actions a):hover {background:#dfebde;border-color:#b2c4ad;color:#183e46}
 :where(a.small-action,.links a,.day-neighbors a,.quiet-link)::after {content:"";width:.34em;height:.34em;transform:rotate(-45deg);border-right:1px solid currentColor;border-bottom:1px solid currentColor;margin-inline-start:.58em}
-.route-tape {position:relative;isolation:isolate;padding-block:18px 22px}
-.route-tape a {border-radius:12px}
-.route-tape a:hover {background:#f1e8d5}
-.route-tape a:not(:last-child)::after {z-index:-1}
 .section-head {align-items:end}
 .title-cluster {align-items:center}
 .title-cluster .mark {border-radius:50%;padding:.1rem}
@@ -149,7 +145,7 @@ html.js .trip-frame:not(.is-current),html.js .region-card:not(.is-current),html.
 .region-card p {margin:.45rem 0 .65rem;font-size:.92rem;color:#2e5552}
 .region-card .links a {font-size:.8rem;min-height:36px}
 .directory-tools {position:relative;padding:12px 14px;background:#eee8da;border:1px solid #d8ccb2;border-radius:10px;gap:.58rem}
-.directory-tools input,.directory-tools select,.time-fields input {border:1px solid #acaa91;background:#fffbef;border-radius:6px;box-shadow:inset 0 1px 2px #7e684317}
+.directory-tools input,.directory-tools select {border:1px solid #acaa91;background:#fffbef;border-radius:6px;box-shadow:inset 0 1px 2px #7e684317}
 .directory-tools input::placeholder {color:#607674}
 .select-field {position:relative;min-width:106px}
 .select-field label {display:block;margin-bottom:1px}
@@ -234,7 +230,6 @@ dialog#place-dialog {width:min(670px,calc(100% - 26px));border-radius:13px;borde
 .ticket {border:1px solid #9cb5b6;border-inline:4px double #779892;border-radius:7px}
 .calculator {border-radius:8px}
 #return-reset {margin-top:.1rem}
-#return input[type=time] {min-height:46px;font-variant-numeric:tabular-nums}
 .booking input[type=checkbox] {appearance:none;width:18px;height:18px;min-width:18px;border-radius:4px;background:#fffaee;border:1px solid #9baa91;display:grid;place-content:center}
 .booking input[type=checkbox]:checked {background:#457861;border-color:#457861}
 .booking input[type=checkbox]::before {content:"";width:9px;height:5px;border:solid #fff5da;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0)}
