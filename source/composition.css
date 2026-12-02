@@ -52,7 +52,7 @@
       --scene-sheet-strength:77%;
     }
   }
-  :is(.journey,.lake-section,.point-atlas).scene-host {
+  :is(.route-intro,.lake-section,.point-atlas).scene-host {
     --scene-sheet:#edf0e5c9;
     --scene-edge:#e9ede4fa;
     --scene-margin:#e7ece087;

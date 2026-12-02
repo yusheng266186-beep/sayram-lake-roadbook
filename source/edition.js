@@ -81,7 +81,7 @@
     map.dataset.routeView = day ? 'day' : 'overview';
     byId('route-map-mode').textContent = day ? '第 ' + day + ' 天' : '新疆段全程';
     byId('route-legend-text').textContent = day === 3 ? '环湖参考路段' : day ? '当日自驾参考' : '新疆段自驾线路';
-    sceneAt('#route',chosen.dataset.routeScene);
+    sceneAt('.route-intro',chosen.dataset.routeScene);
     regionalMap.set(day-1,true);
   }
   routeInput.addEventListener('input', () => showRoute(Number(routeInput.value)));

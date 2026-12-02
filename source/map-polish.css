@@ -9,10 +9,13 @@
   --map-wash:#e2ebdf;
   --map-radius:12px;
   --map-gap:clamp(14px,2.25vw,31px);
+}
+:is(.route-intro,.lake-section,.point-atlas) {
   background:linear-gradient(120deg,#f2eddf,#e8eae0);
   border-block:1px solid #aa98764d;
 }
-:is(.journey,.lake-section,.point-atlas).scene-host {
+.route-intro {border-block-start:0}
+:is(.route-intro,.lake-section,.point-atlas).scene-host {
   --scene-sheet:#ebece0d0;
   --scene-edge:#eeeadefa;
   --scene-margin:#e7e9db57;

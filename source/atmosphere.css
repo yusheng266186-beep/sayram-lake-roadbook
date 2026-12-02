@@ -50,7 +50,7 @@
     linear-gradient(90deg, var(--scene-margin), var(--scene-sheet) 16%, var(--scene-sheet) 84%, var(--scene-margin));
 }
 
-:is(.journey, .point-atlas, #lake).scene-host {
+:is(.point-atlas, #lake).scene-host {
   --scene-sheet: #e9efe7bd;
   --scene-edge: #e8eee5f7;
   --scene-margin: #e8eee52b;
