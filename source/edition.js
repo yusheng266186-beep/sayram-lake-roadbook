@@ -232,11 +232,15 @@
 
   const stayButtons = all('[data-stay]');
   const stayCards = all('[data-stay-card]');
-  stayButtons.forEach(btn => btn.addEventListener('click', () => {
-    toggleChoices(stayButtons,'stay',btn.dataset.stay);
-    for (const card of stayCards) card.classList.toggle('is-current',card.dataset.stayCard === btn.dataset.stay);
-    gently(stayCards[Number(btn.dataset.stay)],[{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
-  }));
+  function showStay(index,animate=true) {
+    const active=stayCards[index];
+    toggleChoices(stayButtons,'stay',String(index));
+    for (const card of stayCards) card.classList.toggle('is-current',card===active);
+    sceneAt('#stay',active.dataset.stayScene);
+    if (animate) gently(active,[{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}]);
+  }
+  for (const button of stayButtons) button.addEventListener('click',()=>showStay(Number(button.dataset.stay)));
+  showStay(0,false);
 
   const returnTabs = all('[data-return-tab]');
   const returnStops = all('.return-stop');
@@ -304,7 +308,13 @@
       caption.textContent = title + ' · 旅行插画' + (slides.length > 1 ? ' · ' + (index+1) + '/' + slides.length : '');
       previous.disabled = index === 0;
       next.disabled = index === slides.length-1;
-      dots.forEach((d,i) => d.setAttribute('aria-pressed',String(i === index)));
+      const active=document.activeElement;
+      const first=Math.max(0,Math.min(index,slides.length-2));
+      dots.forEach((dot,i)=>{
+        dot.hidden=i<first||i>first+1;
+        dot.setAttribute('aria-pressed',String(i===index));
+      });
+      if (dots.includes(active) && active.hidden) dots[index].focus({preventScroll:true});
       if (animate && direction) gently(img,[
         {opacity:.58,transform:`translateX(${direction*19}px)`},{opacity:1,transform:'none'},
       ]);

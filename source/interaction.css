@@ -40,8 +40,6 @@
 .day-lead .day-actions .day-jump:hover {background:#214b49}
 .day-lead .day-kicker {font-size:.86rem}
 .day-lead .day-date {padding-inline-start:.56rem;border-inline-start:1px solid #a0907663;color:#36514a}
-.day-spread {align-items:start}
-.day-spread .day-photo img {height:auto}
 .day-at-a-glance .day-plan-head {padding-block-end:.1rem}
 .day-at-a-glance .day-glance dd {color:#2c5755}
 .day-at-a-glance .day-watch {
@@ -103,8 +101,6 @@
 #place-dialog[open] {scrollbar-color:#779589 #edf0e4}
 #place-dialog .gallery-viewport {border-radius:7px}
 .source-photo img {object-position:center 52%}
-.prep-grid,.return-grid {align-items:start}
-.js .return-grid #return-form {align-self:start}
 
 @media (pointer:coarse) {
   :is(.journey,.lake-section,.point-atlas) .geo-stage.is-zoomed {touch-action:pan-y}

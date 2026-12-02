@@ -181,6 +181,15 @@ def facts_panel(facts):
     ) + '</dl>'
 
 
+def day_endpoints(number, stops):
+    links = []
+    for offset, label in ((0, '首站'), (len(stops) - 1, '末站')):
+        stop = stops[offset]
+        links.append(f'''<a href="#day-{number}-stop-{offset + 1}">
+          <span>{label} <span>{esc(stop['time'])}</span></span><span>{esc(stop['title'])}</span></a>''')
+    return '<nav class="day-endpoints" aria-label="当天首站与末站">' + ''.join(links) + '</nav>'
+
+
 def sections_for_day(day, plan):
     details = []
     links = []
@@ -280,6 +289,8 @@ def render_day(d):
         <div class="day-plan-head"><h4>当天要点</h4><span>夜宿 · {esc(NIGHT_STOPS[number-1])}</span></div>
         {facts_panel(plan["facts"])}
         <p class="day-watch">{keep_place_names(plan['note'])}</p>
+        <p class="day-transit"><span>当天交通</span>{keep_place_names(d['transit'])}</p>
+        {day_endpoints(number, d['stops'])}
        </div>
        <div class="day-plan">
         <details class="reading-drawer day-schedule" id="day-{number}-schedule" open data-fold-on-load>
@@ -333,6 +344,13 @@ PLACE_SHELVES = {
     'transfer': ('往返接驳', ('自贡站', '成都天府国际机场', '伊犁伊宁国际机场', '天府机场站')),
 }
 
+PLACE_TRAVEL_LINKS = {
+    'yining': ('street', '#day-7', '伊宁回城日', '喀赞其、六星街和最后一晚的接驳安排。'),
+    'lake': ('cover', '#lake', '四段湖岸地图', '按东、北、西、南岸查入口和停靠建议。'),
+    'tekes': ('grass', '#day-6-schedule', '喀拉峻接驳安排', '从布拉克入园，按当天车次安排鲜花台和猎鹰台。'),
+    'transfer': ('flight', '#return-form', '机场换乘与试算', '按机票起降时间倒推还车和天府的接驳。'),
+}
+
 
 def render_place_shelves():
     shelves = []
@@ -350,8 +368,13 @@ def render_place_shelves():
         ]
         indices = list(dict.fromkeys(selected + area_cards))
         accounted_for += indices
-        previews = ''.join(picture(places[i]['image']) for i in selected[:3][::-1])
+        previews = ''.join(picture(places[i]['image']) for i in selected[:2])
         cards = ''.join(render_place(places[i], i) for i in indices)
+        image, href, title, note = PLACE_TRAVEL_LINKS[key]
+        companion = f'''<article class="place place-companion interactive" hidden>
+          <div class="place-top"><figure class="place-plate">{picture(image)}</figure>
+           <div class="place-card-copy"><p class="place-meta">同路可查</p><h3>{esc(title)}</h3>
+            <p class="place-glimpse">{esc(note)}</p><a class="map-door" href="{href}">查看安排</a></div></div></article>'''
         shelves.append(f'''<details class="place-stack" data-place-stack="{key}" data-scene-key="{esc(region['image'])}">
          <summary class="stack-cover">
           <span class="stack-photos" aria-hidden="true">{previews}</span>
@@ -360,7 +383,7 @@ def render_place_shelves():
          </summary>
          <div class="stack-sheet">
           <div class="stack-intro"><p>{esc(region['description'])}</p><a class="quiet-link" href="#day-{region['day']}">看第 {region['day']} 天</a></div>
-          <div class="directory-grid">{cards}</div>
+          <div class="directory-grid">{cards}{companion}</div>
           <nav class="stack-pager interactive" aria-label="{esc(label)}图册翻页">
            <button type="button" data-stack-step="-1" aria-label="上一页地点"><span aria-hidden="true">‹</span></button>
            <span data-stack-page role="status"></span>
@@ -388,9 +411,10 @@ def render_route_days():
 
 
 def render_alternates():
-    return ''.join(f'''<details class="alternate"><summary><span class="alternate-day">D{a['day']:02}</span><span>{esc(a['title'])}</span></summary>
+    return ''.join(f'''<details class="alternate"><summary><span class="alternate-day">第 {a['day']} 天</span><span>{esc(a['title'])}</span></summary>
     <div class="alternate-body"><p>{esc(a['trigger'])}</p><ol>{''.join(f'<li>{esc(step)}</li>' for step in a['steps'])}</ol>
-    <div class="links"><a href="#day-{a['day']}">回第 {a['day']} 天</a>{place_action(a['place'], '查替换地点')}</div></div></details>''' for a in editorial['alternates'])
+    <div class="links"><a href="#day-{a['day']}">回第 {a['day']} 天</a>{place_action(a['place'], '查替换地点')}</div></div></details>'''
+        for a in sorted(editorial['alternates'], key=lambda entry: entry['day']))
 
 
 def render_atlas():
@@ -412,9 +436,10 @@ def render_place(p, i):
     marker = (f'<a class="map-door interactive" href="#trip-points" data-poi-target="{i}">地图定位</a>'
               if p.get('coordinate') and p['category'] in ('景点','住宿','餐饮') else '')
     css_class = ' sight-card' if p['category'] == '景点' else ''
-    glimpse = f'<p class="place-glimpse">{esc(p["feature"])}</p>' if p.get('feature') else ''
+    lead = (p.get('feature') or p['detail']).partition('。')[0] + '。'
+    glimpse = f'<p class="place-glimpse">{esc(lead)}</p>'
     return f'''<article class="place{css_class}" data-place-card="{i}">
-     <div class="place-top"><figure class="place-plate">{card_picture}</figure><div><p class="place-meta">{esc(p['area'])} · {esc(p['category'])}</p>
+     <div class="place-top"><figure class="place-plate">{card_picture}</figure><div class="place-card-copy"><p class="place-meta">{esc(p['area'])} · {esc(p['category'])}</p>
      <h3><span class="place-static-name">{title}</span><button class="place-link" type="button" data-place="{i}">{title}</button></h3>
      {quick}{glimpse}<p class="place-address place-static">{address}</p>{marker}</div></div>
      <details><summary>停靠提示</summary>{short_paragraphs(p['detail'])}</details>
@@ -480,18 +505,19 @@ def render_stay(s, index):
         place_index = find_place(s[field])
         place = places[place_index]
         card_art = picture(place['image'], place['artCaption']) if place.get('artCaption') else picture(s['image'], s['title'] + '片区插画')
-        choices.append(f'''<article class="stay-pick">{card_art}<div>
-        <p class="fine">{label}</p><h4>{esc(place['title'])}</h4><p class="fine place-static">{esc(place['address'])}</p>
+        lead = place['detail'].partition('。')[0] + '。'
+        choices.append(f'''<article class="stay-pick"><figure>{card_art}</figure><div class="stay-pick-copy">
+        <p class="stay-role">{label}</p><h4>{esc(place['title'])}</h4><p class="stay-pick-note">{esc(lead)}</p>
+        <p class="fine place-static">{esc(place['address'])}</p>
         <div class="links">{place_action(place['title'], '看图与地点')}{external(s[field+'Url'], '查房价')}</div>
         </div></article>''')
-    return f'''<article class="stay-card{' is-current' if index == 0 else ''}" data-stay-card="{index}">
-     <figure class="stay-plate">{picture(s['image'], s['title'] + '片区插画')}</figure>
-     <div class="stay-copy"><p class="stay-days">{esc(s['days'])} · {esc(s['nights'])} 晚</p><h3>{esc(s['title'])}</h3>
-     <p class="stay-price">{esc(s['range'])}</p>
+    return f'''<article class="stay-card{' is-current' if index == 0 else ''}" data-stay-card="{index}" data-stay-scene="{esc(s['image'])}">
+     <div class="stay-overview"><div><p class="stay-days">{esc(s['days'])} · {esc(s['nights'])} 晚</p>
+      <h3>{esc(s['title'])}</h3></div><p class="stay-price">{esc(s['range'])}</p></div>
      <div class="stay-picks">{"".join(choices)}</div>
      <details class="reading-drawer stay-detail"><summary><span class="drawer-label">订房时核对</span></summary>
-      <div class="drawer-body">{short_paragraphs(s['detail'])}</div></details>
-     <a class="small-action" href="#day-{[1,3,6][index]}">看对应入住日</a></div></article>'''
+      <div class="drawer-body">{short_paragraphs(s['detail'])}<a class="small-action" href="#day-{[1,2,5][index]}">看对应入住日</a></div></details>
+     </article>'''
 
 
 def render_budget(b, people):
@@ -514,8 +540,9 @@ def render_checklist():
 
 def render_return():
     legs = [
-        ('伊犁伊宁国际机场', '伊宁机场', '飞成都 · YIN', '计划起飞前 3 小时到还车点，留出验车和去航站楼的时间。'),
-        ('天府机场站', '成都天府', '同场换乘 · TFU', '落地先取行李，再去天府机场站。预计到港后至少留 100 分钟，并核当天末班。'),
+        ('全季酒店（伊宁国际机场六星街景区店）', '伊宁住处', '集合退房', '出发前在群里确认集合点、航班和接驳车次。退房时清点证件和行李，按还车时间倒推离开酒店的时间。'),
+        ('伊犁伊宁国际机场', '伊宁机场', '飞成都', '计划起飞前 3 小时到还车点，留出验车、接驳到航站楼和值机的时间。'),
+        ('天府机场站', '成都天府', '机场换乘', '落地先取行李，再去天府机场站。预计到港后至少留 100 分钟，并核当天末班。'),
         ('自贡站', '自贡站', '当晚抵达', '到站后在约定位置集合。若铁路接不上，提前确认能放下全队行李的直送车辆。'),
     ]
     tabs, cards = [], []
@@ -525,7 +552,7 @@ def render_return():
         caption = place['artCaption']
         tabs.append(f'''<button type="button" data-return-tab="{index}" aria-controls="return-stop-{index}" aria-pressed="{str(index == 0).lower()}">
           <strong>{esc(title)}</strong><span>{esc(segment)}</span></button>''')
-        cards.append(f'''<li class="return-stop" id="return-stop-{index}" data-return-scene="{art if index else 'flight'}">
+        cards.append(f'''<li class="return-stop" id="return-stop-{index}" data-return-scene="{art}">
           <figure class="return-figure">{picture(art, caption, eager=index == 0)}{enlarge(art, caption)}</figure>
           <div class="return-stop-copy"><p class="return-segment">{esc(segment)}</p><h3>{esc(title)}</h3><p class="return-stop-note">{esc(fact)}</p>
            <div class="links">{place_action(name, '查地址与导航')}</div></div></li>''')
@@ -594,7 +621,7 @@ def art_styles(hosted=False):
 
 
 doc = {
-    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css'),
+    'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css', 'controls.css'),
     'FONTS': ''.join(
         f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{b64encode(path.read_bytes()).decode()}) format('woff2');font-weight:{weight};font-display:swap;}}"
         for file, family, weight in [('serif','Ili Serif','350 560'),('sans','Ili Sans','350 620'),
@@ -635,7 +662,7 @@ doc = {
     'CHECKLIST': render_checklist(),
     'CHECKCOUNT': str(sum(len(step['items']) for step in logistics['booking'])),
     'SOURCES': render_sources(),
-    'SOURCEPHOTO': picture('sunset', '赛里木湖南岸暮色，旅行插画'),
+    'SOURCEPHOTO': picture('sunset', '赛里木湖南岸暮色，旅行插画') + picture('flower', '喀拉峻鲜花台，旅行插画'),
     'LAKEBOOKING': external(lake_booking, '赛湖预约公告'),
     'DATA': json.dumps({'places': places, 'budgets': budgets, 'roomPlans': room_plans, 'maps': maps, 'contours': contours, 'mapLabels': map_labels,
                         'regions': {r['id']:r['areas'] for r in editorial['regions']}}, ensure_ascii=False, separators=(',', ':')).replace('<','\\u003c'),

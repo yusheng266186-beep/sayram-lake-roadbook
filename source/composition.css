@@ -4,7 +4,9 @@
     --section-space:clamp(2.35rem,4.45vw,4.4rem);
     --sheet-pad:clamp(.83rem,2.25vw,1.85rem);
     --sheet-rule:#98876c65;
-    --sheet-paper:#fbf6ebee;
+    --sheet-paper:#fbf6ebdf;
+    --sheet-cool:#edf2e7db;
+    --sheet-warm:#fbf0e4db;
     --sheet-radius:12px;
     --sheet-gap:clamp(.65rem,1.65vw,1.45rem);
     --sheet-shadow:0 12px 27px -24px #263e388c;
@@ -69,12 +71,9 @@
   .map-spread.atlas {
     grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);
     grid-template-areas:"map preview";
-    align-items:start;
+    align-items:stretch;
   }
-  #lake .atlas .geo-figure {grid-template-rows:auto auto auto auto}
-  #lake .atlas .atlas-content {align-self:start}
-  .js #lake .atlas-card.is-current {grid-template-rows:auto auto}
-  #lake .atlas .spread-art {aspect-ratio:1.68}
+  #lake .atlas .geo-figure {grid-template-rows:auto auto auto 1fr}
   html:not(.js) .map-spread:is(.route-layout,.atlas) {display:block}
   .map-spread .geo-figure.interactive,.map-spread .geo-figure {
     grid-area:map;
@@ -115,13 +114,13 @@
     height:auto;
   }
   .map-spread .spread-art {grid-area:art}
-  .spread-art,.stay-plate {
+  .spread-art {
     position:relative;
     min-width:0;
     overflow:hidden;
     background:#e4e7d9;
   }
-  .spread-art img,.stay-plate img,.js .map-spread .point-visual img {
+  .spread-art img,.js .map-spread .point-visual img {
     position:absolute;
     inset:0;
     width:100%;
@@ -170,7 +169,7 @@
   .point-list-drawer {margin-block-start:.73rem}
   .point-list {
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:.35rem;
     max-height:none;
     overflow:visible;
@@ -182,8 +181,9 @@
     min-width:0;
     border:1px solid #9c967862;
     border-radius:6px;
-    background:#fbf7ec;
+    background:var(--sheet-paper);
   }
+  .point-list li:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {grid-column:1 / -1}
   .point-list-button {
     display:grid;
     grid-template-columns:auto minmax(0,1fr);
@@ -224,12 +224,13 @@
   .day-spread .day-photo figcaption {padding-inline:var(--drawer-gutter)}
   .day-spread .day-at-a-glance {
     grid-area:facts;
-    align-content:center;
+    grid-template-rows:auto auto auto auto 1fr;
+    align-items:start;
     gap:.65rem;
     border:1px solid var(--sheet-rule);
     border-radius:var(--sheet-radius);
     padding:var(--sheet-pad);
-    background:#f6f2e6ed;
+    background:var(--sheet-paper);
     box-shadow:var(--sheet-shadow);
   }
   .day-at-a-glance .day-glance {
@@ -240,6 +241,30 @@
   }
   .day-at-a-glance .day-glance dt {color:#54675e}
   .day-at-a-glance .day-glance dd {color:#76503b;font-weight:470}
+  .day-transit {color:#3e5649;font-size:.88rem;line-height:1.58}
+  .day-transit > span:first-child {display:block;margin-block-end:.18rem;color:#426555;font-size:.77rem}
+  .day-endpoints {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.45rem;
+    align-self:end;
+  }
+  .day-endpoints a {
+    display:grid;
+    align-content:start;
+    gap:.2rem;
+    min-inline-size:0;
+    padding:.5rem .61rem;
+    border:1px solid #8e9c8585;
+    border-radius:6px;
+    background:#e8eedf9d;
+    color:#2f544c;
+    font-size:.86rem;
+    line-height:1.46;
+    transition:background-color 160ms ease,border-color 160ms ease;
+  }
+  .day-endpoints a > span:first-child {font-size:.76rem;color:#6d503b}
+  .day-endpoints a:hover {background:#edf1e3;border-color:#728b75}
   .day-spread .day-plan {
     grid-area:plan;
     gap:0;
@@ -311,26 +336,26 @@
     padding:var(--sheet-pad);
     border:1px solid #ad8b706f;
     border-radius:var(--sheet-radius);
-    background:#fbf3e7f4;
+    background:var(--sheet-warm);
     box-shadow:var(--sheet-shadow);
   }
   .js .food-spread .dish-picker {
     grid-auto-flow:row;
     grid-auto-columns:auto;
-    grid-template-columns:repeat(var(--dish-columns,3),minmax(0,1fr));
+    grid-template-columns:repeat(var(--dish-columns,4),minmax(0,1fr));
     align-items:stretch;
     overflow:visible;
     padding:var(--food-rim);
     margin-block-start:.7rem;
     border:1px solid #ad8b7059;
     scroll-snap-type:none;
-    background:#f6ecdedc;
+    background:var(--sheet-warm);
     border-radius:var(--sheet-radius);
   }
   .food-spread .dish-choice {
     grid-template-rows:auto 1fr;
     border-color:#a895755c;
-    background:#faf4e9;
+    background:#fdf6ead5;
     padding:.24rem;
   }
   .food-spread .dish-choice img {aspect-ratio:1.92}
@@ -342,33 +367,76 @@
   .stay-tabs button + button {border-inline-start:1px solid var(--sheet-rule)}
   .stay-tabs button:first-child {border-radius:7px 0 0 7px}
   .stay-tabs button:last-child {border-radius:0 7px 7px 0}
-  .js .stay-card {
-    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-    gap:var(--sheet-gap);
+  .stay-section {background:#e7ebe0;border-block:1px solid #a0a28650}
+  .stay-grid {grid-template-columns:minmax(0,1fr)}
+  .stay-grid .stay-card {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:.64rem;
     min-height:0;
     overflow:visible;
     border:0;
     border-radius:0;
     background:none;
   }
-  .stay-plate {min-height:12rem}
-  html:not(.js) .stay-plate {aspect-ratio:2}
-  .stay-card .stay-copy {padding:var(--sheet-pad)}
-  .js .stay-card :is(.stay-plate,.stay-copy) {
+  .stay-overview {
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:.4rem 1rem;
+    padding:.68rem var(--sheet-pad);
+    border:1px solid var(--sheet-rule);
+    border-radius:8px;
+    background:var(--sheet-cool);
+  }
+  .stay-overview h3 {color:#254743;font:410 clamp(1.18rem,2.45vw,1.86rem)/1.35 var(--serif)}
+  .stay-overview .stay-price {font-weight:420}
+  .stay-card .stay-picks {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--sheet-gap);
+    margin:0;
+  }
+  .stay-card .stay-pick {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto 1fr;
+    align-items:stretch;
+    padding:0;
+    gap:0;
     border:1px solid var(--sheet-rule);
     border-radius:var(--sheet-radius);
     box-shadow:var(--sheet-shadow);
-    background-color:var(--sheet-paper);
+    background:var(--sheet-paper);
+    overflow:hidden;
   }
+  .stay-pick figure {min-width:0;aspect-ratio:2.46;background:#dfe5d6}
+  .stay-pick figure img {display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+  .stay-pick-copy {
+    display:flex;
+    flex-direction:column;
+    gap:.26rem;
+    padding:.78rem var(--sheet-pad);
+    min-width:0;
+  }
+  .stay-pick-copy h4 {margin:0;font:440 clamp(1rem,1.72vw,1.26rem)/1.4 var(--sans);color:#284f47}
+  .stay-role {color:#784c34;font-size:.8rem;line-height:1.45}
+  .stay-pick-note {color:#405a50;font-size:.9rem;line-height:1.65}
+  .stay-pick-copy .links {margin-block-start:auto;padding-block-start:.23rem}
+  .stay-pick-copy .links a {min-height:42px}
+  .stay-card .stay-detail {margin:0;background:var(--sheet-paper)}
   .stay-card .stay-detail .drawer-body > p + p {margin-block-start:.3rem}
+  .stay-card .stay-detail .small-action {margin-block-start:.45rem}
 
-  .alternate-grid {align-items:start;gap:.56rem var(--sheet-gap)}
+  .alternate-grid {align-items:stretch;gap:.56rem var(--sheet-gap)}
   .alternate {
-    padding:.19rem var(--drawer-gutter) .48rem;
+    padding:.2rem var(--drawer-gutter) .28rem;
     border:1px solid var(--sheet-rule);
     border-radius:8px;
     background:var(--sheet-paper);
   }
+  .alternate > summary {min-height:53px}
   .alternate-body > ol {margin:.45rem 0 .65rem;padding-inline-start:1.2rem}
 
   /* The planning chapters use separate cards with secondary links below. */
@@ -409,7 +477,7 @@
     padding:var(--sheet-pad);
     border:1px solid #789a8f89;
     border-radius:var(--sheet-radius);
-    background:#f0f3e8ee;
+    background:var(--sheet-cool);
     box-shadow:var(--sheet-shadow);
   }
   .return-grid .return-notes {
@@ -429,14 +497,6 @@
   }
   .map-spread .route-scale > label {grid-row:span 2}
   .map-spread .route-scale .scale-track,.map-spread .route-scale input[type=range] {min-height:25px;height:25px}
-  .js .directory-stacks .directory-grid:not([data-single=true]) .is-stack-lead {align-self:stretch}
-  .js .directory-stacks .directory-grid:not([data-single=true]) .is-stack-lead .place-top {
-    height:100%;
-    grid-template-rows:minmax(9.5rem,1fr) auto;
-    align-items:stretch;
-  }
-  .js .directory-stacks .directory-grid:not([data-single=true]) .is-stack-lead .place-plate {position:relative;aspect-ratio:auto}
-  .js .directory-stacks .directory-grid:not([data-single=true]) .is-stack-lead .place-plate > img {position:absolute;inset:0}
 }
 
 @media screen and (max-width:810px) {
@@ -457,8 +517,10 @@
   .scene-host {--scene-margin:var(--scene-sheet)}
   main .scene-host {--scene-side-strength:84%;--scene-sheet-strength:80%}
   #lake .atlas .spread-art {aspect-ratio:2.35}
-  .point-list,.day-spread,.js .stay-card,.return-grid .return-notes {grid-template-columns:minmax(0,1fr)}
+  .point-list,.day-spread,.return-grid .return-notes {grid-template-columns:minmax(0,1fr)}
   .day-spread {grid-template-areas:"facts" "plan" "art"}
+  .day-spread .day-at-a-glance {grid-template-rows:auto}
+  .day-transit {display:none}
   .day-spread .day-photo img {height:auto}
   .day-plan .timeline summary {
     grid-template-columns:minmax(0,1fr) 1rem;
@@ -469,7 +531,17 @@
   .day-plan .timeline summary::after {grid-column:2;grid-row:1 / span 2;align-self:center}
   .day-plan .timeline .stop-body {padding-inline:var(--stop-inset)}
   .food-spread .dish-spread .food-photo img {height:auto}
-  .stay-plate {min-height:0;aspect-ratio:1.92}
+  .stay-card .stay-picks {grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+  .stay-card .stay-pick {
+    grid-template-columns:clamp(86px,29%,135px) minmax(0,1fr);
+    grid-template-rows:auto;
+    padding:.63rem;
+    gap:.63rem;
+  }
+  .stay-pick figure {align-self:stretch;aspect-ratio:auto;position:relative;overflow:hidden;border-radius:5px}
+  .stay-pick figure img {position:absolute;inset:0}
+  .stay-pick-copy {padding:0}
+  .stay-pick-copy .links a {min-height:42px}
   .return-grid .return-stops {grid-template-columns:minmax(0,1fr)}
   .food-spread .dish-choice {font-size:.75rem}
 }
@@ -485,5 +557,5 @@
 }
 
 @media print {
-  .spread-art,.stay-plate {display:none}
+  .spread-art,.day-transit {display:none}
 }

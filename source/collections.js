@@ -1,4 +1,5 @@
   const placeSearch = byId('place-search');
+  const placeClear = byId('place-clear-query');
   const placeDay = byId('place-day');
   const placeKind = byId('place-kind');
   const placeReset = byId('place-reset');
@@ -7,26 +8,24 @@
     node,
     grid:one('.directory-grid',node),
     cards:all('[data-place-card]',node),
+    companion:one('.place-companion',node),
     count:one('[data-stack-count]',node),
     pager:one('.stack-pager',node),
     page:0,
     matches:[],
   }));
-  const placesPerPage = 5;
+  const placesPerPage = 4;
   let activeRegion='all';
 
   function showStackPage(stack) {
     const offset=stack.page*placesPerPage;
     const visible=stack.matches.slice(offset,offset+placesPerPage);
-    stack.grid.dataset.single=String(visible.length<=1);
-    stack.grid.style.setProperty('--stack-rows',Math.max(1,visible.length-1));
     const visibleSet=new Set(visible);
-    for (const card of stack.cards) {
-      card.hidden=!visibleSet.has(card);
-      card.classList.toggle('is-stack-lead',visible[0]===card);
-    }
+    for (const card of stack.cards) card.hidden=!visibleSet.has(card);
+    stack.companion.hidden=visible.length%2===0;
     if (stack.node.open) {
       for (const card of visible) revealArt(one('img',card));
+      if (!stack.companion.hidden) revealArt(one('img',stack.companion));
     }
     stack.count.textContent=stack.matches.length+' 处';
     stack.pager.hidden=stack.matches.length<=placesPerPage;
@@ -40,10 +39,12 @@
     for (const card of stack.matches.slice(stack.page*placesPerPage,(stack.page+1)*placesPerPage)) {
       revealArt(one('img',card));
     }
+    if (!stack.companion.hidden) revealArt(one('img',stack.companion));
     sceneAt('#directory',stack.node.dataset.sceneKey);
   }
 
   function filterPlaces() {
+    placeClear.hidden=!placeSearch.value.length;
     const terms=placeSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const day=Number(placeDay.value);
     const kind=placeKind.value;
@@ -117,6 +118,18 @@
     }
   }
   placeSearch.addEventListener('input',filterPlaces);
+  function clearPlaceQuery() {
+    placeSearch.value='';
+    filterPlaces();
+    placeSearch.focus({preventScroll:true});
+  }
+  placeClear.addEventListener('click',clearPlaceQuery);
+  placeSearch.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && placeSearch.value) {
+      event.preventDefault();
+      clearPlaceQuery();
+    }
+  });
   placeDay.addEventListener('change',filterPlaces);
   placeKind.addEventListener('change',filterPlaces);
   placeReset.addEventListener('click',()=>{
@@ -138,14 +151,13 @@
   let dishPosition=0;
 
   function showDishChoices() {
-    const capacity=Math.max(3,Math.min(6,Math.floor(foodPicker.clientWidth/92)));
-    const pages=Math.ceil(menuDishes.length/capacity);
-    // Divide the last few dishes between pages so a page never ends with a lone tile.
-    const page=Math.floor(dishPosition*pages/menuDishes.length);
-    const start=Math.ceil(page*menuDishes.length/pages);
-    const end=Math.ceil((page+1)*menuDishes.length/pages);
-    const shown=new Set(menuDishes.slice(start,end));
-    foodPicker.style.setProperty('--dish-columns',shown.size);
+    const pairedCapacity=Math.max(2,Math.min(6,2*Math.floor(foodPicker.clientWidth/170)));
+    const pairedDishes=menuDishes.length-menuDishes.length%2;
+    const count=Math.min(pairedCapacity,pairedDishes || menuDishes.length);
+    // Keep the last strip filled with distinct dishes even when the filter returns an odd number.
+    const start=Math.min(Math.floor(dishPosition/count)*count,menuDishes.length-count);
+    const shown=new Set(menuDishes.slice(start,start+count));
+    foodPicker.style.setProperty('--dish-columns',count);
     for (const dish of dishes) {
       dish.choice.hidden=!shown.has(dish);
     }
@@ -170,6 +182,7 @@
     sceneAt('#table',dish.image.dataset.art);
     showDishChoices();
     if (changed) {
+      revealArt(dish.image);
       gently(dish.image,[
         {opacity:.58,transform:`translateX(${direction*17}px)`},{opacity:1,transform:'none'},
       ]);

@@ -24,7 +24,6 @@
   .prep-board .prep-window {font-weight:400}
   :is(#prep,#return,#sources).scene-host > .section {position:relative;z-index:0}
   #prep-budget {min-width:0}
-  .prep-grid:has(.prep-board details[open],.budget-breakdown[open]) {align-items:start}
   .prep-ledger .budget {
     display:grid;
     grid-template-rows:auto 1fr;
@@ -49,7 +48,7 @@
   .prep-ledger .budget .per-person {font:375 .85rem/1.55 var(--sans);font-variant-numeric:tabular-nums}
   .prep-ledger .budget-copy {
     display:grid;
-    align-content:center;
+    align-content:start;
     gap:.58rem;
     min-width:0;
     padding:.9rem var(--sheet-pad) 1rem;
@@ -104,20 +103,20 @@
   .budget-room h4 {margin:0;color:#2f5146;font:var(--closing-label-weight) .92rem/1.46 var(--sans)}
   .budget-room p {margin:0;font-size:.85rem;line-height:1.52}
   .budget-room p.fine {color:#52635a;font-size:.76rem}
-  .prep-ledger .budget-breakdown {margin:0;background:#faf6ea}
+  .prep-ledger .budget-breakdown {margin:0;background:var(--sheet-paper)}
   .prep-ledger .budget-breakdown .budget-list {margin:0}
 
   .return-section.scene-host {--scene-sheet:#e9eee5d0;--scene-edge:#e5ede6fa;--scene-margin:#dfe9e497}
-  .return-track {display:grid;align-content:start;gap:.63rem;min-width:0}
+  .return-track {display:grid;grid-template-rows:auto minmax(0,1fr);gap:.63rem;min-width:0}
   .js .return-tabs {display:grid}
   .return-tabs {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:.24rem;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:.17rem;
     min-width:0;
     padding:.24rem;
     border:1px solid #8e9e8a88;
     border-radius:8px;
-    background:#eff0e3e5;
+    background:var(--sheet-cool);
   }
   .return-tabs button {
     display:grid;
@@ -125,7 +124,7 @@
     gap:.14rem;
     min-width:0;
     min-height:49px;
-    padding:.31rem .6rem;
+    padding:.31rem .42rem;
     border:1px solid transparent;
     border-radius:5px;
     background:transparent;
@@ -201,10 +200,10 @@
 
   .js .return-grid #return-form {
     display:grid;
-    align-content:center;
+    align-content:space-between;
     align-self:stretch;
     gap:.61rem;
-    background:#f6f5e9f2;
+    background:var(--sheet-cool);
   }
   .return-form-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.15rem .7rem}
   .return-form-heading span {color:#5b6c5e;font-size:.78rem}
@@ -227,7 +226,7 @@
     min-width:0;
     border:1px solid #9baf9b9e;
     border-radius:7px;
-    background:#e7ede1;
+    background:#dce9dbad;
   }
   .return-grid #return-form .time-results dd:not(.time-interval) {
     font:375 clamp(1rem,2.27vw,1.73rem)/1.27 var(--sans);
@@ -246,12 +245,25 @@
     border-color:#ae7553;
     color:#774732;
   }
+  .return-grid #return-form .return-station-note {
+    display:grid;
+    gap:.12rem;
+    margin:0;
+    padding:.62rem .67rem;
+    border:1px solid #95ab9677;
+    border-radius:6px;
+    background:#f9f5e6a8;
+    color:#3c564d;
+    font-size:.84rem;
+    line-height:1.6;
+  }
+  .return-station-note strong {font-weight:440;color:#2a5149}
   .return-form-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .57rem}
   .return-form-actions :is(a,button) {min-height:39px}
   .return-form-actions a {background:#dce8dc}
   .return-form-actions #return-reset {background:transparent}
   .return-form-actions #return-reset:hover {background:#ede8d8}
-  .return-grid .return-notes {grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .return-grid .return-notes {gap:.55rem var(--sheet-gap);align-items:stretch}
   html:not(.js) .return-grid {grid-template-columns:minmax(0,1fr)}
 
   .sources-section {padding-block:0;background:#e9ece1;border-block-start:1px solid #a6ac9477}
@@ -263,7 +275,6 @@
     gap:var(--sheet-gap);
     align-items:stretch;
   }
-  .sources-grid:has(.source-group[open]) {align-items:start}
   .sources-grid :is(.verify-card,.source-card) {
     min-width:0;
     border:1px solid var(--sheet-rule);
@@ -296,13 +307,22 @@
   .verify-steps .links a {min-height:34px;padding:.23rem .54rem;font-size:.8rem}
   .verify-steps .links a::after {content:none}
   .js .verify-steps .links a.interactive {display:inline-flex}
-  .source-card {display:grid;grid-template-rows:minmax(7.2rem,1fr) auto;overflow:hidden}
-  .source-photo {position:relative;min-width:0;min-height:0;background:#dce7da;border-block-end:1px solid var(--sheet-rule)}
-  .source-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+  .source-card {display:grid;grid-template-rows:minmax(9.1rem,1fr) auto;overflow:hidden}
+  .source-photo {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.28rem;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    background:#dce7da;
+    border-block-end:1px solid var(--sheet-rule);
+  }
+  .source-photo img {min-width:0;min-height:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
   .source-copy {padding:clamp(.75rem,1.55vw,1.16rem) var(--sheet-pad)}
   .source-copy > p {margin:.19rem 0 .62rem;color:#51665c;font-size:.82rem;line-height:1.5}
   .source-groups {display:grid;gap:.3rem}
-  .sources .source-group {margin:0;padding:0;border:1px solid #9b947b75;background:#fbf7ed}
+  .sources .source-group {margin:0;padding:0;border:1px solid #9b947b75;background:#fbf7ed85}
   .sources .source-group > summary {min-height:40px;padding-block:.36rem}
   .source-group .source-list {margin:.03rem 0 .45rem;padding:0;list-style:none}
   .sources .source-list li {margin:0;padding:.48rem 0;line-height:1.5}
@@ -324,13 +344,13 @@
 }
 
 @media screen and (min-width:811px) {
-  .js .return-grid > #return-form {grid-area:1 / 2;align-self:start}
+  .js .return-grid > #return-form {grid-area:1 / 2;align-self:stretch}
 }
 
 @media screen and (max-width:810px) {
   .return-grid,.sources-grid {grid-template-columns:minmax(0,1fr)}
   .source-card {grid-template-rows:auto auto}
-  .source-photo {aspect-ratio:3.7}
+  .source-photo {aspect-ratio:3.1}
 }
 
 @media screen and (max-width:700px) {
@@ -342,7 +362,7 @@
     gap:.2rem;
   }
   .sources .sources-date {font-size:.78rem}
-  .source-photo {aspect-ratio:2.65}
+  .source-photo {aspect-ratio:2.48}
 }
 
 @media print {

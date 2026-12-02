@@ -180,7 +180,13 @@
  <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="directory-title">沿途地点图鉴</h2><p>搜地名，查地址、停留建议和导航。</p></div></div><a class="quiet-link" href="#trip-points">在地图里找</a></div>
  <div class="directory-index">
  <div class="directory-tools interactive">
-  <label class="search"><span>搜索地点</span><input id="place-search" type="search" placeholder="东门、六星街、酒店" autocomplete="off" enterkeyhint="search"></label>
+  <div class="search">
+   <label for="place-search">搜索地点</label>
+   <div class="search-field"><span class="search-icon" aria-hidden="true"></span>
+    <input id="place-search" type="search" placeholder="东门、六星街、酒店" autocomplete="off" enterkeyhint="search">
+    <button id="place-clear-query" class="clear-query" type="button" aria-label="清空关键词" hidden><span aria-hidden="true"></span></button>
+   </div>
+  </div>
   <div class="select-field"><label for="place-day">按天找</label><select id="place-day" data-theme-select><option value="">全程</option>@@DAYOPTIONS@@</select></div>
   <div class="select-field"><label for="place-kind">地点类别</label><select id="place-kind" data-theme-select><option value="">全部</option><option>景点</option><option>住宿</option><option>餐饮</option><option>车站</option></select></div>
   <div class="region-tabs" role="group" aria-label="地点片区">
@@ -217,13 +223,13 @@
   <p class="fine food-note">价格用于估算。饭馆以当天营业和菜单为准。点菜前问清整份或按斤计价，羊肉、乳制品及坚果过敏提前告知。</p>
  </div>
 </section>
-<section class="section shell" id="stay" aria-labelledby="stay-title">
+<section class="stay-section" id="stay" aria-labelledby="stay-title"><div class="section shell">
  <div class="section-head"><div class="title-cluster">@@MARKLAV@@<div><h2 id="stay-title">七晚落脚</h2><p>统一按 3 间房估算，赛里木湖和特克斯各连住两晚。</p></div></div></div>
  <div class="stay-tabs interactive" aria-label="选择住宿片区">
    <button type="button" data-stay="0" aria-pressed="true"><strong>伊宁</strong><span>3 晚 · 进出伊犁</span></button><button type="button" data-stay="1" aria-pressed="false"><strong>赛湖东门</strong><span>2 晚 · 住景区外</span></button><button type="button" data-stay="2" aria-pressed="false"><strong>特克斯</strong><span>2 晚 · 县城连住</span></button>
  </div>
  <div class="stay-grid">@@STAYS@@</div>
-</section>
+</div></section>
 <section class="section shell transport" id="transport" aria-labelledby="transport-title">
  <div class="section-head"><div class="title-cluster">@@MARKROAD@@<div><h2 id="transport-title">交通与车辆</h2><p>天府同场接驳 · 伊宁同城取还车 · 返程不排景点。</p></div></div></div>
  <div class="transport-line" aria-label="去程顺序"><span>自贡</span><em>高铁</em><span>成都天府</span><em>直飞优先</em><span>伊宁</span><em>当地用车</em><span>伊犁环线</span></div>
@@ -231,7 +237,7 @@
  <div class="transport-tools links"><a href="#stay">查住宿地址</a><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/yyxt/yyxt_list.shtml" target="_blank" rel="noopener">查新疆公路出行</a><a href="https://www.weather.com.cn/xinjiang/xjly/" target="_blank" rel="noopener">查分区天气</a></div>
 </section>
 <section class="alternate-section" id="alternates" aria-labelledby="alternate-title"><div class="section shell">
- <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="alternate-title">天气一变，怎么走</h2><p>赛湖、果子沟、花田、草原和机场的替换安排。</p></div></div></div>
+ <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="alternate-title">遇到变化，怎么走</h2><p>六种备选，涵盖航班晚到、环湖、上草原和返程换乘。</p></div></div></div>
  <div class="alternate-grid">@@ALTERNATES@@</div>
 </div></section>
 <section class="prep-section" id="prep" aria-labelledby="prep-title">
@@ -283,12 +289,16 @@
     <form class="calculator interactive" id="return-form">
      <div class="return-form-heading"><h3>用机票时刻倒推</h3><span>北京时间</span></div>
      <p class="return-instructions">填票面时刻，查最迟还车和最早接高铁的时间。</p>
-     <div class="time-fields"><label>伊宁起飞<input id="depart-time" type="time" value="13:20" required></label><label>天府到港<input id="arrive-time" type="time" value="17:10" required></label></div>
+     <div class="time-fields">
+      <div class="time-field"><label for="depart-time">伊宁起飞</label><div class="time-entry"><input id="depart-time" type="time" value="13:20" required><span class="time-glyph" aria-hidden="true"></span></div></div>
+      <div class="time-field"><label for="arrive-time">天府到港</label><div class="time-entry"><input id="arrive-time" type="time" value="17:10" required><span class="time-glyph" aria-hidden="true"></span></div></div>
+     </div>
      <dl class="time-results">
       <div><dt>最迟到还车点</dt><dd id="car-time">10:20</dd><dd class="time-interval">起飞前 3 小时</dd></div>
       <div><dt>高铁建议最早发车</dt><dd id="rail-time">18:50</dd><dd class="time-interval">落地后<span class="time-buffer">至少 100 分钟</span></dd></div>
      </dl>
      <p class="return-advice" id="time-note" role="status">填入航班时刻后，按列出的最早时间查高铁。</p>
+     <p class="return-station-note"><strong>在 12306 搜「天府机场」</strong><span>出发站选天府机场站，到达站选自贡站。给全队留出一起取行李和进站的时间。</span></p>
      <div class="return-form-actions"><a class="quiet-link" href="https://www.12306.cn/" target="_blank" rel="noopener">去 12306 查车</a><button class="small-action" id="return-reset" type="button">恢复示例时刻</button></div>
     </form>
     <div class="return-track">
@@ -320,16 +330,18 @@
       <div class="links">@@LAKEBOOKING@@<a href="#day-6-schedule">看喀拉峻接驳</a></div></li>
      <li><p class="verify-when">上路前</p><h4>天气、道路和花况</h4><p>复核 G30 果子沟与 G577 路况，分开看湖边和草原的风雨预报。到霍城前再确认花田开放与花况。</p>
       <div class="links"><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/yyxt/yyxt_list.shtml" target="_blank" rel="noopener">新疆公路</a><a href="https://www.weather.com.cn/xinjiang/xjly/" target="_blank" rel="noopener">新疆天气</a><a href="https://www.xjhc.gov.cn/xjhc/xyctbgz/202606/e87de01228da40f4abd023d360aea2b4.shtml" target="_blank" rel="noopener">霍城往年花讯</a></div></li>
+     <li><p class="verify-when">出门前</p><h4>把地址和集合点发给同行者</h4><p>把确认后的住宿地址、机场集合点和回程车票放在群里，另存一份攻略，方便信号弱时查阅。</p>
+      <div class="links"><a href="#stay">核对住宿</a><a href="#save-guide">保存离线攻略</a></div></li>
     </ol>
    </article>
    <article class="source-card" aria-labelledby="source-index-title">
-    <figure class="source-photo">@@SOURCEPHOTO@@</figure>
+    <div class="source-photo">@@SOURCEPHOTO@@</div>
     <div class="source-copy"><h3 id="source-index-title">查资料原文</h3><p>配图为原创旅行插画，实景参照和地图署名见下方。</p>
      <div class="source-groups">@@SOURCES@@</div>
     </div>
    </article>
   </div>
-  <div class="source-actions">
+  <div class="source-actions" id="save-guide">
    <p>行程、地点和地图都可随攻略离线查看。</p>
    <nav class="foot-actions" aria-label="保存与打印"><button id="print-page" class="outline interactive" type="button">打印全程</button><a id="offline-download" href="@@OFFLINEFILE@@" download="@@OFFLINENAME@@" hidden>@@OFFLINELABEL@@</a><a href="#top">回到封面</a></nav>
   </div>

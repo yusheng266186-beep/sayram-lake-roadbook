@@ -84,7 +84,7 @@
       if (scroll) target?.scrollIntoView({block:'start',behavior:'instant'});
       return;
     }
-    const anchorNav = {route:'itinerary',lake:'itinerary',directory:'trip-points',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep'};
+    const anchorNav = {route:'itinerary',lake:'itinerary',directory:'trip-points',stay:'prep',transport:'prep',alternates:'prep','prep-budget':'prep','return-form':'return',sources:'prep','save-guide':'prep'};
     updateNav(anchorNav[name] || name);
     if (scroll) byId(name)?.scrollIntoView({block:'start',behavior:'instant'});
   }
