@@ -177,7 +177,7 @@
     overflow-wrap:anywhere;
   }
   .point-kinds {gap:.4rem}
-  .point-kinds label span {min-height:40px;padding-inline:.63rem;font-weight:420}
+  .point-kinds label span {min-height:40px;padding-inline:.54rem;font-weight:420}
   .map-spread .map-topline {gap:.48rem;padding-block:.55rem}
   .map-topline .geo-map-title h3,.point-selected h3,.atlas-copy h3,.trip-frame-copy h3 {font-weight:410}
   .map-topline .geo-controls button {min-height:44px;min-width:38px;font-weight:420}
@@ -200,23 +200,22 @@
   .map-spread :is(.point-selected,.trip-frame-copy,.atlas-copy) {gap:.49rem}
   .map-spread :is(.trip-frame-copy,.atlas-copy,.point-actions) :is(a,button) {min-height:44px}
 
-  .js .directory-index .directory-tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .62rem}
+  .js .directory-index .directory-tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:.43rem .55rem}
   .directory-index .search {grid-column:1 / -1}
   .js .directory-index .region-tabs {
     display:grid;
     grid-template-columns:.72fr .72fr 1.46fr .98fr 1.25fr;
     gap:2px;
-    background:#eae7d9;
-    border-radius:8px;
-    padding:3px;
+    background:#eae7d9c9;
+    border-radius:7px;
+    padding:2px;
   }
-  .directory-index .region-tabs button {min-height:43px;padding:.16rem .13rem;border-radius:5px;border-color:transparent;background:transparent;font-size:.75rem;font-weight:var(--phone-control-weight);line-height:1.3;white-space:normal}
+  .directory-index .region-tabs button {min-height:40px;padding:.16rem .13rem;border-radius:5px;border-color:transparent;background:transparent;font-size:.75rem;font-weight:var(--phone-control-weight);line-height:1.3;white-space:normal}
   .directory-index .region-tabs button[aria-pressed=true] {background:#e0e9db;border-color:#95a88c;color:#2b5149}
   .directory-tools :is(.search,.filter-label),.directory-tools label {font-weight:420}
-  .directory-tools :is(input,select,.select-trigger) {font-size:1rem;font-weight:390;min-height:45px}
-  .select-popup .select-option[aria-selected=true] {font-weight:450}
-  .directory-index .directory-status {min-height:42px;margin-block:.33rem .12rem}
-  .directory-status :is(button,a) {min-height:42px;padding-inline:.53rem;font-size:.78rem;font-weight:420}
+  .directory-tools :is(input,select) {font-weight:390}
+  .directory-index .directory-status {min-height:24px;margin-block:.2rem .08rem}
+  .directory-status :is(button,a) {min-height:40px;padding-inline:.53rem;font-size:.78rem;font-weight:420}
   #place-reset {border:1px solid #a1937670;background:#f2ebdc}
   .stack-cover {grid-template-columns:clamp(65px,23vw,115px) minmax(0,1fr) auto;gap:.6rem;min-height:88px;padding-inline:.75rem}
   .stack-cover .stack-title strong {font-size:clamp(1rem,4.05vw,1.28rem);font-weight:400;text-wrap:pretty}
@@ -265,7 +264,6 @@
   .return-tabs button {padding-inline:.32rem;min-height:54px}
   .return-tabs button strong {font-weight:390}
   .return-grid #return-form {gap:.72rem}
-  .return-grid #return-form .time-fields input {min-width:0;min-height:46px}
   .return-grid #return-form .time-results > div {padding:.55rem .55rem .62rem}
   .return-grid #return-form .time-results dt {font-weight:395;line-height:1.35}
   .time-buffer {display:inline-block;white-space:nowrap}
@@ -303,7 +301,6 @@
   .day-at-a-glance .day-glance > div + div {border-block-start:1px solid #a891674a}
   .day-at-a-glance .day-glance dd {grid-area:value;margin:0}
   .day-at-a-glance .day-glance dt {grid-area:label}
-  .directory-index .directory-tools :is(.select-trigger,select) {padding-inline:.46rem;font-size:.95rem}
   .food-head .food-filter button {font-size:.76rem;padding-inline:.21rem}
   .return-tabs button strong {font-size:.91rem}
   .return-tabs button span {font-size:.71rem}

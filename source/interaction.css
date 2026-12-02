@@ -139,11 +139,10 @@
   .day-at-a-glance .day-glance dt {font-size:.78rem}
   .day-at-a-glance .day-glance dd {font-weight:435}
   .day-at-a-glance .day-watch {font-size:.9rem}
-  .directory-index .directory-tools :is(input,select,.select-trigger) {min-height:46px}
   .food-spread .dish-spread .food-copy .dish-lead {font-size:.98rem;line-height:1.58}
   .return-grid #return-form .return-instructions,.return-stop-copy .return-stop-note {font-size:.96rem}
   .map-spread .geo-controls button {min-inline-size:42px}
-  .point-kinds label span,.food-head .food-filter button {min-height:44px}
+  .food-head .food-filter button {min-height:44px}
   #place-dialog[open] {max-height:90dvh;padding-block-end:env(safe-area-inset-bottom)}
   #place-dialog .dialog-head {padding:.38rem var(--place-gutter)}
   #place-dialog .place-arrival {margin-block:.25rem .65rem}

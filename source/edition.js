@@ -52,17 +52,18 @@
     }
     function open(index = select.selectedIndex) {
       for (const menu of menus.values()) menu.close(false);
-      const box = trigger.getBoundingClientRect();
+      const box = field.getBoundingClientRect();
       const visual = window.visualViewport;
       const viewTop = visual?.offsetTop || 0;
       const viewBottom = viewTop + (visual?.height || innerHeight);
       const dock = one('.navigation').getBoundingClientRect();
-      const phoneBar = phoneLayout.matches && dock.height && dock.top<viewBottom ? dock.height : 0;
-      const below = viewBottom - box.bottom - phoneBar - 10;
-      const above = box.top - viewTop - masthead.offsetHeight - 8;
+      const bottom = phoneLayout.matches && dock.height && dock.top<viewBottom ? dock.top : viewBottom;
+      const top = Math.max(viewTop,masthead.getBoundingClientRect().bottom);
+      const below = bottom - box.bottom - 8;
+      const above = box.top - top - 8;
       const up = below < Math.min(210,choices.length * 42) && above > below;
       popup.classList.toggle('opens-up',up);
-      popup.style.setProperty('--available',Math.max(100,(up ? above : below))+'px');
+      popup.style.setProperty('--available',Math.max(40,Math.floor(up ? above : below))+'px');
       popup.getAnimations().forEach(animation=>animation.cancel());
       popup.hidden = false;
       popup.inert = false;
