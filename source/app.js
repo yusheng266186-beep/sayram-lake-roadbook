@@ -110,31 +110,59 @@
     handledURL = location.href;
   }
 
+  function captureGuidePosition(opener) {
+    const anchor = opener?.closest('.point-quick') ? one('.point-stage') : opener;
+    const offset = anchor?.isConnected && anchor.getClientRects().length ? anchor.getBoundingClientRect().top : null;
+    return {top:scrollY,width:innerWidth,opener,anchor,offset};
+  }
+
+  function readingInset(target) {
+    return masthead.offsetHeight + (target.closest('.day') ? dayStrip.offsetHeight : 0) + (target.id==='stops' ? 0 : 10);
+  }
+
+  function readingBottom() {
+    return innerHeight - (phoneLayout.matches ? one('.navigation',masthead).offsetHeight : 0);
+  }
+
+  function restoreGuidePosition(position, focus = true) {
+    const {opener,anchor,offset} = position;
+    if (opener?.closest('dialog[open]')) {
+      if (focus) opener.focus({preventScroll:true});
+      return;
+    }
+    let top = position.top;
+    if (anchor?.isConnected && Number.isFinite(offset) && anchor.getClientRects().length && !anchor.closest('.head,.day-strip,.skip,dialog')) {
+      const rect = anchor.getBoundingClientRect();
+      const desired = position.width===innerWidth ? offset
+        : Math.max(readingInset(anchor),Math.min(offset,readingBottom()-rect.height-10));
+      top = scrollY + rect.top - desired;
+    }
+    if (Math.abs(scrollY-top)>1) window.scrollTo({top,behavior:'instant'});
+    if (focus) {
+      const target = opener?.isConnected && opener.getClientRects().length ? opener : anchor;
+      const box = target?.getBoundingClientRect();
+      if (box?.height && box.bottom>0 && box.top<innerHeight) target.focus({preventScroll:true});
+    }
+  }
+
   function rememberReading(opener) {
     const key = history.state?.guideEntry;
     if (!key || location.href!==handledURL || history.state?.guideDialog || dialogs.some(dialog=>dialog.open)) return;
-    const node = opener || readingPositions.get(key)?.opener;
-    const offset = node?.isConnected && node.getClientRects().length ? node.getBoundingClientRect().top : null;
-    const inFlow = !node?.closest('.head,.day-strip,.point-quick,.skip,dialog');
-    readingPositions.set(key,{top:scrollY,day:readDay,stay:currentStay,opener:node,offset,inFlow});
+    const position = captureGuidePosition(opener || readingPositions.get(key)?.opener);
+    readingPositions.set(key,{...position,day:readDay,stay:currentStay});
   }
 
   function restoreReading(position) {
     chooseDay(position.day);
     if (position.stay>=0) showStay(position.stay,false);
-    const {opener,offset} = position;
-    const visible = opener?.isConnected && opener.getClientRects().length && Number.isFinite(offset);
-    const top = visible && position.inFlow ? scrollY + opener.getBoundingClientRect().top - offset : position.top;
-    if (visible && offset>=masthead.offsetHeight && offset<innerHeight) opener.focus({preventScroll:true});
-    window.scrollTo({top,behavior:'instant'});
+    restoreGuidePosition(position);
   }
 
   function alignGuide(target, smooth = false, keepVisible = false) {
     const from = scrollY;
-    const offset = masthead.offsetHeight + (target.closest('.day') ? dayStrip.offsetHeight : 0) + (target.id==='stops' ? 0 : 10);
+    const offset = readingInset(target);
     const rect = target.getBoundingClientRect();
-    const dock = phoneLayout.matches ? one('.navigation',masthead).offsetHeight : 0;
-    if (keepVisible && rect.top>=offset-10 && rect.top<innerHeight-dock-75) return;
+    if (keepVisible && rect.top>=offset-10 && rect.top<readingBottom()-75) return;
     const top = target===document.body ? 0 : Math.max(0,Math.round(from+rect.top-offset));
     if (Math.abs(top-from)<2) return;
     const nearby = Math.abs(top-from) < innerHeight * 1.25;
@@ -256,15 +284,13 @@
     const url = location.href;
     requestAnimationFrame(() => {
       if (location.href!==url || dialog.open) return;
-      if (Number.isInteger(dialog.mapTarget)) {
+      const locating = Number.isInteger(dialog.mapTarget);
+      if (dialog.openedHash===location.hash && dialog.openedPosition) restoreGuidePosition(dialog.openedPosition,!locating);
+      else if (dialog.openedBy?.isConnected && !locating) dialog.openedBy.focus({preventScroll:true});
+      if (locating) {
         const index=dialog.mapTarget;
         dialog.mapTarget=null;
         locateAtlasPlace(index,dialog.openedBy);
-        return;
-      }
-      if (dialog.openedBy?.isConnected) dialog.openedBy.focus({preventScroll:true});
-      if (dialog.openedHash===location.hash && Number.isFinite(dialog.openedAt) && Math.abs(window.scrollY-dialog.openedAt)>1) {
-        window.scrollTo({top:dialog.openedAt,behavior:'instant'});
       }
     });
   }
@@ -487,7 +513,7 @@
     dialog.openedHash = background ?? location.hash;
     dialog.openedEntry = previous?.guideEntry;
     dialog.shareHash=shareHash;
-    dialog.openedAt = window.scrollY;
+    dialog.openedPosition = captureGuidePosition(opener);
     dialog.scrollTop = 0;
     if (!dialog.open) dialog.showModal();
     if (shareHash) byId('place-modal-title').focus({preventScroll:true});
@@ -766,8 +792,8 @@
   updateBudget(Number(one('.people input:checked').value));
   updateChecklist(false);
   calculate();
-  history.scrollRestoration='manual';
-  if (!history.state?.guideEntry) writeGuideEntry('replaceState',history.state || {});
+  if (history.state?.guideEntry) history.scrollRestoration='manual';
+  else writeGuideEntry('replaceState',history.state || {});
   requestAnimationFrame(()=>{
     if (location.hash) readGuideLocation();
     else rememberReading();

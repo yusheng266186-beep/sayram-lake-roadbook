@@ -336,8 +336,9 @@
   function syncPointDirectoryLink() {
     if (history.state?.guideDialog) return;
     const toDirectory=one('.section-head [data-points-directory]',pointSection);
-    toDirectory.textContent=history.state?.guideReturn==='directory' ? (pointScope ? '返回图鉴筛选' : '返回地点图鉴')
-      : !pointScope && pointRegion==='ili' && pointKinds.every(input=>input.checked) ? '查地点图鉴' : '查当前地图地点';
+    toDirectory.textContent=pointScope ? '返回图鉴筛选'
+      : history.state?.guideReturn==='directory' ? '返回地点图鉴'
+      : pointRegion==='ili' && pointKinds.every(input=>input.checked) ? '查地点图鉴' : '查当前地图地点';
   }
   function showPointResults() {
     const list=pointListEntries();
@@ -400,7 +401,8 @@
     if (placed.length===1) selectPlacePoint(placed[0],true);
   }
   function sendPointScopeToDirectory() {
-    if (!pointScope && pointRegion==='ili' && pointKinds.every(input=>input.checked)) {
+    if (pointScope) return;
+    if (pointRegion==='ili' && pointKinds.every(input=>input.checked)) {
       resetPlaces();
       return;
     }

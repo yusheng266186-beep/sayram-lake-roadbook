@@ -54,7 +54,7 @@
       clockTitle.textContent = trigger.labels[0].textContent;
       clock.openedBy = trigger;
       clock.openedHash = location.hash;
-      clock.openedAt = scrollY;
+      clock.openedPosition = captureGuidePosition(trigger);
       clock.showModal();
       positionClock();
       clock.scrollTop = 0;
