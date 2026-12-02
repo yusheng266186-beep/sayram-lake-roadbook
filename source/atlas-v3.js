@@ -190,7 +190,7 @@
   function presentPoint(view, key, caption, ...body) {
     const visual = htmlNode('figure','','point-visual');
     if (imageSource(key)) {
-      const expand = htmlNode('button','⤢','lightbox-button');
+      const expand = htmlNode('button','↗','lightbox-button');
       expand.type = 'button';
       expand.dataset.image = key;
       expand.dataset.caption = caption;

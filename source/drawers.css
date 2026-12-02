@@ -23,7 +23,7 @@ body {font-weight:365;line-height:1.72}
   gap:.55rem;
   min-height:46px;
   padding:.54rem var(--drawer-gutter);
-  font:475 .91rem/1.43 var(--sans);
+  font:475 .91rem/1.43 var(--songti);
   letter-spacing:.018em;
   text-align:start;
   list-style:none;
@@ -47,7 +47,7 @@ body {font-weight:365;line-height:1.72}
 .reading-drawer > summary:hover {background:#e9eee2a1;border-radius:7px}
 .reading-drawer[open]>summary {border-block-end:1px solid #af9e7f3f}
 .drawer-label {min-width:0;overflow-wrap:anywhere}
-.drawer-meta {grid-column:2;white-space:nowrap;color:#4e635a;font:400 .76rem/1.38 var(--sans);letter-spacing:.012em}
+.drawer-meta {grid-column:2;white-space:nowrap;color:#4e635a;font:400 .76rem/1.38 var(--songti);letter-spacing:.012em}
 .drawer-body {
   min-width:0;
   padding:.69rem var(--drawer-gutter) .8rem;
@@ -83,7 +83,7 @@ body {font-weight:365;line-height:1.72}
   background:var(--card-paper);
 }
 .day-plan-head {display:flex;justify-content:space-between;gap:.35rem;align-items:baseline}
-.day-plan-head h4 {margin:0;font:470 1rem/1.38 var(--sans);letter-spacing:.04em}
+.day-plan-head h4 {margin:0;font:470 1rem/1.38 var(--songti);letter-spacing:.04em}
 .day-plan-head > span {color:#7a573f;font-size:.76rem;line-height:1.35}
 .day-plan .day-glance {margin:0;background:none;border-block:1px solid #c4b6936b;padding-block:.47rem}
 .day-plan .day-glance div {min-inline-size:0;padding:.1rem .48rem}
@@ -92,7 +92,7 @@ body {font-weight:365;line-height:1.72}
 .day-plan .day-glance dd {font-size:clamp(.89rem,1.26vw,1.09rem);font-weight:470;color:#76503b;overflow-wrap:normal}
 .day-watch {font-size:.89rem;line-height:1.55;color:#395952}
 .day-decisions h4 {
-  font:470 .89rem/1.4 var(--sans);
+  font:470 .89rem/1.4 var(--songti);
   letter-spacing:.029em;
   margin:0 0 .38rem;
   color:#7e503b;

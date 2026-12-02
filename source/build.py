@@ -81,7 +81,7 @@ def hero_preload():
 def enlarge(key, label):
     return (
         f'<button type="button" class="image-open lightbox-button" data-image="{esc(key)}" '
-        f'data-caption="{esc(label)}" aria-label="{esc("查看插画 · " + label)}">⤢</button>'
+        f'data-caption="{esc(label)}" aria-label="{esc("查看插画 · " + label)}">↗</button>'
     )
 
 
@@ -647,10 +647,7 @@ MAP_FILES = {
     key: f'./assets/maps/{key}-{sha256(data.encode()).hexdigest()[:10]}.json'
     for key, data in MAP_FRAMES.items()
 }
-FONTS = [
-    ('serif','Ili Serif','350 560'), ('sans','Ili Sans','350 620'),
-    ('kai','Ili Kai','400'), ('numerals','Ili Figures','400'),
-]
+SONGTI_FONT = SOURCE / 'fonts' / 'songti.woff2'
 PHOTO_SIZES = {'view': (860, 82), 'thumb': (280, 76)}
 
 
@@ -673,17 +670,11 @@ def guide_data(hosted):
 
 
 def font_styles(hosted):
-    styles = []
-    for name, family, weight in FONTS:
-        path = SOURCE / 'fonts' / f'{name}.woff2'
-        if not path.is_file():
-            continue
-        content = path.read_bytes()
-        url = (f'./assets/fonts/{path.name}?v={sha256(content).hexdigest()[:10]}' if hosted
-               else 'data:font/woff2;base64,' + b64encode(content).decode())
-        styles.append(f"@font-face{{font-family:'{family}';src:url({url}) format('woff2');"
-                      f"font-weight:{weight};font-display:swap;}}")
-    return ''.join(styles)
+    content = SONGTI_FONT.read_bytes()
+    url = (f'./assets/fonts/{SONGTI_FONT.name}?v={sha256(content).hexdigest()[:10]}' if hosted
+           else 'data:font/woff2;base64,' + b64encode(content).decode())
+    return (f"@font-face{{font-family:'Ili Songti';src:url({url}) format('woff2');"
+            "font-weight:375 580;font-display:swap;}")
 
 
 def write_hosted_assets(host):
@@ -711,8 +702,7 @@ def write_hosted_assets(host):
     for key, data in MAP_FRAMES.items():
         (host / MAP_FILES[key]).write_text(data)
     (assets / 'fonts').mkdir(exist_ok=True)
-    for path in (SOURCE / 'fonts').glob('*.woff2'):
-        copyfile(path, assets / 'fonts' / path.name)
+    copyfile(SONGTI_FONT, assets / 'fonts' / SONGTI_FONT.name)
     return variants
 
 

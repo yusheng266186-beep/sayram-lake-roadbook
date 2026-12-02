@@ -7,7 +7,7 @@
 .day-alert h4, .food-where h4 {
   margin: 0 0 .38rem;
   color: #355e55;
-  font: 400 1.05rem/1.35 var(--serif);
+  font: 400 1.05rem/1.35 var(--songti);
   letter-spacing: .055em;
 }
 .day-alert details, .stay-detail { margin-block-start: .53rem; border-block-start: 1px solid #426c5b2a; }
@@ -61,7 +61,7 @@
   transition: transform 390ms cubic-bezier(.2,.65,.3,1);
 }
 .directory-grid .place h3, .directory-grid .place h3 button {
-  font: 400 clamp(1.03rem,1.65vw,1.23rem)/1.36 var(--serif);
+  font: 400 clamp(1.03rem,1.65vw,1.23rem)/1.36 var(--songti);
   overflow-wrap: anywhere;
 }
 .directory-grid .place-meta { font-size: .7rem; font-weight: 450; line-height: 1.45; }
@@ -113,14 +113,14 @@
 }
 .stay-pick > img { width: 100%; height: 54px; aspect-ratio: auto; border-radius: 4px; object-fit: cover; }
 .stay-pick .fine { font-size: .72rem; }
-.stay-pick h4 { font: 400 1rem/1.35 var(--serif); margin: .17rem 0; overflow-wrap: anywhere; }
+.stay-pick h4 { font: 400 1rem/1.35 var(--songti); margin: .17rem 0; overflow-wrap: anywhere; }
 .stay-pick .links a { min-height: 33px; padding: .18rem .4rem; }
 .stay-pick .links { gap: .22rem; }
 .stay-detail summary { min-height: 42px; padding-block: .42rem; font-weight: 450; }
 .trip-route-stops { display: flex; flex-wrap: wrap; gap: .3rem .66rem; margin-top: .65rem; color: #3c695e; font-size: .77rem; }
 .trip-route-stops span { padding-inline-start: .4rem; border-inline-start: 1px solid #78634a60; }
 .point-list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-block: .54rem .19rem; }
-.point-list-heading h3 { font: 400 1rem/1.4 var(--serif); }
+.point-list-heading h3 { font: 400 1rem/1.4 var(--songti); }
 .point-list-name { min-width: 0; text-align: start; overflow-wrap: anywhere; }
 .point-kind-label { flex: none; }
 .point-visual figcaption {

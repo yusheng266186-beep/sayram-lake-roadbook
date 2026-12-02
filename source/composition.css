@@ -392,7 +392,7 @@
     border-radius:8px;
     background:var(--sheet-cool);
   }
-  .stay-overview h3 {color:#254743;font:410 clamp(1.18rem,2.45vw,1.86rem)/1.35 var(--serif)}
+  .stay-overview h3 {color:#254743;font:410 clamp(1.18rem,2.45vw,1.86rem)/1.35 var(--songti)}
   .stay-overview :is(.stay-days,.stay-price) {color:#714435}
   .stay-overview .stay-price {font-weight:420}
   .stay-card .stay-picks {
@@ -423,7 +423,7 @@
     padding:.78rem var(--sheet-pad);
     min-width:0;
   }
-  .stay-pick-copy h4 {margin:0;font:440 clamp(1rem,1.72vw,1.26rem)/1.4 var(--sans);color:#284f47}
+  .stay-pick-copy h4 {margin:0;font:440 clamp(1rem,1.72vw,1.26rem)/1.4 var(--songti);color:#284f47}
   .stay-role {color:#784c34;font-size:.8rem;line-height:1.45}
   .stay-pick-note {color:#405a50;font-size:.9rem;line-height:1.65}
   .stay-pick-copy .links {margin-block-start:auto;padding-block-start:.23rem}

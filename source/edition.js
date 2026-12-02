@@ -293,7 +293,7 @@
     if (!slides.length) return null;
     const gallery = htmlNode('figure','','place-gallery');
     const viewport = htmlNode('div','','gallery-viewport');
-    const expand=htmlNode('button','⤢','lightbox-button');
+    const expand=htmlNode('button','↗','lightbox-button');
     expand.type='button';
     const caption = htmlNode('figcaption');
     const nav = htmlNode('div','','gallery-nav');

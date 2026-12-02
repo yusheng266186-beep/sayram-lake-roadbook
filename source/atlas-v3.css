@@ -1,7 +1,4 @@
 :root {
-  --serif:"Ili Serif","Songti SC","Noto Serif CJK SC",SimSun,serif;
-  --hand:"Ili Kai","Kaiti SC",KaiTi,var(--serif);
-  --figures:"Ili Figures","SF Mono",Consolas,monospace;
   --copper:#87503e;
   --read:#304c4c;
   --soft-line:#d5cdb8;
@@ -11,19 +8,19 @@ h1,h2,h3,h4 {font-weight:400}
 .hero h1 {font-size:clamp(3.75rem,7vw,6.8rem);letter-spacing:.012em;line-height:1.13}
 .hero h1 span {font-size:.43em;letter-spacing:.13em;margin-bottom:.33em}
 .hero-deck {max-width:26em;font-size:1.11rem;line-height:1.8}
-.brand,.section-head h2,.sources h2,.day h3 {font-family:var(--serif);font-weight:400}
+.brand,.section-head h2,.sources h2,.day h3 {font-family:var(--songti);font-weight:400}
 .section-head h2 {font-size:clamp(2rem,3.85vw,3.4rem);line-height:1.24;letter-spacing:.011em}
 .section-head p {line-height:1.62}
 .day h3 {line-height:1.27;letter-spacing:.012em}
 .day-kicker,.day-facts,.day-summary,.stop-body,.place-story,.place-fact-grid {line-height:1.68}
 .day-summary {margin-bottom:1.2rem}
-.day-glance dd,.day-num,.time,.time-results dd,.ticket-line strong,.total {font-family:var(--figures);font-variant-numeric:tabular-nums;font-weight:400}
+.day-glance dd,.day-num,.time,.time-results dd,.ticket-line strong,.total {font-family:var(--songti);font-variant-numeric:tabular-nums;font-weight:400}
 .day-glance dd {font-size:clamp(.94rem,1.4vw,1.22rem)}
 .day-num {font-size:.95rem}
 .timeline summary .time {font-size:.85rem}
-.food-section :is(h2,h3) {font-family:var(--hand);font-weight:400}
+.food-section :is(h2,h3) {font-family:var(--songti);font-weight:400}
 .food-copy h3 {font-size:clamp(1.26rem,2.18vw,1.87rem);letter-spacing:.025em}
-.place h3,.point-list-button,.timeline .stop-title,.booking label,.food-kicker,.place-meta,.stay-days,.stay-price,.gallery-nav button {font-family:var(--sans);font-weight:400}
+.place h3,.point-list-button,.timeline .stop-title,.booking label,.food-kicker,.place-meta,.stay-days,.stay-price,.gallery-nav button {font-family:var(--songti);font-weight:400}
 .timeline .stop-title {line-height:1.52}
 .place h3 {line-height:1.4}
 .place h3 button,.budget-list dt,.booking summary,.day-alert summary,.alternate summary,.sources li a,.select-option[aria-selected=true] {font-weight:460}
@@ -81,11 +78,11 @@ h1,h2,h3,h4 {font-weight:400}
   opacity:.95;transform:translate(-50%,-50%);border-radius:1px;
 }
 .scale-track:has(input:active) .rail-grip::before {background:#264f4d;box-shadow:0 0 0 4px #52847e2c}
-.scale-ends {font:400 .75rem/1.35 var(--figures);letter-spacing:0}
+.scale-ends {font:400 .75rem/1.35 var(--songti);letter-spacing:0}
 .scale-result {min-height:48px;padding-top:.24rem;gap:.65rem}
 .scale-result output {font-size:.9rem;line-height:1.5}
-.scale-result output span {font:400 .8rem/1.25 var(--figures);letter-spacing:0}
-.route-tabs button {font:400 .84rem/1 var(--figures);border-radius:6px;border:1px solid transparent;min-width:36px}
+.scale-result output span {font:400 .8rem/1.25 var(--songti);letter-spacing:0}
+.route-tabs button {font:400 .84rem/1 var(--songti);border-radius:6px;border:1px solid transparent;min-width:36px}
 .route-tabs button[aria-pressed=true] {background:#e2eadc;border-color:#a1b7a9;color:#27534f}
 
 /* Directory and map share the same categories and place actions. */
@@ -117,7 +114,7 @@ h1,h2,h3,h4 {font-weight:400}
 .point-kind-label {font-size:.72rem;white-space:nowrap;color:#627369}
 .point-marker {
   position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:grid;place-items:center;
-  min-width:31px;width:31px;height:31px;background:transparent;border:0;border-radius:50%;font:400 .74rem var(--figures);
+  min-width:31px;width:31px;height:31px;background:transparent;border:0;border-radius:50%;font:400 .74rem var(--songti);
   color:#fff7db;isolation:isolate;text-shadow:0 1px 2px #233b39;
 }
 .point-marker::before,.point-kinds span::before {
@@ -135,7 +132,7 @@ h1,h2,h3,h4 {font-weight:400}
 .place.sight-card .place-top {align-items:flex-start;min-height:134px}
 .place.sight-card .place-thumb {width:96px;aspect-ratio:1.1;max-height:none}
 .sight-quick {font-size:.82rem;color:var(--read);line-height:1.52;margin:.31rem 0}
-.sight-meta {font-family:var(--figures);font-size:.68rem;color:var(--copper);line-height:1.5}
+.sight-meta {font-family:var(--songti);font-size:.68rem;color:var(--copper);line-height:1.5}
 .map-door {font-size:.76rem;color:#365e56;margin-top:.3rem}
 .js .map-door {display:inline-flex;align-items:center;gap:5px;min-height:31px}
 .map-door::before {content:"";width:6px;height:6px;border-radius:4px;background:#57796a;display:inline-block}
