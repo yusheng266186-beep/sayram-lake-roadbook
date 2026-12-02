@@ -104,7 +104,9 @@
     if (name.startsWith('place-')) {
       const index=sharePlaces.get(name.slice(6));
       const dialog=byId('place-dialog');
-      const background=history.state?.returnHash ?? '#directory';
+      const state=history.state;
+      const previous=state?.guideDialog==='image-dialog' ? state.placeReturnHash : state?.returnHash;
+      const background=typeof previous==='string' && !previous.startsWith('#place-') ? previous : '#directory';
       if (index===undefined) {
         history.replaceState(null,'','#directory');
         goToHash('#directory',scroll);
@@ -393,10 +395,13 @@
     if (typeof dialog.showModal !== 'function') return;
     byId('image-modal-title').textContent = caption;
     byId('image-modal-body').replaceChildren(artNode(key, caption, false, 'full'));
-    openDialog(dialog, opener);
+    openDialog(dialog, opener, null, null, {
+      image:{key,caption},
+      placeReturnHash:byId('place-dialog').openedHash,
+    });
   }
 
-  function openDialog(dialog, opener, shareHash=null, background=null) {
+  function openDialog(dialog, opener, shareHash=null, background=null, data={}) {
     dialog.openedBy = opener;
     dialog.openedHash = background ?? location.hash;
     dialog.shareHash=shareHash;
@@ -405,7 +410,7 @@
     if (!dialog.open) dialog.showModal();
     if (shareHash) byId('place-modal-title').focus({preventScroll:true});
     if (location.hash!==shareHash && history.state?.guideDialog!==dialog.id) {
-      history.pushState({guideDialog:dialog.id,returnHash:dialog.openedHash},'',shareHash || location.href);
+      history.pushState({guideDialog:dialog.id,returnHash:dialog.openedHash,...data},'',shareHash || location.href);
     }
   }
 
@@ -454,6 +459,15 @@
       if (dismissedDialog.shareHash) skipRestoredHash=location.hash;
       restoreDialogFocus(dismissedDialog);
       dismissedDialog = null;
+      return;
+    }
+    const state=history.state;
+    if (state?.guideDialog==='image-dialog' && state.image) {
+      if (location.hash.startsWith('#place-') && !byId('place-dialog').open) {
+        goToHash(location.hash,true);
+      }
+      const {key,caption}=state.image;
+      showImage(key,caption,document.activeElement);
       return;
     }
     const open = dialogs.findLast(dialog => dialog.open);
