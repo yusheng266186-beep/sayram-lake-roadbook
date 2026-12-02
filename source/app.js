@@ -367,13 +367,6 @@
     return a;
   }
 
-  function placeNavigationURL(place) {
-    const query=new URLSearchParams({
-      keyword:place.nav || place.address, callnative:'0', src:'sayram-field-guide',
-    });
-    return 'https://uri.amap.com/search?'+query;
-  }
-
   let toastTimeout;
   function toast(message) {
     const feedback = byId('toast');
@@ -455,14 +448,16 @@
     const button = htmlNode('button', '复制地址', 'outline');
     button.type = 'button';
     button.addEventListener('click', () => void copyAddress(place.address, button));
-    const navigation = externalLink(placeNavigationURL(place), '打开高德');
+    const navigation = amapLink(place, '打开高德');
     navigation.classList.add('place-navigate');
     actions.append(navigation,button);
     const copyStatus = htmlNode('span','','sr place-copy-status');
     copyStatus.setAttribute('role','status');
+    const address = htmlNode('address');
+    address.append(amapLink(place,place.address));
     arrival.append(
       htmlNode('p',`${place.area} · ${place.category} · 第 ${place.days.join('、')} 天`,'fine place-drawer-meta'),
-      htmlNode('address',place.address),actions,copyStatus,
+      address,actions,copyStatus,
     );
     const body = byId('place-modal-body');
     const summary = htmlNode('div','','place-story');
@@ -556,9 +551,9 @@
     panel.style.setProperty('--panel-floor',Math.max(0,innerHeight-height-top)+'px');
   }
 
-  function openLocalPanel(panel, opener) {
-    opener.setAttribute('aria-expanded','true');
-    openDialog(panel,opener,null,null,{control:opener.id});
+  function openLocalPanel(panel, opener, data={}) {
+    opener?.setAttribute('aria-expanded','true');
+    openDialog(panel,opener,null,null,{control:opener?.id,...data});
     positionLocalPanels();
     one('h2',panel).focus({preventScroll:true});
   }
@@ -670,6 +665,14 @@
       dialog.mapTarget=null;
       dialog.close();
       closed=dialog;
+    }
+    if (state.guideDialog==='amap-dialog' && state.amapPlace) {
+      if (location.hash.startsWith('#place-')) goToHash(location.hash);
+      const remembered=byId('amap-dialog').openedBy;
+      const opener=remembered?.isConnected && remembered.dataset.amap===state.amapPlace ? remembered
+        : one('#place-dialog[open] .place-navigate');
+      showAmap(state.amapPlace,opener);
+      return;
     }
     if (state.control) {
       if (!byId(state.guideDialog)?.open) byId(state.control)?.click();
@@ -888,8 +891,10 @@
   calculate();
   if (history.state?.guideEntry) history.scrollRestoration='manual';
   else writeGuideEntry('replaceState',history.state || {});
+  const pendingAmap = takeAmapHandoff();
   requestAnimationFrame(()=>{
     if (location.hash) readGuideLocation();
     else rememberReading();
+    if (pendingAmap) requestAnimationFrame(()=>showAmap(pendingAmap,one('#place-dialog[open] .place-navigate')));
   });
 })();

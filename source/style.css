@@ -156,8 +156,8 @@ details[open]>summary::after {content:"−"}
 .place h3 button {border:0;padding:0;background:none;text-align:left;font:inherit;text-decoration:none}
 .place h3 button:hover {color:var(--copper)}
 .place-address {font-size:.8rem;color:var(--muted);margin:.18rem 0}
-.place details,.place-nav-static {font-size:.83rem}
-.js .place details,.js .place-nav-static,.js .place-static-name {display:none}
+.place details {font-size:.83rem}
+.js .place details,.js .place-static-name {display:none}
 .js .place-link {display:inline-block}
 .place-link {display:none}
 #no-places {margin-top:1rem}

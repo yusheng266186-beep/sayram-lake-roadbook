@@ -91,10 +91,11 @@
       meta.title=meta.textContent;
       if (place) {
         pointQuickAction.dataset.place=selection.index;
-        pointQuickNav.href=placeNavigationURL(place);
-        pointQuickNav.setAttribute('aria-label','导航到'+place.title);
+        setAmapLink(pointQuickNav,place);
       } else {
         delete pointQuickAction.dataset.place;
+        delete pointQuickNav.dataset.amap;
+        pointQuickNav.removeAttribute('href');
       }
     }
     updatePointQuick(true);
@@ -354,7 +355,7 @@
     const button=htmlNode('button','打开地点档案','small-action');
     button.type='button';button.dataset.place=String(index);
     const source=externalLink(place.coordinate.source,'位置来源');
-    links.append(externalLink(placeNavigationURL(place),'导航'),button,source);
+    links.append(amapLink(place,'打开高德'),button,source);
     presentPoint('place',place.image,place.artCaption,meta,name,htmlNode('p',summary,'point-note'),details,links);
     if (center || quickSelection || changed) {
       showPointQuick({index,name:place.title});

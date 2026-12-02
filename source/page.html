@@ -397,6 +397,21 @@
  <div id="place-modal-body"></div>
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-modal-title"><div class="dialog-head"><h2 id="image-modal-title"></h2><button class="dialog-close" type="button" aria-label="关闭大图">×</button></div><div id="image-modal-body"></div></dialog>
+<dialog id="amap-dialog" class="guide-panel amap-panel" aria-labelledby="amap-title" data-local-dialog>
+ <header class="guide-panel-head"><div><p>高德地图</p><h2 id="amap-title" tabindex="-1" autofocus></h2></div><button class="dialog-close" type="button" aria-label="关闭地图打开方式">×</button></header>
+ <div class="guide-panel-body amap-body">
+  <p id="amap-address" class="amap-address"></p>
+  <p id="amap-browser-help" class="amap-browser-help" hidden>点右上角「···」，选「在浏览器打开」，再点「在高德 App 打开」。</p>
+  <div class="amap-actions">
+   <a id="amap-native" class="primary" hidden>在高德 App 打开</a>
+   <button id="amap-copy-browser" class="primary" type="button" hidden>复制链接到浏览器</button>
+   <a id="amap-web" class="outline" target="_blank" rel="noopener">在高德网页查看</a>
+  </div>
+  <a id="amap-retry" class="amap-retry small-action" hidden>用网页唤起高德 App</a>
+  <p id="amap-copy-status" class="fine" role="status" hidden></p>
+  <p id="amap-copy-text" class="amap-copy-text" tabindex="0" hidden></p>
+ </div>
+</dialog>
 <dialog id="guide-menu" class="guide-panel guide-menu" aria-labelledby="guide-menu-title" data-local-dialog>
  <header class="guide-panel-head"><div><p>赛里木湖畔</p><h2 id="guide-menu-title" tabindex="-1" autofocus>攻略目录</h2></div><button class="dialog-close" type="button" aria-label="关闭攻略目录">×</button></header>
  <div class="guide-panel-body" id="guide-menu-body"></div>

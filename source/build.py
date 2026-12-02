@@ -28,10 +28,44 @@ def external(url, label):
     return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}</a>'
 
 
-def navigation(name):
-    return 'https://uri.amap.com/search?' + urlencode({
-        'keyword': name, 'callnative': 0, 'src': 'sayram-field-guide',
-    })
+AMAP_SOURCE = 'sayram-field-guide'
+AMAP_CITIES = {'自贡': '自贡市', '成都': '成都市', '伊宁': '伊宁市', '赛里木湖': '博乐市', '霍城': '霍城县', '特克斯': '特克斯县'}
+AMAP_KEYWORDS = {
+    '伊犁伊宁国际机场': '伊宁机场',
+    '果子沟松树头观桥区': '果子沟松树头',
+    '惠远古城·伊犁将军府': '伊犁将军府',
+    '伊犁老城·喀赞其': '伊犁老城喀赞其',
+}
+
+
+def amap_url(path, **params):
+    return 'https://uri.amap.com/' + path + '?' + urlencode({**params, 'src': AMAP_SOURCE, 'callnative': 1})
+
+
+def amap_destination(place):
+    name = place['title']
+    area = place['area']
+    keyword = place.get('nav') or AMAP_KEYWORDS.get(name, name)
+    if area == '赛里木湖' and name in {'月亮湾', '点将台', '克勒涌珠', '西海草原', '天鹅乐水', '松树头'}:
+        keyword = '赛里木湖' + name
+    city = AMAP_CITIES[area]
+    # Prefix short names only for the app protocol, which has no city parameter.
+    scope = '赛里木湖' if area == '赛里木湖' else city
+    qualified = keyword if scope.rstrip('市县') in keyword else scope + ' ' + keyword
+    url = amap_url('search', keyword=keyword, city=city)
+    target = {'query': qualified, 'url': url}
+    coordinate = place.get('coordinate', {})
+    evidence = coordinate.get('source', '')
+    exact = coordinate.get('precision') == 'point'
+    poi = re.fullmatch(r'https://www\.amap\.com/place/(B[0-9A-Z]+)', evidence)
+    if poi and (exact or name == '天府机场站'):
+        target['url'] = amap_url('marker', poiid=poi[1])
+    elif exact and evidence.startswith('https://www.openstreetmap.org/'):
+        # Only these exact points have an established WGS84 coordinate source.
+        lon, lat = coordinate['lon'], coordinate['lat']
+        target['position'] = [lon, lat]
+        target['url'] = amap_url('marker', position=f'{lon},{lat}', name=name, coordinate='wgs84')
+    return target
 
 
 def money(left, right):
@@ -243,6 +277,8 @@ def find_place(value):
     def compact(name):
         return re.sub(r'[\W_]+', '', name).lower()
     key = compact(LOCATION_ALIASES.get(value, value))
+    if not key:
+        return None
     for index, place in enumerate(places):
         if compact(place['title']) == key or compact(place.get('formerTitle', '')) == key:
             return index
@@ -253,20 +289,36 @@ def find_place(value):
 def place_action(name, label):
     if not name:
         return ''
-    site = external(navigation(name), label)
     loc = find_place(name)
     if loc is None:
-        return site
-    p = places[loc]
-    return external(navigation(p.get('nav') or p['address']), label).replace(' href=', f' data-place="{loc}" href=', 1)
+        return external(amap_url('search', keyword=name), label)
+    return external(places[loc]['amap']['url'], label).replace(' href=', f' data-place="{loc}" href=', 1)
+
+
+def amap_action(place, label='高德地图', css=''):
+    link = external(place['amap']['url'], label)
+    attrs = (f' data-amap="{esc(place["shareId"])}" aria-haspopup="dialog"'
+             f' aria-label="{esc("高德地图 · " + place["title"])}"')
+    if css:
+        attrs += f' class="{esc(css)}"'
+    return link.replace(' href=', attrs + ' href=', 1)
+
+
+def amap_for_place(name, label='高德地图'):
+    loc = find_place(name)
+    if loc is not None:
+        return amap_action(places[loc], label)
+    return external(amap_url('search', keyword=name), label) if name else ''
 
 
 def render_stop(day, index, stop):
     location = ('<a href="#lake" data-follow="lake">查看湖岸停靠图</a>' if stop['place'] == '赛里木湖景区'
-                else place_action(stop['place'], '查看地点与导航'))
+                else place_action(stop['place'], '查看地点详情'))
+    destination = (amap_for_place('赛里木湖景区新游客中心', '高德地图 · 东门')
+                   if stop['place'] == '赛里木湖景区' else amap_for_place(stop['place']))
     return f'''<details id="day-{day}-stop-{index + 1}">
       <summary><span class="time">{esc(stop['time'])}</span><span class="stop-title">{esc(stop['title'])}<span class="stop-tag">{esc(stop['tag'])}</span></span></summary>
-      <div class="stop-body">{short_paragraphs(stop['detail'])}{location}</div>
+      <div class="stop-body">{short_paragraphs(stop['detail'])}{f'<div class="links">{location}{destination}</div>' if location or destination else ''}</div>
     </details>'''
 
 
@@ -437,13 +489,13 @@ def render_route_days():
 def render_alternates():
     return ''.join(f'''<details class="alternate"><summary><span class="alternate-day">第 {a['day']} 天</span><span>{esc(a['title'])}</span></summary>
     <div class="alternate-body"><p>{esc(a['trigger'])}</p><ol>{''.join(f'<li>{esc(step)}</li>' for step in a['steps'])}</ol>
-    <div class="links"><a href="#day-{a['day']}">回第 {a['day']} 天</a>{place_action(a['place'], '查替换地点')}</div></div></details>'''
+    <div class="links"><a href="#day-{a['day']}">回第 {a['day']} 天</a>{amap_for_place(a['place'], '在高德查看备选')}</div></div></details>'''
         for a in sorted(editorial['alternates'], key=lambda entry: entry['day']))
 
 
 def render_atlas():
     return ''.join(f'''<article class="atlas-card{' is-current' if i == 0 else ''}" data-atlas="{i}">
-      <div class="atlas-copy"><p class="fine">{esc(meta)}</p><h3>{esc(title)}</h3><p>{esc(copy)}</p>{place_action(place, '查看停靠位置')}</div>
+      <div class="atlas-copy"><p class="fine">{esc(meta)}</p><h3>{esc(title)}</h3><p>{esc(copy)}</p><div class="links">{place_action(place, '停靠详情')}{amap_for_place(place)}</div></div>
       <figure class="spread-art">{picture(image, title + '旅行插画')}</figure></article>'''
       for i, (image, title, meta, copy, place) in enumerate(ATLAS))
 
@@ -452,7 +504,6 @@ def render_place(p, i):
     title = esc(p['title'])
     address = esc(p['address'])
     card_picture = picture(p['image'], p.get('artCaption', p['title']), 'place-thumb') if p.get('image') else ''
-    target = navigation(p.get('nav') or p['address'])
     quick = ''
     if p.get('gallery'):
         angles = len(p['gallery'])
@@ -467,9 +518,8 @@ def render_place(p, i):
     return f'''<article class="place{css_class}" data-place-card="{i}">
      <div class="place-top"><figure class="place-plate">{card_picture}</figure><div class="place-card-copy"><p class="place-meta">{esc(p['area'])} · {esc(p['category'])}</p>
      <h3><span class="place-static-name">{title}</span><button class="place-link" type="button" data-place="{i}">{title}</button></h3>
-     {quick}{glimpse}<p class="place-address place-static">{address}</p>{marker}</div></div>
+     {quick}{glimpse}<p class="place-address place-static">{address}</p><div class="links place-card-actions">{marker}{amap_action(p, css='map-door')}</div></div></div>
      <details class="reading-drawer"><summary><span class="drawer-label">停靠提示</span></summary><div class="drawer-body">{short_paragraphs(p['detail'])}</div></details>
-     <div class="place-nav-static">{external(target, '高德查找')}</div>
     </article>'''
 
 
@@ -509,12 +559,12 @@ def render_food(f, position):
      <details class="reading-drawer dish-details"><summary><span class="drawer-label">吃法与位置</span></summary>
       <div class="drawer-body">{short_paragraphs(remaining, 'food-detail') if remaining else ''}
        <div class="food-where"><h4>到哪里吃</h4>{short_paragraphs(f['venue'], 'food-detail')}</div>
-       <div class="links">{place_action(venue, '打开餐饮地点')}{map_link}
+       <div class="links">{place_action(venue, '餐饮地点详情')}{map_link}
        {external(f['source'], '餐食资料') if f.get('source') else ''}</div>
       </div>
      </details>
      <div class="dish-actions"><a class="quiet-link" href="#{food_target}">{food_target_label}</a>
-      {place_action(venue, display_venue) if display_venue else ''}</div>
+      {amap_for_place(venue, display_venue) if display_venue else ''}</div>
      </div></article>'''
 
 
@@ -536,7 +586,7 @@ def render_stay(s, index):
         choices.append(f'''<article class="stay-pick"><figure>{card_art}</figure><div class="stay-pick-copy">
         <p class="stay-role">{label}</p><h4>{esc(place['title'])}</h4><p class="stay-pick-note">{esc(lead)}</p>
         <p class="fine place-static">{esc(place['address'])}</p>
-        <div class="links">{place_action(place['title'], '看图与地点')}{external(s[field+'Url'], '查房价')}</div>
+        <div class="links">{place_action(place['title'], '看图与地点')}{amap_action(place)}{external(s[field+'Url'], '查房价')}</div>
         </div></article>''')
     area = ('yining', 'lake', 'tekes')[index]
     return f'''<article class="stay-card{' is-current' if index == 0 else ''}" id="stay-{area}" data-stay-card="{index}" data-stay-scene="{esc(s['image'])}">
@@ -583,7 +633,7 @@ def render_return():
         cards.append(f'''<li class="return-stop" id="return-stop-{index}" data-return-scene="{art}">
           <figure class="return-figure">{picture(art, caption)}{enlarge(art, caption)}</figure>
           <div class="return-stop-copy"><p class="return-segment">{esc(segment)}</p><h3>{esc(title)}</h3><p class="return-stop-note">{esc(fact)}</p>
-           <div class="links">{place_action(name, '查地址与导航')}</div></div></li>''')
+           <div class="links">{place_action(name, '查看地点详情')}{amap_action(place)}</div></div></li>''')
     return ''.join(tabs), ''.join(cards)
 
 
@@ -634,12 +684,23 @@ budget_subtotals = {
 }
 totals = [sum(bounds) for bounds in zip(*budget_subtotals.values())]
 room_plans = {5: '5 人住两间双床房，另留一间单住。', 6: '6 人住三间双床房，每间两人。'}
-return_tabs, return_stops = render_return()
-lake_booking = next(source['url'] for source in logistics['sources'] if source.get('key') == 'lake-booking')
 for place in places:
     name = place.get('formerTitle') or place['title']
     place['shareId'] = sha256(name.encode()).hexdigest()[:12]
+    place['amap'] = amap_destination(place)
 assert len({place['shareId'] for place in places}) == len(places)
+return_tabs, return_stops = render_return()
+lake_booking = next(source['url'] for source in logistics['sources'] if source.get('key') == 'lake-booking')
+
+
+def transfer_map_links(title):
+    destinations = {
+        '去程 · 自贡站接成都天府': ('自贡站', '天府机场站', '成都天府国际机场'),
+        '返程 · 伊宁直飞，当晚回自贡': ('伊犁伊宁国际机场', '天府机场站', '自贡站'),
+        '赛湖与喀拉峻 · 两种进景区方式': ('赛里木湖景区新游客中心', '喀拉峻布拉克门票站'),
+    }.get(title, ())
+    links = ''.join(amap_for_place(name, name) for name in destinations)
+    return f'<div class="links" aria-label="高德地图">{links}</div>' if links else ''
 
 def source_text(*files):
     return '\n'.join((SOURCE / file).read_text() for file in files if (SOURCE / file).is_file())
@@ -663,7 +724,7 @@ def encode_json(data):
 
 def guide_data(hosted):
     data = {'website':'https://yusheng266186-beep.github.io/sayram-lake-roadbook/',
-            'places': places, 'budgets': budgets, 'roomPlans': room_plans, 'mapLabels': map_labels,
+            'places': places, 'amapSource': AMAP_SOURCE, 'budgets': budgets, 'roomPlans': room_plans, 'mapLabels': map_labels,
             'regions': {r['id']:r['areas'] for r in editorial['regions']}}
     if hosted:
         data['maps'] = {key: {k: value for k, value in map_data.items() if k != 'features'}
@@ -716,11 +777,11 @@ doc = {
     'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css', 'controls.css', 'guide-index.css'),
     'FONTLICENSES': '\n\n'.join('\n'.join(line.rstrip() for line in path.read_text().splitlines())
                               for path in sorted((SOURCE / 'fonts').glob('*-OFL.txt'))),
-    'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('interaction.js', 'atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js', 'clock.js')),
+    'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('interaction.js', 'atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js', 'clock.js', 'amap.js')),
     'TRIPFRAMES': render_route_days(),
     'ROUTETABS': '<button type="button" data-route-day="0" aria-pressed="true">全程</button>' + ''.join(f'<button type="button" data-route-day="{d["id"]}" aria-label="预览第 {d["id"]} 天 · {esc(d["short"])}" aria-pressed="false">{d["id"]:02}</button>' for d in days),
     'ALTERNATES': render_alternates(),
-    'RETURNPLACES': ''.join(place_action(name, name) for name in ['全季酒店（伊宁国际机场六星街景区店）','伊犁伊宁国际机场','天府机场站','自贡站']),
+    'RETURNPLACES': ''.join(amap_for_place(name, name) for name in ['全季酒店（伊宁国际机场六星街景区店）','伊犁伊宁国际机场','天府机场站','自贡站']),
     'RETURNTABS': return_tabs,
     'RETURNSTOPS': return_stops,
     'OVERVIEW': ''.join(f'<li><a href="#day-{d["id"]}">{esc(d["short"])}</a><span>{esc(place)}</span></li>' for d,place in zip(days,NIGHT_STOPS)),
@@ -736,7 +797,7 @@ doc = {
     'PAIRING': ''.join(f'<article><p>{esc(x["area"])}</p><h3>{esc(x["title"])}</h3><p>{esc(x["note"])}</p></article>' for x in more_food['pairing']),
     'STAYS': ''.join(render_stay(stay, i) for i,stay in enumerate(logistics['stays'])),
     'TRANSFERS': ''.join(f'<details class="reading-drawer"><summary><span class="drawer-label">{esc(t["title"])}</span></summary>'
-                         f'<div class="drawer-body">{short_paragraphs(t["detail"])}</div></details>' for t in logistics['transfers']),
+                         f'<div class="drawer-body">{short_paragraphs(t["detail"])}{transfer_map_links(t["title"])}</div></details>' for t in logistics['transfers']),
     'DEFAULTTOTAL': money(*totals),
     'DEFAULTPERSON': f'{money(*(round(x / 5) for x in totals))} / 人',
     'PERSONSUBTOTAL': money(*budget_subtotals['person']),
