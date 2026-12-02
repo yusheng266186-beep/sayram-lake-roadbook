@@ -44,13 +44,14 @@ ART = {p.stem: p for p in sorted((SOURCE / 'art').glob('*.webp')) if not p.stem.
 BLANK_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 
-def picture(key, label='', css='', eager=False):
+def picture(key, label='', css='', eager=False, size=''):
     classname = f' class="{css}"' if css else ''
     loading = '' if eager else ' loading="lazy"'
+    variant = f' data-art-size="{size}"' if size else ''
     if key not in ART:
         raise ValueError(f'Missing illustration: {key}')
     return (f'<img{classname}{loading} decoding="async" src="{BLANK_PIXEL}" '
-            f'data-art="{key}" style="--photo:var(--asset-{key})" alt="{esc(label)}">')
+            f'data-art="{key}"{variant} style="--photo:var(--asset-{key})" alt="{esc(label)}">')
 
 
 def asset_url(path, hosted):
@@ -63,18 +64,18 @@ def asset_url(path, hosted):
     return url
 
 
-def hero_picture(hosted):
-    if not hosted:
-        return '<picture class="hero-picture">' + picture(
-            'cover', '赛里木湖青蓝水面、湖岸草甸与远处天山', 'hero-img', eager=True
-        ) + '</picture>'
-    portrait = asset_url(ART['cover-phone'], hosted)
-    landscape = asset_url(ART['cover'], hosted)
-    return ('<picture class="hero-picture">'
-            f'<source media="(max-width: 700px) and (orientation: portrait)" srcset="{portrait}">'
-            f'<img class="hero-img" src="{landscape}" fetchpriority="high" decoding="async" '
-            'width="1536" height="1024" alt="赛里木湖青蓝水面、湖岸草甸与远处天山">'
-            '</picture>')
+def hero_preload():
+    portrait, landscape = (json.dumps(asset_url(ART[key], True)) for key in ('cover-phone','cover'))
+    return f'''<script>
+    if (!location.hash || location.hash==='#top') {{
+      const cover=document.createElement('link');
+      cover.rel='preload';
+      cover.as='image';
+      cover.fetchPriority='high';
+      cover.href=matchMedia('(max-width:700px) and (orientation:portrait)').matches ? {portrait} : {landscape};
+      document.head.append(cover);
+    }}
+    </script>'''
 
 
 def enlarge(key, label):
@@ -96,6 +97,16 @@ DAY_INTROS = [
     '留一整天给喀拉峻，从布拉克接驳去鲜花台和猎鹰台。',
     '回伊宁逛喀赞其，晚饭后核对第二天的接驳。',
     '伊宁还车飞天府，同场接高铁回自贡。',
+]
+DAY_QUICK = [
+    ('自贡站集合', '到天府机场后转航站楼', '#day-1-stop-2', '伊宁 · 全季六星街店'),
+    ('伊宁住处退房', '经 G30 果子沟去赛湖东门', '#day-2-stop-2', '赛湖东门外 · 赛湖星辰'),
+    ('赛湖东门新游客中心', '东门核销，确认区间车回程', '#lake', '赛湖东门外 · 赛湖星辰'),
+    ('赛湖东门镇退房', '四宫村花田按当天开放入口走', '#day-4-stop-2', '伊宁 · 全季六星街店'),
+    ('伊宁住处退房', '驾车到特克斯，傍晚步行逛城', '#day-5-stop-2', '特克斯 · 全季八卦城店'),
+    ('特克斯住处集合', '布拉克检票，乘区间车进草原', '#day-6-stop-2', '特克斯 · 全季八卦城店'),
+    ('特克斯住处退房', '沿河谷回伊宁，先午饭再放箱', '#day-7-stop-2', '伊宁 · 全季六星街店'),
+    ('伊宁住处退房', '天府机场站同场接高铁', '#return-form', '当晚返回自贡'),
 ]
 locations = json_file('places')
 logistics = json_file('logistics')
@@ -271,6 +282,10 @@ def render_day(d):
     special = f'<span class="feature-tag">{features[number]}</span>' if number in features else ''
     caption = d['caption']
     stay = place_action(d['stay'], d['stay']) if number < 8 else esc(d['stay'])
+    start, access, access_link, night = DAY_QUICK[number - 1]
+    night_link = place_action(d['stay'], night) if number < 8 else f'<a href="#return">{esc(night)}</a>'
+    facts = facts_panel(plan['facts'])
+    endpoints = day_endpoints(number, d['stops'])
     prev = f'<a href="#day-{number - 1}">上一天 · {esc(days[number - 2]["short"])}</a>' if number > 1 else '<a href="#transport">去程与用车</a>'
     nxt = f'<a href="#day-{number + 1}">下一天 · {esc(days[number]["short"])}</a>' if number < 8 else '<a href="#return">返程倒推</a>'
     return f'''<article class="day {theme}{' is-current' if number == 1 else ''}" id="day-{number}" data-day-scene="{d['image']}" aria-labelledby="day-title-{number}">
@@ -286,11 +301,16 @@ def render_day(d):
      </header>
      <div class="day-spread">
        <div class="day-at-a-glance">
-        <div class="day-plan-head"><h4>当天要点</h4><span>夜宿 · {esc(NIGHT_STOPS[number-1])}</span></div>
-        {facts_panel(plan["facts"])}
+        <div class="day-plan-head"><h4>当天要点</h4><span class="day-night-wide">夜宿 · {esc(NIGHT_STOPS[number-1])}</span></div>
+        <ul class="day-quick phone-only">
+         <li><span>首站</span><a href="#day-{number}-stop-1">{esc(start)} <small>{esc(d['stops'][0]['time'])}</small></a></li>
+         <li><span>怎么接</span><a href="{access_link}">{esc(access)}</a></li>
+         <li><span>{'回到家' if number == 8 else '今晚住'}</span>{night_link}</li>
+        </ul>
+        {facts}
         <p class="day-watch">{keep_place_names(plan['note'])}</p>
         <p class="day-transit"><span>当天交通</span>{keep_place_names(d['transit'])}</p>
-        {day_endpoints(number, d['stops'])}
+        {endpoints}
        </div>
        <div class="day-plan">
         <details class="reading-drawer day-schedule" id="day-{number}-schedule" open data-fold-on-load>
@@ -305,7 +325,7 @@ def render_day(d):
         </details>
         <details class="reading-drawer">
          <summary><span class="drawer-label">交通与夜宿</span></summary>
-         <div class="drawer-body">{short_paragraphs(d['summary'])}<dl class="day-facts">
+         <div class="drawer-body"><div class="day-departure-detail phone-only">{facts}{endpoints}</div>{short_paragraphs(d['summary'])}<dl class="day-facts">
           <div><dt>交通</dt><dd>{esc(d['transit'])}</dd></div><div><dt>夜宿</dt><dd>{stay}</dd></div>
          </dl></div>
         </details>
@@ -368,7 +388,7 @@ def render_place_shelves():
         ]
         indices = list(dict.fromkeys(selected + area_cards))
         accounted_for += indices
-        previews = ''.join(picture(places[i]['image']) for i in selected[:2])
+        previews = ''.join(picture(places[i]['image'], size='thumb') for i in selected[:2])
         cards = ''.join(render_place(places[i], i) for i in indices)
         image, href, title, note = PLACE_TRAVEL_LINKS[key]
         companion = f'''<article class="place place-companion interactive" hidden>
@@ -433,8 +453,10 @@ def render_place(p, i):
     if p.get('gallery'):
         angles = len(p['gallery'])
         quick = f'<p class="sight-meta">{esc(p["duration"])} <span>·</span> {angles} 幅</p>'
+    point = p.get('coordinate')
+    west, south, east, north = maps['ili']['bounds']
     marker = (f'<a class="map-door interactive" href="#trip-points" data-poi-target="{i}">地图定位</a>'
-              if p.get('coordinate') and p['category'] in ('景点','住宿','餐饮') else '')
+              if point and west <= point['lon'] <= east and south <= point['lat'] <= north else '')
     css_class = ' sight-card' if p['category'] == '景点' else ''
     lead = (p.get('feature') or p['detail']).partition('。')[0] + '。'
     glimpse = f'<p class="place-glimpse">{esc(lead)}</p>'
@@ -494,7 +516,7 @@ def render_food(f, position):
 def render_food_picker():
     return ''.join(
         f'''<button type="button" class="dish-choice" data-food-choice="{i}" aria-controls="dish-{i}" aria-pressed="{str(i == 0).lower()}">
-        {picture(f['image'])}<span>{esc(f['title'])}</span></button>'''
+        {picture(f['image'],size='thumb')}<span>{esc(f['title'])}</span></button>'''
         for i, f in enumerate(foods)
     )
 
@@ -553,7 +575,7 @@ def render_return():
         tabs.append(f'''<button type="button" data-return-tab="{index}" aria-controls="return-stop-{index}" aria-pressed="{str(index == 0).lower()}">
           <strong>{esc(title)}</strong><span>{esc(segment)}</span></button>''')
         cards.append(f'''<li class="return-stop" id="return-stop-{index}" data-return-scene="{art}">
-          <figure class="return-figure">{picture(art, caption, eager=index == 0)}{enlarge(art, caption)}</figure>
+          <figure class="return-figure">{picture(art, caption)}{enlarge(art, caption)}</figure>
           <div class="return-stop-copy"><p class="return-segment">{esc(segment)}</p><h3>{esc(title)}</h3><p class="return-stop-note">{esc(fact)}</p>
            <div class="links">{place_action(name, '查地址与导航')}</div></div></li>''')
     return ''.join(tabs), ''.join(cards)
@@ -608,26 +630,94 @@ totals = [sum(bounds) for bounds in zip(*budget_subtotals.values())]
 room_plans = {5: '5 人住两间双床房，另留一间单住。', 6: '6 人住三间双床房，每间两人。'}
 return_tabs, return_stops = render_return()
 lake_booking = next(source['url'] for source in logistics['sources'] if source.get('key') == 'lake-booking')
+for place in places:
+    name = place.get('formerTitle') or place['title']
+    place['shareId'] = sha256(name.encode()).hexdigest()[:12]
+assert len({place['shareId'] for place in places}) == len(places)
 
 def source_text(*files):
     return '\n'.join((SOURCE / file).read_text() for file in files if (SOURCE / file).is_file())
 
 
-def art_styles(hosted=False):
-    return ':root{' + ''.join(
-        f'--asset-{key}:url("{asset_url(path, hosted)}");'
-        for key, path in ART.items()
-    ) + '}'
+MAP_FRAMES = {
+    key: json.dumps({'features': maps[key]['features'], 'contours': contours[key]}, separators=(',', ':'))
+    for key in contours
+}
+MAP_FILES = {
+    key: f'./assets/maps/{key}-{sha256(data.encode()).hexdigest()[:10]}.json'
+    for key, data in MAP_FRAMES.items()
+}
+FONTS = [
+    ('serif','Ili Serif','350 560'), ('sans','Ili Sans','350 620'),
+    ('kai','Ili Kai','400'), ('numerals','Ili Figures','400'),
+]
+PHOTO_SIZES = {'view': (860, 82), 'thumb': (280, 76)}
+
+
+def encode_json(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+
+def guide_data(hosted):
+    data = {'website':'https://yusheng266186-beep.github.io/sayram-lake-roadbook/',
+            'places': places, 'budgets': budgets, 'roomPlans': room_plans, 'mapLabels': map_labels,
+            'regions': {r['id']:r['areas'] for r in editorial['regions']}}
+    if hosted:
+        data['maps'] = {key: {k: value for k, value in map_data.items() if k != 'features'}
+                        for key, map_data in maps.items()}
+        data['mapFiles'] = MAP_FILES
+        data['contours'] = {}
+    else:
+        data.update(maps=maps, contours=contours)
+    return encode_json(data)
+
+
+def font_styles(hosted):
+    styles = []
+    for name, family, weight in FONTS:
+        path = SOURCE / 'fonts' / f'{name}.woff2'
+        if not path.is_file():
+            continue
+        content = path.read_bytes()
+        url = (f'./assets/fonts/{path.name}?v={sha256(content).hexdigest()[:10]}' if hosted
+               else 'data:font/woff2;base64,' + b64encode(content).decode())
+        styles.append(f"@font-face{{font-family:'{family}';src:url({url}) format('woff2');"
+                      f"font-weight:{weight};font-display:swap;}}")
+    return ''.join(styles)
+
+
+def write_hosted_assets(host):
+    from PIL import Image
+
+    assets = host / 'assets'
+    assets.mkdir(parents=True, exist_ok=True)
+    for size in PHOTO_SIZES:
+        (assets / size).mkdir(exist_ok=True)
+    variants = {}
+    for key, path in ART.items():
+        copyfile(path, assets / path.name)
+        if key.startswith(('atlas-', 'mark')):
+            continue
+        with Image.open(path) as original:
+            for size, (edge, quality) in PHOTO_SIZES.items():
+                if max(original.size) <= edge:
+                    continue
+                scaled = original.copy()
+                scaled.thumbnail((edge, edge), Image.Resampling.LANCZOS)
+                url = f'./assets/{size}/{path.name}'
+                scaled.save(host / url, 'WEBP', quality=quality, method=6)
+                variants[f'{key}-{size}'] = url
+    (assets / 'maps').mkdir(exist_ok=True)
+    for key, data in MAP_FRAMES.items():
+        (host / MAP_FILES[key]).write_text(data)
+    (assets / 'fonts').mkdir(exist_ok=True)
+    for path in (SOURCE / 'fonts').glob('*.woff2'):
+        copyfile(path, assets / 'fonts' / path.name)
+    return variants
 
 
 doc = {
     'STYLE': source_text('style.css', 'edition.css', 'atlas-v3.css', 'reading-v4.css', 'map-polish.css', 'atmosphere.css', 'typography.css', 'drawers.css', 'field-guide.css', 'composition.css', 'closing-chapters.css', 'phone.css', 'interaction.css', 'controls.css'),
-    'FONTS': ''.join(
-        f"@font-face{{font-family:'{family}';src:url(data:font/woff2;base64,{b64encode(path.read_bytes()).decode()}) format('woff2');font-weight:{weight};font-display:swap;}}"
-        for file, family, weight in [('serif','Ili Serif','350 560'),('sans','Ili Sans','350 620'),
-                                     ('kai','Ili Kai','400'),('numerals','Ili Figures','400')]
-        if (path := SOURCE / 'fonts' / f'{file}.woff2').is_file()
-    ),
     'FONTLICENSES': '\n\n'.join('\n'.join(line.rstrip() for line in path.read_text().splitlines())
                               for path in sorted((SOURCE / 'fonts').glob('*-OFL.txt'))),
     'SCRIPT': (SOURCE / 'app.js').read_text().replace('  /* EDITION */', source_text('interaction.js', 'atmosphere.js', 'maps.js', 'edition.js', 'atlas-v3.js', 'collections.js')),
@@ -664,18 +754,23 @@ doc = {
     'SOURCES': render_sources(),
     'SOURCEPHOTO': picture('sunset', '赛里木湖南岸暮色，旅行插画') + picture('flower', '喀拉峻鲜花台，旅行插画'),
     'LAKEBOOKING': external(lake_booking, '赛湖预约公告'),
-    'DATA': json.dumps({'places': places, 'budgets': budgets, 'roomPlans': room_plans, 'maps': maps, 'contours': contours, 'mapLabels': map_labels,
-                        'regions': {r['id']:r['areas'] for r in editorial['regions']}}, ensure_ascii=False, separators=(',', ':')).replace('<','\\u003c'),
+    'HEROIMG': '<picture class="hero-picture">' + picture(
+        'cover', '赛里木湖青蓝水面、湖岸草甸与远处天山', 'hero-img'
+    ) + '</picture>',
 }
 doc.update({key.upper(): picture(key, '', 'mark', eager=True) for key in ART if key.startswith('mark')})
 template = (SOURCE / 'page.html').read_text()
 offline_name = '赛里木湖畔-伊犁八日.html'
 
 
-def render_page(hosted=False):
+def render_page(hosted=False, variants=None):
+    art_urls = {key: asset_url(path, hosted) for key, path in ART.items()}
+    art_urls.update(variants or {})
     fields = doc | {
-        'ARTSTYLE': art_styles(hosted),
-        'HEROIMG': hero_picture(hosted),
+        'ARTSTYLE': ':root{' + ''.join(f'--asset-{key}:url("{url}");' for key, url in art_urls.items()) + '}',
+        'FONTS': font_styles(hosted),
+        'HEROPRELOAD': hero_preload() if hosted else '',
+        'DATA': guide_data(hosted),
         'OFFLINEFILE': './sayram-offline.zip' if hosted else './index.html',
         'OFFLINENAME': 'sayram-offline.zip' if hosted else offline_name,
         'OFFLINELABEL': '下载离线 HTML（ZIP）' if hosted else '下载离线 HTML',
@@ -690,11 +785,8 @@ page = render_page()
 
 if directory := os.environ.get('SAYRAM_SITE_DIST'):
     host = Path(directory)
-    assets = host / 'assets'
-    assets.mkdir(parents=True, exist_ok=True)
-    for path in ART.values():
-        copyfile(path, assets / path.name)
-    (host / 'index.html').write_text(render_page(hosted=True))
+    variants = write_hosted_assets(host)
+    (host / 'index.html').write_text(render_page(hosted=True, variants=variants))
     bundle = host / 'sayram-offline.zip'
     with ZipFile(bundle, 'w', ZIP_DEFLATED, compresslevel=6) as archive:
         archive.write(ROOT / offline_name, offline_name)

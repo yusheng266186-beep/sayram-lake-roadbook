@@ -150,6 +150,47 @@
   .day-spread .day-photo img {aspect-ratio:1.72}
   .day-spread .day-photo figcaption {gap:.65rem;padding-block:.45rem;font-size:.75rem}
   .day-spread .day-at-a-glance {gap:.72rem}
+  .day-at-a-glance > :is(.day-glance,.day-endpoints),.day-at-a-glance .day-night-wide {display:none}
+  .day-quick {
+    display:grid;
+    margin:0;
+    padding:0 .63rem;
+    list-style:none;
+    border:1px solid #91a58e87;
+    border-radius:8px;
+    background:#f6f2e6ad;
+  }
+  .day-quick li {
+    display:grid;
+    grid-template-columns:3rem minmax(0,1fr);
+    align-items:center;
+    gap:.43rem;
+  }
+  .day-quick li + li {border-block-start:1px solid #9e9c805e}
+  .day-quick li > span {color:#68503b;font-size:.77rem;white-space:nowrap}
+  .day-quick a {
+    position:relative;
+    display:block;
+    align-content:center;
+    min-height:42px;
+    padding:.32rem .83rem .32rem 0;
+    color:#294e45;
+    font-size:.86rem;
+    font-weight:435;
+    line-height:1.43;
+  }
+  .day-quick a::after {
+    content:"";
+    position:absolute;
+    inset:calc(50% - 3px) .03rem auto auto;
+    width:6px;
+    height:6px;
+    border:solid #527562;
+    border-width:1px 1px 0 0;
+    transform:rotate(45deg);
+  }
+  .day-quick small {display:inline-block;color:#4b6257;font-size:.73rem}
+  .day-departure-detail {display:grid;gap:.5rem;margin-block-end:.58rem}
   .day-at-a-glance .day-plan-head h4,.day-at-a-glance .day-glance dd {font-weight:425}
   .day-at-a-glance .day-glance dt {font-weight:390}
   .day-at-a-glance .day-watch {font-size:.88rem;line-height:1.62}

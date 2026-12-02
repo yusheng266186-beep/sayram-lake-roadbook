@@ -7,6 +7,7 @@
 ## 本地构建
 
 ```sh
+python3 -m pip install -r source/requirements-build.txt
 SAYRAM_RELEASE=1 SAYRAM_SITE_DIST=_site python3 source/build.py
 ```
 

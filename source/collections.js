@@ -16,6 +16,7 @@
   }));
   const placesPerPage = 4;
   let activeRegion='all';
+  let directoryMapScope=null;
 
   function showStackPage(stack) {
     const offset=stack.page*placesPerPage;
@@ -51,9 +52,11 @@
     let shown=0;
     for (const stack of placeStacks) {
       stack.matches=activeRegion!=='all' && activeRegion!==stack.node.dataset.placeStack ? [] : stack.cards.filter(card => {
-        const place=guide.places[Number(card.dataset.placeCard)];
+        const index=Number(card.dataset.placeCard);
+        const place=guide.places[index];
         const text=[place.title,place.formerTitle,place.address,place.area,place.category].join(' ').toLocaleLowerCase();
-        return terms.every(term=>text.includes(term)) && (!day||place.days.includes(day)) && (!kind||place.category===kind);
+        return (!directoryMapScope || directoryMapScope.indices.has(index))
+          && terms.every(term=>text.includes(term)) && (!day||place.days.includes(day)) && (!kind||place.category===kind);
       });
       stack.page=0;
       stack.node.hidden=stack.matches.length===0;
@@ -63,12 +66,29 @@
     }
     byId('place-count').textContent=shown===guide.places.length ? placeStacks.length+' 册 · '+shown+' 处' : '找到 '+shown+' 处';
     byId('no-places').hidden=shown>0;
-    const filtered=terms.length || day || kind || activeRegion!=='all';
+    const filtered=terms.length || day || kind || activeRegion!=='all' || directoryMapScope;
     placeReset.hidden=!filtered;
     if (shown && filtered) {
       const stack=placeStacks.find(item=>item.node.open) || placeStacks.find(item=>item.matches.length);
       showStack(stack);
     }
+  }
+
+  function directorySelection() {
+    if (placeReset.hidden) return null;
+    const region=regionButtons.find(button=>button.dataset.region===activeRegion);
+    const labels=[
+      directoryMapScope?.label,
+      activeRegion==='all' ? '' : region?.textContent,
+      placeDay.value ? '第 '+placeDay.value+' 天' : '',
+      placeKind.value,
+      placeSearch.value.trim() ? '「'+placeSearch.value.trim()+'」' : '',
+    ].filter(Boolean);
+    return {
+      indices:new Set(placeStacks.flatMap(stack=>stack.matches.map(card=>Number(card.dataset.placeCard)))),
+      label:labels.join(' · '),
+      kind:placeKind.value,
+    };
   }
 
   function changeRegion(region, filter=true) {
@@ -77,7 +97,11 @@
     if (filter) filterPlaces();
   }
 
-  function resetPlaces(day='') {
+  function resetPlaces(day='',mapScope=null) {
+    directoryMapScope=mapScope;
+    const source=byId('directory-map-scope');
+    source.hidden=!mapScope;
+    source.textContent=mapScope ? mapScope.label : '';
     placeSearch.value='';
     placeKind.value='';
     placeDay.value=day;
@@ -117,7 +141,8 @@
       });
     }
   }
-  placeSearch.addEventListener('input',filterPlaces);
+  placeSearch.addEventListener('input',event=>{if (!event.isComposing) filterPlaces();});
+  placeSearch.addEventListener('compositionend',filterPlaces);
   function clearPlaceQuery() {
     placeSearch.value='';
     filterPlaces();

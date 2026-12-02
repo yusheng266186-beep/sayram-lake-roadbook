@@ -176,22 +176,44 @@
   }
 
   const mapVectorCache = new Map();
+  const mapVectorLoads = new Map();
   function frameVectors(key) {
     if (!mapVectorCache.has(key)) {
       const map=guide.maps[key];
-      const contours=guide.contours[key];
+      const contours=guide.contours[key] || {};
+      const features=map.features || {};
       mapVectorCache.set(key,{
-        bands:contours.bands.map(rings=>mapVector(rings,true,true)),
-        major:mapVector(contours.major,false,true), minor:mapVector(contours.minor,false,true),
+        bands:(contours.bands || []).map(rings=>mapVector(rings,true,true)),
+        major:mapVector(contours.major || [],false,true), minor:mapVector(contours.minor || [],false,true),
         shore:mapVector(contours.shore || [],false,true),
-        water:mapVector(map.features.water),
+        water:mapVector(features.water || []),
         lake:mapVector(map.outline.flat(),true),
-        artery:mapVector(map.features.artery), road:mapVector(map.features.road),
+        artery:mapVector(features.artery || []), road:mapVector(features.road || []),
         day:new Map(Object.entries(map.routes || {}).map(([name,points])=>[name,mapVector([points])])),
         full:mapVector(Object.values(map.routes || {})),
       });
     }
     return mapVectorCache.get(key);
+  }
+
+  function loadFrameVectors(key) {
+    if (!mapVectorLoads.has(key)) {
+      const pending=fetch(guide.mapFiles[key]).then(response=>{
+        if (!response.ok) throw new Error('Map details unavailable');
+        return response.json();
+      }).then(detail=>{
+        if (!detail.contours || !detail.features) throw new Error('Map details incomplete');
+        guide.contours[key]=detail.contours;
+        guide.maps[key].features=detail.features;
+        mapVectorCache.delete(key);
+        return frameVectors(key);
+      }).catch(()=>{
+        mapVectorLoads.delete(key);
+        return null;
+      });
+      mapVectorLoads.set(key,pending);
+    }
+    return mapVectorLoads.get(key);
   }
 
   function makeMap(canvasId, initialFrame, options = {}) {
@@ -243,7 +265,20 @@
     let dayIndex=-1, shoreIndex=0;
     let frame=0, tween=0, pulse=null;
     let gesture=null;
+    let nearView=!('IntersectionObserver' in window);
     const touches=new Map();
+
+    function prepareFrame() {
+      const key=frameKey;
+      if (!landPaint) landPaint=atlasPainting(key,schedule);
+      if (guide.mapFiles?.[key] && !guide.maps[key].features) {
+        loadFrameVectors(key).then(detail=>{
+          if (!detail || frameKey!==key) return;
+          vectors=detail;
+          schedule();
+        });
+      }
+    }
 
     function configure(key) {
       setTouchPan(false);
@@ -252,7 +287,8 @@
       frameKey=key;
       map=guide.maps[key];
       vectors=frameVectors(key);
-      landPaint=atlasPainting(key,schedule);
+      landPaint=null;
+      delete stage.dataset.atlasArt;
       nested=key==='ili' ? ['huocheng','yining','tekes','lake'].map(key=>({
         key, ...pictureBox(map,guide.maps[key]),
       })) : [];
@@ -270,6 +306,7 @@
       view={zoom:1,x:.5,y:.5};
       spanX=spanY=0;
       syncControls();
+      if (nearView) prepareFrame();
       schedule();
     }
 
@@ -496,6 +533,7 @@
 
     function draw(now) {
       frame=0;
+      if (!nearView) return;
       width=stage.clientWidth;
       height=stage.clientHeight;
       if (!width || !height || !ctx) return;
@@ -633,6 +671,13 @@
     else window.addEventListener('resize',schedule);
     document.fonts?.ready.then(schedule);
     configure(initialFrame);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+      nearView=entry.isIntersecting;
+      if (nearView) {
+        prepareFrame();
+        schedule();
+      }
+    },{rootMargin:'180px 0px'}).observe(stage);
 
     return {
       set(index,reveal=false) {

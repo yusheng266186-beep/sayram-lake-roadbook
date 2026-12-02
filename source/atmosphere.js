@@ -1,10 +1,17 @@
   const sceneryHosts = new WeakMap();
+  const sceneObserver='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      const current=sceneryHosts.get(entry.target);
+      current.visible=entry.isIntersecting;
+      if (current.visible && current.wanted) sceneAt(entry.target,current.wanted);
+    }
+  },{rootMargin:'155px 0px'}) : null;
 
   async function sceneAt(container, artKey) {
     const host = typeof container === 'string' ? document.querySelector(container) : container;
     if (!host) return false;
 
-    const source = artKey && imageSource(artKey);
+    const source = artKey && imageSource(artKey,'view');
     if (artKey && !source) return false;
     let state = sceneryHosts.get(host);
     if (!state && !artKey) return true;
@@ -22,9 +29,13 @@
       backdrop.append(field);
       host.classList.add('scene-host');
       host.prepend(backdrop);
-      state = {layers, front: 0, key: null, revision: 0, pending: null, cancelLoad: null};
+      state = {layers, front: 0, key: null, revision: 0, pending: null, cancelLoad: null,
+        wanted: null, visible: !sceneObserver || host.tagName==='DIALOG'};
       sceneryHosts.set(host, state);
+      if (!state.visible) sceneObserver.observe(host);
     }
+    state.wanted=artKey;
+    if (artKey && !state.visible) return false;
 
     if (state.pending?.key === artKey) return state.pending.result;
     if (!state.pending && state.key === artKey) return true;

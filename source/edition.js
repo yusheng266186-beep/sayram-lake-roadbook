@@ -277,6 +277,8 @@
     if (!slides.length) return null;
     const gallery = htmlNode('figure','','place-gallery');
     const viewport = htmlNode('div','','gallery-viewport');
+    const expand=htmlNode('button','⤢','lightbox-button');
+    expand.type='button';
     const caption = htmlNode('figcaption');
     const nav = htmlNode('div','','gallery-nav');
     const pagination = htmlNode('div','','gallery-ticks');
@@ -292,7 +294,7 @@
     next.addEventListener('click', () => step(1));
     const dots = slides.map((slide,i) => {
       const btn = htmlNode('button', '', 'gallery-tick');
-      btn.append(artNode(slide[0],''));
+      btn.append(artNode(slide[0],'',true,'thumb'));
       btn.type = 'button';
       btn.setAttribute('aria-label','看' + slide[1]);
       btn.addEventListener('click', () => show(i));
@@ -304,7 +306,10 @@
       current = index;
       const [image,title] = slides[index];
       const img = artNode(image,title + ' · 示意插画');
-      viewport.replaceChildren(img);
+      expand.dataset.image=image;
+      expand.dataset.caption=title;
+      expand.setAttribute('aria-label','查看高清插画 · '+title);
+      viewport.replaceChildren(img,expand);
       sceneAt('#place-dialog',image);
       caption.textContent = title + ' · 旅行插画' + (slides.length > 1 ? ' · ' + (index+1) + '/' + slides.length : '');
       previous.disabled = index === 0;

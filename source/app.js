@@ -10,39 +10,62 @@
   const pictures = new Map();
   const artStyle = getComputedStyle(root);
   const coverPortrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
-  function imageSource(key) {
-    if (!pictures.has(key)) {
-      const asset = artStyle.getPropertyValue('--asset-' + key).trim();
-      if (/^url\("(?:data:image\/webp;base64,|\.\/assets\/)[^"]+"\)$/.test(asset)) pictures.set(key, asset.slice(5,-2));
+  const smallPhoto = matchMedia('(max-width: 810px)');
+  function imageSource(key, size='') {
+    const variable=size ? key+'-'+size : key;
+    if (!pictures.has(variable)) {
+      const asset = artStyle.getPropertyValue('--asset-' + variable).trim();
+      const url=/^url\("(?:data:image\/webp;base64,|\.\/assets\/)[^"]+"\)$/.test(asset) ? asset.slice(5,-2) : null;
+      pictures.set(variable,url);
     }
-    return pictures.get(key);
+    return pictures.get(variable) || (size ? imageSource(key) : null);
   }
   const artObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) revealArt(entry.target);
-  },{rootMargin:'420px 0px'}) : null;
+  },{rootMargin:'200px 0px'}) : null;
 
   function revealArt(img) {
-    const key = img.classList.contains('hero-img') && coverPortrait.matches ? 'cover-phone' : img.dataset.art;
-    if (!key || img.dataset.loadedArt===key) return;
-    const asset = imageSource(key);
-    if (!asset) return;
+    const hero=img.classList.contains('hero-img');
+    const key = hero && coverPortrait.matches ? 'cover-phone' : img.dataset.art;
+    if (!key) return;
+    const size=img.dataset.artSize || (!hero && smallPhoto.matches ? 'view' : '');
+    const asset = imageSource(key,size);
+    if (!asset || img.getAttribute('src')===asset) return;
     img.dataset.loadedArt = key;
     img.src = asset;
     artObserver?.unobserve(img);
   }
 
   function queueArt(img) {
-    if (artObserver && img.loading==='lazy') artObserver.observe(img);
+    if (img.classList.contains('hero-img') && (!location.hash || location.hash==='#top')) {
+      img.loading='eager';
+      img.fetchPriority='high';
+      revealArt(img);
+    } else if (artObserver && img.loading==='lazy') artObserver.observe(img);
     else revealArt(img);
   }
   for (const img of all('img[data-art]')) queueArt(img);
   coverPortrait.addEventListener('change', () => {
     const hero = one('.hero-img[data-art]');
-    if (hero) revealArt(hero);
+    if (hero?.dataset.loadedArt) revealArt(hero);
   });
   const daily = all('.day');
   const tabs = all('[data-day]');
   const navLinks = all('.navigation a');
+  const sharePlaces=new Map(guide.places.map((place,index)=>[place.shareId,index]));
+  const lastDayKey = 'sayram-guide:last-day:v1';
+  let lastDay=0;
+  try {
+    const savedDay=Number(localStorage.getItem(lastDayKey));
+    if (Number.isInteger(savedDay) && savedDay>=1 && savedDay<=daily.length) lastDay=savedDay;
+  } catch {}
+  const resumeItinerary=byId('resume-itinerary');
+  function updateResumeLink() {
+    if (!lastDay) return;
+    resumeItinerary.href='#day-'+lastDay;
+    resumeItinerary.textContent='继续第 '+lastDay+' 天';
+  }
+  updateResumeLink();
 
   function updateNav(id) {
     for (const link of navLinks) {
@@ -52,7 +75,12 @@
   }
 
   let readDay = 0;
-  function chooseDay(number, animate = false) {
+  function chooseDay(number, animate = false, remember = false) {
+    if (remember && lastDay!==number) {
+      lastDay=number;
+      updateResumeLink();
+      try { localStorage.setItem(lastDayKey,String(number)); } catch {}
+    }
     if (number === readDay) return;
     readDay = number;
     for (const day of daily) day.classList.toggle('is-current', day.id === 'day-' + number);
@@ -73,9 +101,22 @@
   function goToHash(hash, scroll) {
     const name = hash.slice(1);
     byId('toast').classList.remove('show');
+    if (name.startsWith('place-')) {
+      const index=sharePlaces.get(name.slice(6));
+      const dialog=byId('place-dialog');
+      const background=history.state?.returnHash ?? '#directory';
+      if (index===undefined) {
+        history.replaceState(null,'','#directory');
+        goToHash('#directory',scroll);
+      } else if (!dialog.open || dialog.shareHash!==hash) {
+        goToHash(background || '#top',scroll);
+        showPlace(index,byId('directory-title'),background);
+      }
+      return;
+    }
     const day = /^day-([1-8])(?:-stop-\d+|-group-\d+|-schedule)?$/.exec(name);
     if (day) {
-      chooseDay(Number(day[1]), scroll);
+      chooseDay(Number(day[1]), scroll, true);
       updateNav('itinerary');
       const target = byId(name);
       for (let drawer=target?.closest('details');drawer;drawer=drawer.parentElement.closest('details')) {
@@ -95,6 +136,7 @@
 
   const dialogs = all('dialog');
   let dismissedDialog;
+  let skipRestoredHash=null;
   const dialogAnimations = new WeakMap();
   function dismissDialog(dialog) {
     if (!dialog.open || dialogAnimations.has(dialog)) return;
@@ -126,6 +168,7 @@
         dismissedDialog = dialog;
         history.back();
       } else {
+        if (dialog.shareHash===location.hash) history.replaceState(null,'',dialog.openedHash || '#directory');
         restoreDialogFocus(dialog);
       }
     });
@@ -153,9 +196,10 @@
     return node;
   }
 
-  function artNode(key, alt, lazy = false) {
+  function artNode(key, alt, lazy = false, size='') {
     const img = htmlNode('img');
     img.dataset.art = key;
+    if (size) img.dataset.artSize=size;
     if (lazy) img.loading = 'lazy';
     img.alt = alt;
     img.decoding = 'async';
@@ -196,6 +240,13 @@
     return a;
   }
 
+  function placeNavigationURL(place) {
+    const query=new URLSearchParams({
+      keyword:place.nav || place.address, callnative:'0', src:'sayram-field-guide',
+    });
+    return 'https://uri.amap.com/search?'+query;
+  }
+
   let toastTimeout;
   function toast(message) {
     const feedback = byId('toast');
@@ -205,51 +256,80 @@
     toastTimeout = setTimeout(() => feedback.classList.remove('show'), 2200);
   }
 
-  async function copyAddress(address, button) {
-    const dialog = byId('place-dialog');
-    const status = one('.place-copy-status', dialog);
+  async function copyText(text, dialog, button) {
     try {
-      await navigator.clipboard.writeText(address);
+      await navigator.clipboard.writeText(text);
+      return true;
     } catch {
       const field = htmlNode('textarea');
-      field.value = address;
+      field.value = text;
       field.setAttribute('readonly', '');
       Object.assign(field.style, {position:'fixed', opacity:'0'});
       dialog.append(field);
       field.select();
-      const copied = document.execCommand('copy');
-      field.remove();
-      button.focus();
-      if (!copied) {
-        const range = document.createRange();
-        range.selectNodeContents(one('address', dialog));
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        status.textContent = '已选中地址，可手动复制';
-        return;
+      try { return document.execCommand('copy'); }
+      catch { return false; }
+      finally {
+        field.remove();
+        if (dialog.open) button.focus();
       }
+    }
+  }
+
+  async function copyAddress(address, button) {
+    const dialog = byId('place-dialog');
+    const status = one('.place-copy-status', dialog);
+    if (!await copyText(address,dialog,button)) {
+      const range = document.createRange();
+      range.selectNodeContents(one('address', dialog));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = '已选中地址，可手动复制';
+      return;
     }
     button.textContent = '地址已复制';
     status.textContent = '已复制地址';
   }
 
-  function showPlace(index, opener) {
+  const sharePlaceButton=byId('share-place');
+  sharePlaceButton.addEventListener('click',async ()=>{
+    const dialog=byId('place-dialog');
+    const hash=dialog.shareHash;
+    const title=byId('place-modal-title').textContent;
+    const url=new URL(hash,guide.website).href;
+    if (navigator.share) {
+      try { await navigator.share({title,url}); return; }
+      catch (error) { if (error.name==='AbortError') return; }
+    }
+    const copied=await copyText(url,dialog,sharePlaceButton);
+    if (!dialog.open || dialog.shareHash!==hash) return;
+    const field=byId('place-share-url');
+    byId('place-share-sheet').hidden=false;
+    byId('place-share-status').textContent=copied ? '地点链接已复制' : '复制此链接，同行者可直达这个地点';
+    field.hidden=copied;
+    if (!copied) {
+      field.value=url;
+      field.focus();
+      field.select();
+    }
+  });
+
+  function showPlace(index, opener, background=null) {
     const place = guide.places[index];
     const dialog = byId('place-dialog');
     if (!place || typeof dialog.showModal !== 'function') return false;
+    byId('place-share-sheet').hidden=true;
+    byId('place-share-status').textContent='';
     byId('place-modal-title').textContent = place.title;
     const copy = htmlNode('div', '', 'dialog-copy');
-    const query = new URLSearchParams({
-      keyword:place.nav || place.address, callnative:'0', src:'sayram-field-guide',
-    });
     const arrival = htmlNode('section', '', 'place-arrival');
     arrival.setAttribute('aria-label','所在位置与导航');
     const actions = htmlNode('div', '', 'links place-drawer-actions');
     const button = htmlNode('button', '复制地址', 'outline');
     button.type = 'button';
     button.addEventListener('click', () => void copyAddress(place.address, button));
-    const navigation = externalLink('https://uri.amap.com/search?' + query, '打开高德');
+    const navigation = externalLink(placeNavigationURL(place), '打开高德');
     navigation.classList.add('place-navigate');
     actions.append(navigation,button);
     const copyStatus = htmlNode('span','','sr place-copy-status');
@@ -272,7 +352,7 @@
       const detail=story.slice(1).join('')+(place.why ? place.detail : '');
       copy.append(readingAside('停靠与行程说明',detail));
     }
-    if (place.coordinate && directoryPointType(place.category)) {
+    if (directoryPointType(place.category) && placedIn(place,'ili')) {
       const mapButton=htmlNode('button','地图定位','small-action');
       mapButton.type='button';
       mapButton.addEventListener('click',()=> {dialog.mapTarget=index;dismissDialog(dialog);});
@@ -302,8 +382,8 @@
     body.replaceChildren(arrival);
     if (gallery) body.append(gallery);
     body.append(copy);
-    openDialog(dialog, opener);
-    if (byId('directory').contains(opener)) sceneAt('#directory',place.image);
+    openDialog(dialog, opener, '#place-'+place.shareId, background);
+    if (opener && byId('directory').contains(opener)) sceneAt('#directory',place.image);
     return true;
   }
 
@@ -312,17 +392,21 @@
     const dialog = byId('image-dialog');
     if (typeof dialog.showModal !== 'function') return;
     byId('image-modal-title').textContent = caption;
-    byId('image-modal-body').replaceChildren(artNode(key, caption));
+    byId('image-modal-body').replaceChildren(artNode(key, caption, false, 'full'));
     openDialog(dialog, opener);
   }
 
-  function openDialog(dialog, opener) {
+  function openDialog(dialog, opener, shareHash=null, background=null) {
     dialog.openedBy = opener;
-    dialog.openedHash = location.hash;
+    dialog.openedHash = background ?? location.hash;
+    dialog.shareHash=shareHash;
     dialog.openedAt = window.scrollY;
     dialog.scrollTop = 0;
-    dialog.showModal();
-    if (history.state?.guideDialog !== dialog.id) history.pushState({guideDialog:dialog.id}, '', location.href);
+    if (!dialog.open) dialog.showModal();
+    if (shareHash) byId('place-modal-title').focus({preventScroll:true});
+    if (location.hash!==shareHash && history.state?.guideDialog!==dialog.id) {
+      history.pushState({guideDialog:dialog.id,returnHash:dialog.openedHash},'',shareHash || location.href);
+    }
   }
 
   document.addEventListener('click', event => {
@@ -341,6 +425,8 @@
       locateAtlasPlace(Number(target.dataset.poiTarget));
       return;
     }
+    if (target.hasAttribute('data-directory-map')) setPointScope(directorySelection());
+    if (target.hasAttribute('data-points-directory')) sendPointScopeToDirectory();
     if (target.dataset.filterDay) {
       resetPlaces(target.dataset.filterDay);
       byId('directory-return').href = '#'+(target.closest('.day')?.id || 'day-' + target.dataset.filterDay);
@@ -355,19 +441,30 @@
     goToHash(target.hash, true);
   });
 
-  window.addEventListener('hashchange', () => goToHash(location.hash, true));
+  window.addEventListener('hashchange', event => {
+    const hash=new URL(event.newURL).hash;
+    if (hash===skipRestoredHash) {
+      skipRestoredHash=null;
+      return;
+    }
+    if (hash===location.hash) goToHash(hash,true);
+  });
   window.addEventListener('popstate', () => {
     if (dismissedDialog) {
+      if (dismissedDialog.shareHash) skipRestoredHash=location.hash;
       restoreDialogFocus(dismissedDialog);
       dismissedDialog = null;
       return;
     }
-    const open = dialogs.find(dialog => dialog.open);
+    const open = dialogs.findLast(dialog => dialog.open);
     if (open) {
       open.close();
-      if (open.openedHash === location.hash) return;
+      if (open.openedHash === location.hash) {
+        if (open.shareHash) skipRestoredHash=location.hash;
+        return;
+      }
     }
-    if (history.state?.guideDialog) history.replaceState(null, '', location.href);
+    if (history.state?.guideDialog && !location.hash.startsWith('#place-')) history.replaceState(null, '', location.href);
     goToHash(location.hash || '#top', true);
   });
 
@@ -531,8 +628,8 @@
   initializeInteraction();
   syncPhoneCover();
   for (const drawer of all('[data-fold-on-load]')) drawer.open=false;
-  byId('offline-download').hidden = !location.protocol.startsWith('http');
-  chooseDay(1);
+  for (const link of all('[data-offline-download]')) link.hidden=!location.protocol.startsWith('http');
+  chooseDay(lastDay || 1);
   initializeCollections();
   sceneAt('#prep','lavender');
   showReturnStop(0,false);

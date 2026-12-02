@@ -43,9 +43,31 @@
 .day-at-a-glance .day-plan-head {padding-block-end:.1rem}
 .day-at-a-glance .day-glance dd {color:#2c5755}
 .day-at-a-glance .day-watch {
-  padding-inline-start:.72rem;
-  border-inline-start:2px solid #ab694d8c;
-  color:#4a5349;
+  padding:.38rem .64rem;
+  border-inline-start:2px solid #ab694d99;
+  border-radius:0 5px 5px 0;
+  background:#fbf1dfb5;
+  color:#4e493e;
+}
+.day-quick small {padding:.05rem .23rem;border-radius:3px;background:#e8ecdfd4}
+.prep-board #check-count {
+  padding:.16rem .45rem;
+  border:1px solid #8c9f8971;
+  border-radius:5px;
+  background:#eaf0e3d9;
+  color:#3d584e;
+  font-variant-numeric:tabular-nums;
+}
+.prep-board .prep-window {color:#744e38}
+.prep-step .drawer-meta {font-variant-numeric:tabular-nums}
+.return-grid #return-form .return-advice {border-radius:0 5px 5px 0;background:#f5f4e8a8;color:#38564c}
+.return-grid #return-form .return-advice:is([data-connection=late],[data-connection=overnight]) {background:#faebd8bd}
+.verify-steps .verify-when {
+  justify-self:start;
+  padding:.1rem .34rem;
+  border-radius:4px;
+  background:#f2e8d5c9;
+  color:#764e35;
 }
 .day-schedule > summary .drawer-label {color:#285852}
 .alternate-body {padding-block:.15rem .33rem}
@@ -53,8 +75,57 @@
 .map-touch-tools {display:none}
 .geo-stage .map-pin-name {color:#254748}
 .geo-stage :is(.geo-marker[aria-pressed=true],.point-marker.is-selected) .map-pin-name {background:#fff3d9}
+.geo-stage :is(.geo-marker[aria-pressed=true],.point-marker.is-selected) .map-pin-badge::before {
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border:1.5px solid #ac8453;
+  border-radius:50%;
+  pointer-events:none;
+  animation:map-pin-arrival 640ms cubic-bezier(.2,.65,.3,1) both;
+}
+@keyframes map-pin-arrival {
+  0% {opacity:.9;transform:scale(.72)}
+  100% {opacity:0;transform:scale(1.7)}
+}
 .map-spread .geo-controls button {transition:background-color .15s ease,color .15s ease}
 .map-spread .geo-controls button:active {background:#d9e6dd}
+.point-scope {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.55rem .8rem;
+  margin:-.2rem 0 .65rem;
+  padding:.46rem clamp(.65rem,1.5vw,1.05rem);
+  border:1px solid #89a28c8c;
+  border-radius:8px;
+  background:#eef0e4dc;
+  color:#2d534e;
+}
+.point-scope > div {min-width:0;overflow-wrap:anywhere}
+.point-scope strong {font-size:.86rem;font-weight:440}
+.point-scope p {font-size:.79rem;color:#3c6055}
+.directory-count #place-count {
+  display:inline-block;
+  padding:.06rem .34rem;
+  border-radius:4px;
+  background:#eff0e3b3;
+  color:#3c5e53;
+  font-variant-numeric:tabular-nums;
+}
+.point-scope button {flex:none;min-height:36px;padding-inline:.5rem;font-size:.78rem}
+.directory-status .directory-count {flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.directory-status #directory-map-scope {margin-block:.1rem 0;color:#3c6055}
+.point-selected {scroll-margin-block-start:calc(var(--nav-height) + 12px)}
+.map-spread .point-selected:not([data-point-view=overview]) .point-visual {
+  order:0;
+  margin:.38rem calc(var(--point-padding)*-1) calc(var(--point-padding)*-1);
+  border-block-start:1px solid var(--map-rule);
+  border-block-end:0;
+}
+.point-quick {display:none}
+.point-marker[data-kind=车站],.point-kinds [data-kind-symbol=车站] {--pin:#53647a}
+.point-kinds [data-kind-symbol=车站]::before {border-radius:2px}
 .gallery-viewport,.food-spread .food-photo {overflow:hidden;touch-action:pan-y pinch-zoom}
 .gallery-viewport img,.food-spread .food-photo img {
   transform:translateX(var(--swipe-offset,0px));
@@ -97,8 +168,32 @@
 #place-dialog .place-drawer-actions .place-navigate:hover {background:#244b49}
 #place-dialog .place-drawer-actions :is(a,button):active {filter:brightness(.92)}
 .js .dialog-close {min-inline-size:44px;min-block-size:44px}
+#place-dialog .dialog-head h2 {flex:1;min-width:0;overflow-wrap:anywhere}
+#place-modal-title:focus,#directory-title:focus {outline:none}
+#share-place {min-height:40px;padding-inline:.61rem;font-size:.81rem;white-space:nowrap}
+.place-share-sheet {
+  display:grid;
+  gap:.35rem;
+  padding:.54rem var(--place-gutter);
+  background:#e8ede1;
+  color:#31584b;
+  font-size:.82rem;
+}
+.place-share-sheet input {
+  width:100%;
+  min-width:0;
+  padding:.44rem .62rem;
+  border:1px solid #859e8b;
+  border-radius:6px;
+  background:#fbf7eb;
+  color:#305951;
+  font-size:1rem;
+}
+.prep-head-actions {display:flex;flex-wrap:wrap;gap:.42rem;align-items:center}
+.prep-head-actions .prep-offline {background:#dfeaddc7;border-color:#8ba28c;color:#2d594d}
 #place-dialog[open] {scrollbar-color:#779589 #edf0e4}
-#place-dialog .gallery-viewport {border-radius:7px}
+#place-dialog .gallery-viewport {position:relative;border-radius:7px}
+#place-dialog .gallery-viewport .lightbox-button {position:absolute;inset:.52rem .52rem auto auto;z-index:1}
 .source-photo img {object-position:center 52%}
 
 @media (pointer:coarse) {
@@ -120,6 +215,35 @@
 }
 
 @media screen and (max-width:700px) {
+  .point-scope button {min-height:40px}
+  .point-quick {
+    position:fixed;
+    z-index:9;
+    inset:auto var(--phone-gutter) calc(var(--phone-dock) + env(safe-area-inset-bottom) + .43rem);
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto auto;
+    align-items:center;
+    gap:.35rem;
+    padding:.4rem .35rem .4rem .7rem;
+    border:1px solid #a0b39a;
+    border-radius:9px;
+    background:linear-gradient(115deg,#fff8e9fa,#ecf1e5f5);
+    box-shadow:0 7px 20px #173c3d35;
+    color:#244b49;
+  }
+  .point-quick-copy {min-width:0}
+  .point-quick-copy :is(strong,p) {
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .point-quick-copy strong {font:435 .98rem/1.42 var(--serif)}
+  .point-quick-copy p {font-size:.72rem;color:#466355}
+  .point-quick .small-action {min-height:40px;padding-inline:.57rem;font-size:.78rem}
+  .point-quick #point-quick-nav {background:#315f59;color:#fffaf0;border-color:#315f59}
+  .point-quick #point-quick-nav::after {content:none}
+  .point-quick-close {min-width:38px;min-height:40px;border:0;border-radius:6px;background:none;color:#426659;font-size:1.15rem}
   .phone-cover .header-lookup {background:#152e429c;border-color:#f0e5d992;color:#fff7e7}
   .header-lookup {padding-inline:.7rem;min-block-size:40px;font-size:.8125rem}
   .head .navigation a {font-size:.78rem}

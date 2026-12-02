@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#f7f2e7">
 <meta name="description" content="从自贡出发，经成都往返伊宁，八天七晚走赛里木湖、霍城和喀拉峻。适合五至六位同行者。">
 <title>赛里木湖畔 · 伊犁八日</title>
+@@HEROPRELOAD@@
 <!-- Bundled font licenses
 @@FONTLICENSES@@
 -->
 <style>@@FONTS@@</style>
 <style>@@STYLE@@</style>
 <style>@@ARTSTYLE@@</style>
-<noscript><style>img[data-art]{content:var(--photo)}</style></noscript>
+<noscript><style>img[data-art]{content:var(--photo)}@media (max-width:700px) and (orientation:portrait){.hero-img{content:var(--asset-cover-phone)}}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#itinerary">跳到八天行程</a>
@@ -31,7 +32,7 @@
   <p class="hero-meta">自贡往返 <span>·</span> 八天七晚 <span>·</span> 五至六人</p>
   <h1 id="hero-title"><span>伊犁八日</span>赛里木湖畔</h1>
   <p class="hero-deck"><span>住两晚湖东，留一整天给湖。</span><span>再经霍城花田，去特克斯看喀拉峻草甸。</span></p>
-  <div class="hero-actions"><a class="primary" href="#itinerary">打开八天行程</a><a class="hero-link" href="#route">先看全程路线</a></div>
+  <div class="hero-actions"><a id="resume-itinerary" class="primary" href="#itinerary">打开八天行程</a><a class="hero-link" href="#route">先看全程路线</a></div>
  </div></div>
  <a class="hero-scroll phone-only" href="#stops">沿途落脚</a>
  <button class="hero-credit image-open" type="button" data-image="cover" data-caption="赛里木湖 · 夏季湖岸插画">赛里木湖 · 旅行插画 <span aria-hidden="true">⤢</span></button>
@@ -139,11 +140,15 @@
 </section>
 <section class="point-atlas" id="trip-points" aria-labelledby="point-title">
  <div class="section shell">
-  <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="point-title">沿途地点地图</h2><p>从地标认方位，再找附近的景点、住处和餐饮。</p></div></div><a class="quiet-link" href="#directory">查完整地点图鉴</a></div>
+  <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="point-title">沿途地点地图</h2><p>从地标认方位，再找附近的景点、住处和餐饮。</p></div></div><a class="quiet-link" href="#directory" data-points-directory>查地点图鉴</a></div>
   <div class="interactive">
    <div class="point-tools">
     <nav class="point-filters" aria-label="地图片区"><button type="button" data-point-region="ili" aria-pressed="true" aria-label="伊犁全程">全程</button><button type="button" data-point-region="lake" aria-pressed="false">赛里木湖</button><button type="button" data-point-region="huocheng" aria-pressed="false" aria-label="霍城花田">霍城</button><button type="button" data-point-region="yining" aria-pressed="false" aria-label="伊宁市">伊宁</button><button type="button" data-point-region="tekes" aria-pressed="false" aria-label="特克斯与喀拉峻">特克斯</button></nav>
-    <fieldset class="point-kinds"><legend class="sr">地图类型</legend><label><input type="checkbox" value="景点" checked><span data-kind-symbol="景点">景点</span></label><label><input type="checkbox" value="住宿" checked><span data-kind-symbol="住宿">住宿</span></label><label><input type="checkbox" value="餐饮" checked><span data-kind-symbol="餐饮">餐饮</span></label></fieldset>
+    <fieldset class="point-kinds"><legend class="sr">地图类型</legend><label><input type="checkbox" value="景点" checked><span data-kind-symbol="景点">景点</span></label><label><input type="checkbox" value="住宿" checked><span data-kind-symbol="住宿">住宿</span></label><label><input type="checkbox" value="餐饮" checked><span data-kind-symbol="餐饮">餐饮</span></label><label><input type="checkbox" value="车站" aria-label="车站与机场" checked><span data-kind-symbol="车站">接驳</span></label></fieldset>
+   </div>
+   <div id="point-scope" class="point-scope" hidden>
+    <div><strong id="point-scope-label"></strong><p id="point-scope-count" role="status"></p></div>
+    <button id="point-scope-clear" class="plain-button" type="button">清除联动</button>
    </div>
    <div class="point-layout map-spread">
     <figure class="geo-figure">
@@ -173,11 +178,17 @@
     </div>
    </details>
   </div>
+  <aside id="point-quick" class="point-quick" aria-label="地图选中的地点" hidden>
+   <div class="point-quick-copy" role="status" aria-atomic="true"><strong id="point-quick-name"></strong><p id="point-quick-meta"></p></div>
+   <a id="point-quick-nav" class="small-action" target="_blank" rel="noopener" hidden>导航</a>
+   <button id="point-quick-action" class="small-action" type="button">地点详情</button>
+   <button id="point-quick-close" class="point-quick-close" type="button" aria-label="收起地点预览">×</button>
+  </aside>
   <noscript><p>地点、住宿和餐饮地址见下一章的图鉴。</p></noscript>
  </div>
 </section>
 <section class="directory-chapter" id="directory" aria-labelledby="directory-title"><div class="section shell">
- <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="directory-title">沿途地点图鉴</h2><p>搜地名，查地址、停留建议和导航。</p></div></div><a class="quiet-link" href="#trip-points">在地图里找</a></div>
+ <div class="section-head"><div class="title-cluster">@@MARKPIN@@<div><h2 id="directory-title" tabindex="-1">沿途地点图鉴</h2><p>搜地名，查地址、停留建议和导航。</p></div></div><a class="quiet-link" href="#trip-points" data-directory-map>在地图里找</a></div>
  <div class="directory-index">
  <div class="directory-tools interactive">
   <div class="search">
@@ -194,7 +205,7 @@
   </div>
  </div>
  <div class="directory-status interactive">
-  <p id="place-count" class="fine" role="status"></p>
+  <div class="directory-count"><p id="place-count" class="fine" role="status"></p><p id="directory-map-scope" class="fine" hidden></p></div>
   <a id="directory-return" class="small-action" href="#itinerary" hidden>回到当天</a>
   <button id="place-reset" class="plain-button" type="button" hidden>清除筛选</button>
  </div>
@@ -242,7 +253,7 @@
 </div></section>
 <section class="prep-section" id="prep" aria-labelledby="prep-title">
  <div class="section shell">
-  <div class="section-head"><div class="title-cluster">@@MARKLAV@@<div><h2 id="prep-title">行前准备</h2><p>先订往返和住宿，再按时间核对高铁、景区预约和接驳。</p></div></div><a class="quiet-link" href="#prep-budget">看同行预算</a></div>
+  <div class="section-head"><div class="title-cluster">@@MARKLAV@@<div><h2 id="prep-title">行前准备</h2><p>先订往返和住宿，再按时间核对高铁、景区预约和接驳。</p></div></div><div class="prep-head-actions"><a class="quiet-link" href="#prep-budget">看同行预算</a><a class="quiet-link prep-offline" href="@@OFFLINEFILE@@" download="@@OFFLINENAME@@" data-offline-download hidden>下载离线攻略</a></div></div>
   <div class="prep-grid">
    <div class="booking prep-board">
     <div class="panel-head"><h3>按时间核对</h3><span class="check-count interactive" id="check-count" role="status">0 / @@CHECKCOUNT@@ 项已确认</span></div>
@@ -343,14 +354,18 @@
   </div>
   <div class="source-actions" id="save-guide">
    <p>行程、地点和地图都可随攻略离线查看。</p>
-   <nav class="foot-actions" aria-label="保存与打印"><button id="print-page" class="outline interactive" type="button">打印全程</button><a id="offline-download" href="@@OFFLINEFILE@@" download="@@OFFLINENAME@@" hidden>@@OFFLINELABEL@@</a><a href="#top">回到封面</a></nav>
+   <nav class="foot-actions" aria-label="保存与打印"><button id="print-page" class="outline interactive" type="button">打印全程</button><a id="offline-download" href="@@OFFLINEFILE@@" download="@@OFFLINENAME@@" data-offline-download hidden>@@OFFLINELABEL@@</a><a href="#top">回到封面</a></nav>
   </div>
  </div>
 </section>
 </main>
 <p id="map-keyboard" class="sr">用加减按钮缩放。手机放大后，可选拖动地图。键盘用加减键缩放，放大后用方向键移动，Home 键复位。</p>
 <footer class="foot"><div class="shell"><span>赛里木湖畔 · 伊犁八日</span><span>离线可阅读攻略，导航、查价和预订需联网。</span></div></footer>
-<dialog id="place-dialog" aria-labelledby="place-modal-title"><div class="dialog-head"><h2 id="place-modal-title"></h2><button class="dialog-close" type="button" aria-label="关闭地点详情">×</button></div><div id="place-modal-body"></div></dialog>
+<dialog id="place-dialog" aria-labelledby="place-modal-title">
+ <div class="dialog-head"><h2 id="place-modal-title" tabindex="-1"></h2><div class="dialog-head-actions"><button id="share-place" class="quiet-link" type="button" aria-label="分享地点">分享</button><button class="dialog-close" type="button" aria-label="关闭地点详情">×</button></div></div>
+ <div id="place-share-sheet" class="place-share-sheet" hidden><p id="place-share-status" role="status"></p><input id="place-share-url" type="url" readonly aria-label="地点分享链接" hidden></div>
+ <div id="place-modal-body"></div>
+</dialog>
 <dialog id="image-dialog" aria-labelledby="image-modal-title"><div class="dialog-head"><h2 id="image-modal-title"></h2><button class="dialog-close" type="button" aria-label="关闭大图">×</button></div><div id="image-modal-body"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script id="guide-data" type="application/json">@@DATA@@</script>
