@@ -1,7 +1,7 @@
 /* Plate, legend and scale are shared by the route, shoreline and place maps. */
 :is(.journey,.lake-section,.point-atlas) {
   --map-ink:#254b4d;
-  --map-muted:#526764;
+  --map-muted:#455d59;
   --map-rule:#b4a3867f;
   --map-paper:#fbf5e9;
   --map-glass:#fbf5e9ed;
@@ -435,7 +435,7 @@
 .atlas-landmark-button:hover {border-color:var(--map-rule);background:#edead9}
 
 #lake .atlas {--map-rule:#8b9a886c}
-#lake .atlas .geo-figure {background:#f3f1e4}
+#lake .atlas .geo-figure {background:var(--sheet-cool,#f3f1e4)}
 #lake .atlas .geo-stage {border:0;background:#e1d9ac}
 #lake .atlas canvas {opacity:1}
 #lake .atlas .shore-tabbar {
@@ -444,7 +444,7 @@
   gap:clamp(.24rem,1vw,.55rem);
   padding:.32rem var(--drawer-gutter) .4rem;
   border-block-end:1px solid var(--map-rule);
-  background:#e9eddf;
+  background:#dee9d75c;
 }
 #lake .shore-tabbar button {
   min-height:44px;

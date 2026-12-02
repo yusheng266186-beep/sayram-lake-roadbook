@@ -39,7 +39,7 @@ h1,h2,h3,h4 {font-weight:400}
 .food-pairing summary::after {content:"+";color:var(--copper)}
 .food-pairing[open] summary::after {content:"−"}
 .food-pairing>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.64rem;padding:0 0 .85rem}
-.food-pairing article {padding:.72rem .84rem;border:1px solid #a1856c62;border-radius:7px;background:#fff7e9b5}
+.food-pairing article {padding:.72rem .84rem;border:1px solid #a1856c62;border-radius:7px;background:var(--sheet-inset,#fff7e9b5)}
 .food-pairing article>p:first-child {font-size:.8rem;color:var(--copper)}
 .food-pairing h3 {font-size:1.38rem;margin:.34rem 0 .37rem}
 .food-pairing article>p:last-child {font-size:.9rem;line-height:1.58}

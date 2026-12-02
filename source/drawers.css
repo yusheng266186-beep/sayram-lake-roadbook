@@ -47,7 +47,7 @@ body {font-weight:365;line-height:1.72}
 .reading-drawer > summary:hover {background:#e9eee2a1;border-radius:7px}
 .reading-drawer[open]>summary {border-block-end:1px solid #af9e7f3f}
 .drawer-label {min-width:0;overflow-wrap:anywhere}
-.drawer-meta {grid-column:2;white-space:nowrap;color:#60736a;font:400 .76rem/1.38 var(--sans);letter-spacing:.012em}
+.drawer-meta {grid-column:2;white-space:nowrap;color:#4e635a;font:400 .76rem/1.38 var(--sans);letter-spacing:.012em}
 .drawer-body {
   min-width:0;
   padding:.69rem var(--drawer-gutter) .8rem;
@@ -208,7 +208,7 @@ dialog#place-dialog {
 }
 #place-dialog .dialog-head {padding:.74rem var(--place-gutter);gap:.6rem}
 #place-dialog .dialog-head h2 {font-weight:465}
-#place-dialog .place-gallery {padding-inline:var(--place-gutter);background:#f8f2e6e6}
+#place-dialog .place-gallery {padding-inline:var(--place-gutter);background:#f8f2e6a8}
 #place-dialog .place-gallery .gallery-viewport img {aspect-ratio:1.7;object-fit:cover}
 #place-dialog .dialog-copy {display:grid;gap:.48rem;padding:.65rem var(--place-gutter) 1.12rem}
 #place-dialog .dialog-copy .place-story {
@@ -216,7 +216,7 @@ dialog#place-dialog {
   padding:.57rem var(--drawer-gutter);
   border:1px solid var(--card-line);
   border-radius:8px;
-  background:#f7f2e6cb;
+  background:#f7f2e6a1;
   box-shadow:inset 2px 0 #94a487ad;
 }
 #place-dialog .dialog-copy .place-story h3 {font-size:.97rem;font-weight:475}
@@ -224,7 +224,7 @@ dialog#place-dialog {
 #place-dialog .dialog-copy .place-story .fine {font-size:.77rem;margin:.24rem 0 0}
 #place-dialog .place-drawer-meta {margin:0;line-height:1.45}
 #place-dialog .place-drawer-actions {margin:.05rem 0 .18rem;gap:.37rem}
-#place-dialog :is(.place-reading,.photo-references) {padding:0;background:#faf5e9c9;margin:0}
+#place-dialog :is(.place-reading,.photo-references) {padding:0;background:#faf5e9a6;margin:0}
 #place-dialog :is(.place-reading,.photo-references) > summary {font-weight:465;padding-block:.49rem;min-height:44px}
 #place-dialog .reference-links {display:grid;gap:.43rem;font-size:.88rem;overflow-wrap:anywhere}
 #place-dialog .reference-links > div {display:flex;flex-wrap:wrap;gap:.18rem .57rem;align-items:baseline}

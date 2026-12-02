@@ -4,9 +4,11 @@
     --section-space:clamp(2.35rem,4.45vw,4.4rem);
     --sheet-pad:clamp(.83rem,2.25vw,1.85rem);
     --sheet-rule:#98876c65;
-    --sheet-paper:#fbf6ebdf;
-    --sheet-cool:#edf2e7db;
-    --sheet-warm:#fbf0e4db;
+    --sheet-paper:#fbf6ebb2;
+    --sheet-cool:#edf2e7b0;
+    --sheet-warm:#fbf0e4b4;
+    --sheet-inset:#fff9ec79;
+    --card-paper:var(--sheet-paper);
     --sheet-radius:12px;
     --sheet-gap:clamp(.65rem,1.65vw,1.45rem);
     --sheet-shadow:0 12px 27px -24px #263e388c;
@@ -81,10 +83,10 @@
     align-items:start;
     border:1px solid var(--map-rule);
     border-radius:var(--sheet-radius);
-    background:#f5efdf;
+    background:var(--sheet-paper);
     box-shadow:var(--sheet-shadow);
   }
-  .map-spread .map-topline {padding-inline:var(--drawer-gutter);background:#f6f0e3}
+  .map-spread .map-topline {padding-inline:var(--drawer-gutter);background:#eff1e342}
   .map-spread .geo-stage {width:100%;border-inline:0}
   .map-spread .geo-caption {
     align-self:stretch;
@@ -154,7 +156,7 @@
     border:1px solid var(--map-rule);
     border-radius:8px;
     padding:.38rem clamp(.52rem,1.5vw,1rem);
-    background:#f5efdfdc;
+    background:var(--sheet-cool);
   }
   .map-spread .route-scale > label {font-weight:450}
   .map-spread .route-scale .scale-track {
@@ -166,7 +168,7 @@
   .map-spread .route-tabs button {min-width:0;min-height:34px}
   .map-spread .atlas-landmark-strip > span {color:#6d5645;font-size:.79rem}
   .point-filters {flex-wrap:wrap;overflow:visible}
-  .point-list-drawer {margin-block-start:.73rem}
+  .point-list-drawer {margin-block-start:.73rem;background:var(--sheet-cool)}
   .point-list {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -181,7 +183,7 @@
     min-width:0;
     border:1px solid #9c967862;
     border-radius:6px;
-    background:var(--sheet-paper);
+    background:var(--sheet-inset);
   }
   .point-list li:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {grid-column:1 / -1}
   .point-list-button {
@@ -257,7 +259,7 @@
     padding:.5rem .61rem;
     border:1px solid #8e9c8585;
     border-radius:6px;
-    background:#e8eedf9d;
+    background:#e7eedb78;
     color:#2f544c;
     font-size:.86rem;
     line-height:1.46;
@@ -355,7 +357,7 @@
   .food-spread .dish-choice {
     grid-template-rows:auto 1fr;
     border-color:#a895755c;
-    background:#fdf6ead5;
+    background:var(--sheet-inset);
     padding:.24rem;
   }
   .food-spread .dish-choice img {aspect-ratio:1.92}
@@ -391,6 +393,7 @@
     background:var(--sheet-cool);
   }
   .stay-overview h3 {color:#254743;font:410 clamp(1.18rem,2.45vw,1.86rem)/1.35 var(--serif)}
+  .stay-overview :is(.stay-days,.stay-price) {color:#714435}
   .stay-overview .stay-price {font-weight:420}
   .stay-card .stay-picks {
     display:grid;

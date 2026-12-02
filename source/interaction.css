@@ -53,7 +53,6 @@
 .map-touch-tools {display:none}
 .geo-stage .map-pin-name {color:#254748}
 .geo-stage :is(.geo-marker[aria-pressed=true],.point-marker.is-selected) .map-pin-name {background:#fff3d9}
-.map-spread .map-topline {background:#f4f4e9}
 .map-spread .geo-controls button {transition:background-color .15s ease,color .15s ease}
 .map-spread .geo-controls button:active {background:#d9e6dd}
 .gallery-viewport,.food-spread .food-photo {overflow:hidden;touch-action:pan-y pinch-zoom}
@@ -70,7 +69,7 @@
   padding:.75rem clamp(.75rem,2vw,1rem);
   border:1px solid #93a59b83;
   border-radius:8px;
-  background:#eff1e6ef;
+  background:#eff1e6b5;
 }
 #place-dialog .place-arrival address {
   color:#254a48;
