@@ -22,10 +22,11 @@ def esc(value):
     return escape(str(value), quote=True)
 
 
-def external(url, label):
+def external(url, label, *, new_tab=True):
     if not url.startswith(('https://', 'http://')):
         raise ValueError(f'Unsuitable URL: {url}')
-    return f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}</a>'
+    target = 'target="_blank" rel="noopener"' if new_tab else 'target="_self"'
+    return f'<a href="{esc(url)}" {target}>{esc(label)}</a>'
 
 
 AMAP_SOURCE = 'sayram-field-guide'
@@ -291,13 +292,13 @@ def place_action(name, label):
         return ''
     loc = find_place(name)
     if loc is None:
-        return external(amap_url('search', keyword=name), label)
-    return external(places[loc]['amap']['url'], label).replace(' href=', f' data-place="{loc}" href=', 1)
+        return external(amap_url('search', keyword=name), label, new_tab=False)
+    return external(places[loc]['amap']['url'], label, new_tab=False).replace(' href=', f' data-place="{loc}" href=', 1)
 
 
 def amap_action(place, label='高德地图', css=''):
-    link = external(place['amap']['url'], label)
-    attrs = (f' data-amap="{esc(place["shareId"])}" aria-haspopup="dialog"'
+    link = external(place['amap']['url'], label, new_tab=False)
+    attrs = (f' data-amap="{esc(place["shareId"])}" aria-haspopup="dialog" aria-controls="amap-dialog"'
              f' aria-label="{esc("高德地图 · " + place["title"])}"')
     if css:
         attrs += f' class="{esc(css)}"'
@@ -308,7 +309,7 @@ def amap_for_place(name, label='高德地图'):
     loc = find_place(name)
     if loc is not None:
         return amap_action(places[loc], label)
-    return external(amap_url('search', keyword=name), label) if name else ''
+    return external(amap_url('search', keyword=name), label, new_tab=False) if name else ''
 
 
 def render_stop(day, index, stop):

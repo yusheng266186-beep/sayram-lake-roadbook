@@ -198,7 +198,7 @@
   </div>
   <aside id="point-quick" class="point-quick" aria-label="地图选中的地点" hidden>
    <div class="point-quick-copy" role="status" aria-atomic="true"><strong id="point-quick-name"></strong><p id="point-quick-meta"></p></div>
-   <a id="point-quick-nav" class="small-action" target="_blank" rel="noopener" hidden>导航</a>
+   <a id="point-quick-nav" class="small-action" target="_self" hidden>导航</a>
    <button id="point-quick-action" class="small-action" type="button">地点详情</button>
    <button id="point-quick-close" class="point-quick-close" type="button" aria-label="收起地点预览">×</button>
   </aside>
@@ -405,11 +405,11 @@
   <p id="amap-address" class="amap-address"></p>
   <p id="amap-browser-help" class="amap-browser-help" hidden>点右上角「···」，选「在浏览器打开」，再点「在高德 App 打开」。</p>
   <div class="amap-actions">
-   <a id="amap-native" class="primary" hidden>在高德 App 打开</a>
+   <a id="amap-native" class="primary" target="_self" hidden>在高德 App 打开</a>
    <button id="amap-copy-browser" class="primary" type="button" hidden>复制链接到浏览器</button>
-   <a id="amap-web" class="outline" target="_blank" rel="noopener">在高德网页查看</a>
+   <a id="amap-web" class="outline" target="_self">在高德网页查看</a>
   </div>
-  <a id="amap-retry" class="amap-retry small-action" hidden>用网页唤起高德 App</a>
+  <a id="amap-retry" class="amap-retry small-action" target="_self" hidden>备用方式打开高德 App</a>
   <p id="amap-copy-status" class="fine" role="status" hidden></p>
   <p id="amap-copy-text" class="amap-copy-text" tabindex="0" hidden></p>
  </div>

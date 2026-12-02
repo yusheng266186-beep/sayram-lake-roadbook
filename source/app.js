@@ -362,8 +362,8 @@
   function externalLink(url, label) {
     const a = htmlNode('a', label);
     a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
+    a.target = /^https:\/\/(?:www|ditu|uri)\.amap\.com\//i.test(url) ? '_self' : '_blank';
+    if (a.target==='_blank') a.rel = 'noopener';
     return a;
   }
 

@@ -1,9 +1,9 @@
   function setAmapLink(link, place) {
     link.href = place.amap.url;
-    link.target = '_blank';
-    link.rel = 'noopener';
+    link.target = '_self';
     link.dataset.amap = place.shareId;
     link.setAttribute('aria-haspopup','dialog');
+    link.setAttribute('aria-controls','amap-dialog');
     link.setAttribute('aria-label','高德地图 · '+place.title);
   }
 
@@ -15,7 +15,7 @@
 
   const amapPanel = byId('amap-dialog');
   const ua = navigator.userAgent;
-  const android = /Android/i.test(ua);
+  const android = /Android/i.test(ua) || navigator.userAgentData?.platform==='Android';
   const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   const mobileMap = android || ios || /Mobile|HarmonyOS/i.test(ua);
   const restrictedMap = mobileMap && /MicroMessenger|\bQQ\//i.test(ua);
@@ -25,8 +25,7 @@
   const amapCopy = byId('amap-copy-browser');
   let activeAmap;
 
-  function nativeAmap(place, web) {
-    if (!android && !ios) return place.amap.url;
+  function nativeAmap(place) {
     const params = new URLSearchParams({sourceApplication:guide.amapSource});
     const position = place.amap.position;
     if (position) {
@@ -40,9 +39,7 @@
       params.set('dev','0');
     }
     const action = position ? 'viewMap' : 'poi';
-    if (ios) return 'iosamap://'+action+'?'+params;
-    return 'intent://'+action+'?'+params+'#Intent;scheme=androidamap;package=com.autonavi.minimap;'
-      +'S.browser_fallback_url='+encodeURIComponent(web)+';end';
+    return (ios ? 'iosamap://' : 'androidamap://')+action+'?'+params;
   }
 
   function updateAmapHandoff(url) {
@@ -73,15 +70,21 @@
     const web = new URL(place.amap.url);
     web.searchParams.set('callnative','0');
     amapWeb.href = web.href;
-    amapWeb.target = restrictedMap ? '_self' : '_blank';
-    amapNative.hidden = restrictedMap || !mobileMap;
-    if (amapNative.hidden) amapNative.removeAttribute('href');
-    else amapNative.href = nativeAmap(place,web.href);
-    amapRetry.hidden = restrictedMap || (!android && !ios);
-    if (amapRetry.hidden) amapRetry.removeAttribute('href');
-    else amapRetry.href = place.amap.url;
+
+    const direct = !restrictedMap && (ios || android) ? nativeAmap(place) : '';
+    const androidLink = direct && android && !ios;
+    amapNative.hidden = !direct;
+    if (direct) {
+      amapNative.href = androidLink
+        ? direct.replace('androidamap:','intent:')+'#Intent;scheme=androidamap;package=com.autonavi.minimap;end'
+        : direct;
+    } else amapNative.removeAttribute('href');
+    amapRetry.hidden = !androidLink;
+    if (androidLink) amapRetry.href = direct;
+    else amapRetry.removeAttribute('href');
 
     openLocalPanel(amapPanel,opener,{amapPlace:id});
+    if (direct) amapNative.focus({preventScroll:true});
     if (restrictedMap && location.protocol.startsWith('http')) {
       const url = new URL(location.href);
       url.searchParams.set('amap',id);
