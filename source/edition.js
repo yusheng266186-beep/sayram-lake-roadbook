@@ -48,28 +48,37 @@
       animation.finished.then(() => {
         if (trigger.getAttribute('aria-expanded')==='false') popup.hidden=true;
       }).catch(()=>{});
-      if (restore) trigger.focus();
+      if (restore) trigger.focus({preventScroll:true});
     }
-    function open(index = select.selectedIndex) {
-      for (const menu of menus.values()) menu.close(false);
+    function placeMenu() {
       const box = field.getBoundingClientRect();
       const visual = window.visualViewport;
       const viewTop = visual?.offsetTop || 0;
       const viewBottom = viewTop + (visual?.height || innerHeight);
-      const dock = one('.navigation').getBoundingClientRect();
-      const bottom = phoneLayout.matches && dock.height && dock.top<viewBottom ? dock.top : viewBottom;
+      const dockHeight = one('.navigation').getBoundingClientRect().height;
+      // Reserve the resting position even while the bottom navigation slides in.
+      const bottom = phoneLayout.matches ? Math.min(viewBottom,innerHeight-dockHeight) : viewBottom;
       const top = Math.max(viewTop,masthead.getBoundingClientRect().bottom);
       const below = bottom - box.bottom - 8;
       const above = box.top - top - 8;
       const up = below < Math.min(210,choices.length * 42) && above > below;
       popup.classList.toggle('opens-up',up);
       popup.style.setProperty('--available',Math.max(40,Math.floor(up ? above : below))+'px');
+      return up;
+    }
+    function refreshPosition() {
+      if (trigger.getAttribute('aria-expanded')==='true') placeMenu();
+    }
+    function open(index = select.selectedIndex) {
+      for (const menu of menus.values()) menu.close(false);
+      const up=placeMenu();
       popup.getAnimations().forEach(animation=>animation.cancel());
       popup.hidden = false;
       popup.inert = false;
       trigger.setAttribute('aria-expanded','true');
       gently(popup,[{opacity:.25,transform:`translateY(${up ? 5 : -5}px)`},{opacity:1,transform:'none'}],170);
       choices[index].focus({preventScroll:true});
+      refreshPosition();
       keepVisible(choices[index]);
     }
     function keepVisible(choice) {
@@ -110,12 +119,19 @@
     label.addEventListener('click', event => { event.preventDefault(); trigger.focus(); });
     select.addEventListener('change',sync);
     select.classList.add('native-select-enhanced');
-    menus.set(select,{close,sync,field});
+    menus.set(select,{close,sync,field,refreshPosition});
     sync();
   }
   document.addEventListener('pointerdown', event => {
     for (const menu of menus.values()) if (!menu.field.contains(event.target)) menu.close(false);
   });
+  const refreshMenus=()=>{
+    for (const menu of menus.values()) menu.refreshPosition();
+  };
+  window.addEventListener('scroll',refreshMenus,{passive:true});
+  window.addEventListener('resize',refreshMenus,{passive:true});
+  window.visualViewport?.addEventListener('scroll',refreshMenus,{passive:true});
+  window.visualViewport?.addEventListener('resize',refreshMenus,{passive:true});
   function syncMenus() {
     for (const menu of menus.values()) menu.sync();
   }

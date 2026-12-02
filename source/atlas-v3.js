@@ -69,10 +69,28 @@
   }
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry])=>{
-      pointStageVisible=entry.isIntersecting && entry.intersectionRatio>=.18;
-      updatePointQuick();
-    },{rootMargin:'-54px 0px -58px',threshold:[0,.18]}).observe(pointStage);
+    const dock=one('.navigation',masthead);
+    let observer=null;
+    let margin='';
+    const watchStage=()=>{
+      const above=masthead.offsetHeight;
+      const below=phoneLayout.matches ? dock.offsetHeight : 0;
+      const area=`-${above}px 0px -${below}px 0px`;
+      if (margin===area) return;
+      margin=area;
+      observer?.disconnect();
+      observer=new IntersectionObserver(([entry])=>{
+        pointStageVisible=entry.isIntersecting && entry.intersectionRatio>=.18;
+        updatePointQuick();
+      },{rootMargin:margin,threshold:[0,.18]});
+      observer.observe(pointStage);
+    };
+    watchStage();
+    if ('ResizeObserver' in window) {
+      const resize=new ResizeObserver(watchStage);
+      resize.observe(masthead);
+      resize.observe(dock);
+    } else window.addEventListener('resize',watchStage,{passive:true});
   }
   phoneLayout.addEventListener('change',()=>updatePointQuick());
   pointQuickAction.addEventListener('click',()=>{

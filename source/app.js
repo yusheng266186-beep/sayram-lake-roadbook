@@ -487,7 +487,7 @@
     ['directory','trip-points'], ['table','table'], ['stay','prep'], ['transport','prep'],
     ['alternates','prep'], ['prep','prep'], ['return','return'], ['sources','prep'],
   ].map(([section, nav]) => [byId(section), nav]);
-  const phoneLayout = matchMedia('(max-width: 700px)');
+  const phoneLayout = matchMedia('(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) and (any-pointer: coarse)');
   const cover = one('.hero');
   const masthead = one('.head');
   function syncPhoneCover() {
